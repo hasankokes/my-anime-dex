@@ -24,6 +24,10 @@ import { useReminderPrompt } from '../../hooks/useReminderPrompt';
 import { useWalkthroughTargets, useWalkthroughAutoStart } from '../../context/WalkthroughContext';
 import { getGuestEntry, isGuestEntryId, removeGuestEntry, saveGuestEntry, shouldPromptGuestSignup, waitForGuestMigration } from '../../lib/guestList';
 import { translateText } from '../../lib/translation';
+import { deleteListRow, getCachedListEntry, saveListRow } from '../../lib/listSync';
+import { isNetworkError, isOnlineNow } from '../../lib/connectivity';
+import { getSessionOfflineAware, isUsingStoredSession } from '../../lib/session';
+import { useNetwork, useOnReconnect } from '../../context/NetworkContext';
 import { analytics } from '../../lib/analytics';
 import { WebView } from 'react-native-webview';
 import YoutubePlayer from "react-native-youtube-iframe";
@@ -77,7 +81,10 @@ const getVideoId = (url: string) => {
   };
 
 const AnimeDetailsScreen = () => {
-  const { id } = useLocalSearchParams();
+  const { id, title: paramTitle, image: paramImage } = useLocalSearchParams<{ id: string; title?: string; image?: string }>();
+  const { isOnline } = useNetwork();
+  // Why the anime couldn't load: no connection (and no saved copy) vs. anything else
+  const [loadFailedOffline, setLoadFailedOffline] = useState(false);
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { colors, isDark } = useTheme();
@@ -145,6 +152,7 @@ const AnimeDetailsScreen = () => {
     try {
       setLoading(true);
       setFetchError(null);
+      setLoadFailedOffline(false);
       // 1. Fetch Anime Details from Jikan / AniList
       const { data: animeData } = await jikanApi.getAnimeDetails(id as string);
       setAnime(animeData);
@@ -158,11 +166,16 @@ const AnimeDetailsScreen = () => {
       });
 
       // 2. Fetch User Entry from Supabase (guests: from the on-device list)
-      const { data: { session } } = await supabase.auth.getSession();
+      const session = await getSessionOfflineAware();
       if (!session) {
         const guestEntry = await getGuestEntry(String(id));
         setUserEntry(guestEntry);
         setEpisodeInput(guestEntry?.current_episode?.toString() || '0');
+      } else if (!isOnlineNow() || isUsingStoredSession()) {
+        // Offline: the saved copy of the list, including changes waiting to sync
+        const cachedEntry = await getCachedListEntry(session.user.id, String(id));
+        setUserEntry(cachedEntry);
+        setEpisodeInput(cachedEntry?.current_episode?.toString() || '0');
       } else {
         await waitForGuestMigration();
         const { data: entry, error } = await supabase
@@ -171,6 +184,12 @@ const AnimeDetailsScreen = () => {
           .eq('user_id', session.user.id)
           .eq('anime_id', id)
           .maybeSingle();
+
+        if (error && isNetworkError(error)) {
+          const cachedEntry = await getCachedListEntry(session.user.id, String(id));
+          setUserEntry(cachedEntry);
+          setEpisodeInput(cachedEntry?.current_episode?.toString() || '0');
+        }
 
         if (entry) {
           setUserEntry(entry);
@@ -204,8 +223,11 @@ const AnimeDetailsScreen = () => {
         }
       }
     } catch (error: any) {
-      console.error('Error fetching data:', error);
-      analytics.track('anime_load_failed', { anime_id: String(id), error: error?.message });
+      const offline = !isOnlineNow() || isNetworkError(error);
+      // Offline is expected, not a bug: keep it out of the dev error overlay
+      (offline ? console.warn : console.error)('Error fetching data:', error);
+      if (!offline) analytics.track('anime_load_failed', { anime_id: String(id), error: error?.message });
+      setLoadFailedOffline(offline);
       setFetchError(error?.message || 'Failed to load anime details.');
     } finally {
       setLoading(false);
@@ -216,10 +238,15 @@ const AnimeDetailsScreen = () => {
     fetchData();
   }, [fetchData]);
 
+  // Opened offline without a saved copy: load as soon as the connection is back
+  useOnReconnect(() => {
+    if (!anime) fetchData();
+  });
+
   // Re-reads this anime's list entry from the DB (used after a guest signs in, so a
   // resumed action works on the user's real saved state instead of the guest's empty one)
   const reloadUserEntry = useCallback(async () => {
-    const { data: { session } } = await supabase.auth.getSession();
+    const session = await getSessionOfflineAware();
     if (!id) return null;
     if (!session) {
       const guestEntry = await getGuestEntry(String(id));
@@ -228,12 +255,17 @@ const AnimeDetailsScreen = () => {
       return guestEntry;
     }
     await waitForGuestMigration();
-    const { data: entry } = await supabase
-      .from('user_anime_list')
-      .select('*')
-      .eq('user_id', session.user.id)
-      .eq('anime_id', id)
-      .maybeSingle();
+    const { data: fetched, error } = isOnlineNow() && !isUsingStoredSession()
+      ? await supabase
+        .from('user_anime_list')
+        .select('*')
+        .eq('user_id', session.user.id)
+        .eq('anime_id', id)
+        .maybeSingle()
+      : { data: null, error: { message: 'Network request failed' } };
+    const entry = error && isNetworkError(error)
+      ? await getCachedListEntry(session.user.id, String(id))
+      : fetched;
     setUserEntry(entry ?? null);
     setEpisodeInput(entry?.current_episode?.toString() || '0');
     return entry ?? null;
@@ -248,20 +280,10 @@ const AnimeDetailsScreen = () => {
   }, [authSession?.user?.id, reloadUserEntry]);
 
   // Signed in: upsert into user_anime_list. Guest: keep it on this device until they sign in (lib/guestList).
+  // Offline the change is saved on the device and sent when the connection is back (lib/listSync).
   const saveEntry = async (session: any, row: Record<string, any> & { anime_id: string }) => {
     if (!session) return saveGuestEntry(row);
-    const { id: rowId, ...rest } = row;
-    const { data, error } = await supabase
-      .from('user_anime_list')
-      .upsert({
-        ...rest,
-        ...(rowId && !isGuestEntryId(rowId) ? { id: rowId } : {}),
-        user_id: session.user.id,
-      }, { onConflict: 'user_id, anime_id' })
-      .select()
-      .single();
-    if (error) throw error;
-    return data;
+    return saveListRow(session.user.id, row);
   };
 
   // A guest who has saved a few anime is asked once to create an account, so the list isn't lost.
@@ -298,7 +320,7 @@ const AnimeDetailsScreen = () => {
   const toggleFavorite = async (base: any = userEntry, forceValue?: boolean) => {
     if (!anime) return;
     try {
-      const { data: { session } } = await supabase.auth.getSession();
+      const session = await getSessionOfflineAware();
 
       const newIsFavorite = forceValue ?? !base?.is_favorite;
       if (!!base?.is_favorite === newIsFavorite) return; // already in the requested state
@@ -323,7 +345,7 @@ const AnimeDetailsScreen = () => {
     } catch (error) {
       console.error('Error toggling favorite:', error);
       setUserEntry(base); // Revert on error
-      Alert.alert('Error', 'Failed to update favorite.');
+      Alert.alert(t('common.error'), t('offline.updateFailed'));
     }
   };
 
@@ -356,7 +378,7 @@ const AnimeDetailsScreen = () => {
     if (validatedEp === userEntry?.current_episode && newStatus === userEntry?.status && userEntry?.is_favorite) return;
 
     try {
-      const { data: { session } } = await supabase.auth.getSession();
+      const session = await getSessionOfflineAware();
 
       const payload = {
         anime_id: anime.mal_id.toString(),
@@ -386,6 +408,7 @@ const AnimeDetailsScreen = () => {
     } catch (error) {
       console.error('Error updating episode:', error);
       setEpisodeInput(userEntry?.current_episode?.toString() || '0');
+      Alert.alert(t('common.error'), t('offline.updateFailed'));
     }
   };
 
@@ -395,7 +418,7 @@ const AnimeDetailsScreen = () => {
 
     try {
       setActionLoading(true);
-      const { data: { session } } = await supabase.auth.getSession();
+      const session = await getSessionOfflineAware();
 
       const payload = {
         anime_id: anime.mal_id.toString(),
@@ -411,12 +434,7 @@ const AnimeDetailsScreen = () => {
 
       if (status === 'remove' && !userEntry?.is_favorite) {
         if (session) {
-          const { error } = await supabase
-            .from('user_anime_list')
-            .delete()
-            .eq('user_id', session.user.id)
-            .eq('anime_id', anime.mal_id.toString());
-          if (error) throw error;
+          await deleteListRow(session.user.id, anime.mal_id.toString());
         } else {
           await removeGuestEntry(anime.mal_id.toString());
         }
@@ -452,7 +470,7 @@ const AnimeDetailsScreen = () => {
       }
     } catch (error) {
       console.error('Error updating status:', error);
-      Alert.alert('Error', 'Failed to update list.');
+      Alert.alert(t('common.error'), t('offline.updateFailed'));
     } finally {
       setActionLoading(false);
     }
@@ -468,25 +486,43 @@ const AnimeDetailsScreen = () => {
   }
 
   if (!anime) {
+    const offline = loadFailedOffline || !isOnline;
     return (
-      <View style={[styles.container, styles.center, { backgroundColor: colors.background, paddingHorizontal: 20 }]}>
+      <View style={[styles.container, styles.center, { backgroundColor: colors.background, paddingHorizontal: 28 }]}>
         <Stack.Screen options={{ headerShown: false }} />
-        <Ionicons name="alert-circle-outline" size={56} color="#EF4444" style={{ marginBottom: 12 }} />
-        <Text style={{ fontSize: 16, fontFamily: 'Poppins_600SemiBold', color: colors.text, textAlign: 'center', marginBottom: 8 }}>
-          {fetchError || 'Anime details could not be loaded.'}
+        {offline && paramImage ? (
+          <PosterImage
+            uri={paramImage}
+            style={{ width: 120, height: 170, borderRadius: 14, marginBottom: 16, opacity: 0.85 }}
+          />
+        ) : (
+          <Ionicons
+            name={offline ? 'cloud-offline-outline' : 'alert-circle-outline'}
+            size={56}
+            color={offline ? colors.subtext : '#EF4444'}
+            style={{ marginBottom: 12 }}
+          />
+        )}
+        {offline && !!paramTitle && (
+          <Text style={{ fontSize: 17, fontFamily: 'Poppins_600SemiBold', color: colors.text, textAlign: 'center', marginBottom: 6 }} numberOfLines={2}>
+            {paramTitle}
+          </Text>
+        )}
+        <Text style={{ fontSize: 14, fontFamily: 'Poppins_500Medium', color: offline ? colors.subtext : colors.text, textAlign: 'center', lineHeight: 20, marginBottom: 8 }}>
+          {offline ? t('offline.detailUnavailable') : t('offline.loadFailed')}
         </Text>
         <View style={{ flexDirection: 'row', gap: 12, marginTop: 12 }}>
           <TouchableOpacity
             style={{ paddingHorizontal: 20, paddingVertical: 10, borderRadius: 10, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border }}
             onPress={() => router.back()}
           >
-            <Text style={{ color: colors.text, fontFamily: 'Poppins_500Medium' }}>Go Back</Text>
+            <Text style={{ color: colors.text, fontFamily: 'Poppins_500Medium' }}>{t('offline.goBack')}</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={{ paddingHorizontal: 20, paddingVertical: 10, borderRadius: 10, backgroundColor: '#FACC15' }}
             onPress={fetchData}
           >
-            <Text style={{ color: '#000', fontFamily: 'Poppins_600SemiBold' }}>Try Again</Text>
+            <Text style={{ color: '#000', fontFamily: 'Poppins_600SemiBold' }}>{t('offline.retry')}</Text>
           </TouchableOpacity>
         </View>
       </View>

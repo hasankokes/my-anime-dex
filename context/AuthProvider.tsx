@@ -10,6 +10,13 @@ import { recommendationService } from '../services/recommendationService';
 import { analytics } from '../lib/analytics';
 import { signOutGoogleNative } from '../lib/googleAuth';
 import { migrateGuestList } from '../lib/guestList';
+import { isNetworkError, isOnlineNow, subscribeConnectivity } from '../lib/connectivity';
+import { clearListCaches, onSessionRefreshed, setListSyncUser } from '../lib/listSync';
+import { isUsingStoredSession, markStoredSession, readStoredSession, removeStoredSession } from '../lib/session';
+
+// How long app start waits for Supabase before trusting the saved session (offline with an
+// expired token, getSession keeps retrying the refresh for ~25 s)
+const SESSION_STARTUP_TIMEOUT_MS = 2500;
 
 // A sign-in within this window of account creation counts as the sign-up (covers email confirmation delays)
 const NEW_ACCOUNT_WINDOW_MS = 30 * 60 * 1000;
@@ -33,9 +40,10 @@ const clearUserCaches = async () => {
     authIntent.clear();
     recommendationService.clearCache();
     await pendingArenaResult.clear();
+    await clearListCaches();
     try {
         const keys = await AsyncStorage.getAllKeys();
-        const userKeys = keys.filter(k => k.startsWith('favorites_cache_'));
+        const userKeys = keys.filter(k => k.startsWith('favorites_cache_') || k.startsWith('custom_lists_cache_') || k.startsWith('avatar_cache_'));
         if (userKeys.length) await AsyncStorage.multiRemove(userKeys);
     } catch {
         // ignore
@@ -76,6 +84,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const [loading, setLoading] = useState(true);
     const [avatarUrl, setAvatarUrl] = useState<string | null>(null); // State for avatarUrl
     const [serverIsPro, setServerIsPro] = useState(false);
+    // True while `session` is the saved copy that couldn't be refreshed offline
+    const usingStoredSession = React.useRef(false);
+    const setStoredSessionMode = (active: boolean) => {
+        const wasActive = usingStoredSession.current;
+        usingStoredSession.current = active;
+        markStoredSession(active);
+        // Refreshed after starting offline: reload the list copy and send queued changes
+        if (wasActive && !active) onSessionRefreshed();
+    };
 
     const signIn = async (email: string) => {
         const { error } = await supabase.auth.signInWithOtp({ email });
@@ -87,7 +104,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         setSession(null);
         setAvatarUrl(null);
         setServerIsPro(false);
-        await supabase.auth.signOut();
+        const { error } = await supabase.auth.signOut();
+        // Offline, Supabase gives up before removing the saved session: remove it here, or the
+        // user would come back signed in once the connection returns
+        if (error && isNetworkError(error)) await removeStoredSession();
+        setStoredSessionMode(false);
         await signOutGoogleNative();
     };
 
@@ -97,11 +118,27 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     };
 
     const fetchProfile = async (userId: string, metadataAvatar?: string) => {
-        const { data } = await supabase
+        const avatarCacheKey = `avatar_cache_${userId}`;
+        // The avatar from last time right away: offline (or while an expired token is being
+        // refreshed) the profile query below can take a long time or fail
+        const cachedAvatar = await AsyncStorage.getItem(avatarCacheKey).catch(() => null);
+        if (cachedAvatar) setAvatarUrl(cachedAvatar);
+        if (!isOnlineNow() || isUsingStoredSession()) {
+            if (!cachedAvatar && metadataAvatar) setAvatarUrl(metadataAvatar);
+            return;
+        }
+
+        const { data, error } = await supabase
             .from('profiles')
             .select('avatar_url, is_pro')
             .eq('id', userId)
             .single();
+
+        if (error && isNetworkError(error)) {
+            if (!cachedAvatar && metadataAvatar) setAvatarUrl(metadataAvatar);
+            return;
+        }
+        if (data?.avatar_url) AsyncStorage.setItem(avatarCacheKey, data.avatar_url).catch(() => { });
 
         setServerIsPro(!!data?.is_pro);
 
@@ -120,9 +157,33 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     };
 
     useEffect(() => {
+        // Offline with an expired token getSession takes ~25 s: don't keep the app waiting on it
+        let settled = false;
+        const startupTimer = setTimeout(async () => {
+            if (settled) return;
+            const stored = await readStoredSession();
+            if (settled) return;
+            if (stored) {
+                setStoredSessionMode(true);
+                setSession(stored);
+                fetchProfile(stored.user.id, stored.user.user_metadata?.avatar_url);
+            }
+            setLoading(false);
+        }, SESSION_STARTUP_TIMEOUT_MS);
+
         // Check active sessions and set the user
-        supabase.auth.getSession().then(({ data: { session }, error }) => {
-            if (error) {
+        supabase.auth.getSession().then(async ({ data: { session }, error }) => {
+            settled = true;
+            clearTimeout(startupTimer);
+            if (error && isNetworkError(error)) {
+                // Offline with an expired token: stay signed in, refresh once the connection is back
+                const stored = await readStoredSession();
+                if (stored) {
+                    setStoredSessionMode(true);
+                    setSession(stored);
+                    fetchProfile(stored.user.id, stored.user.user_metadata?.avatar_url);
+                }
+            } else if (error) {
                 console.error("AuthProvider: Error getting session:", error.message);
                 if (error.message.includes("Refresh Token")) {
                     console.log("AuthProvider: tailored sign out for invalid refresh token");
@@ -132,6 +193,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                     setAvatarUrl(null);
                 }
             } else {
+                if (session) setStoredSessionMode(false);
                 setSession(session);
                 if (session?.user) {
                     // Always fetch from DB first, passing metadata as fallback
@@ -142,7 +204,18 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         });
 
         // Listen for changes to auth state
-        const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+        const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
+            if (event === 'INITIAL_SESSION' && !session) {
+                // Same offline case as above: a saved session that couldn't be refreshed yet
+                const stored = await readStoredSession();
+                if (stored) {
+                    setStoredSessionMode(true);
+                    setSession(stored);
+                    setLoading(false);
+                    return;
+                }
+            }
+            if (session) setStoredSessionMode(false);
             if (event === 'SIGNED_IN' && session?.user) trackSignIn(session.user);
             // A guest's on-device list moves into the account (INITIAL_SESSION retries a failed move).
             // Started before setSession so list screens refetching on the new user can wait for it.
@@ -160,7 +233,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             setLoading(false);
         });
 
-        return () => subscription.unsubscribe();
+        return () => {
+            clearTimeout(startupTimer);
+            subscription.unsubscribe();
+        };
     }, []);
 
     // Handle deep links for Supabase Auth on Native
@@ -209,6 +285,24 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         }
         prevUserId.current = userId;
     }, [userId]);
+
+    // The list sync queue sends this user's offline changes
+    useEffect(() => {
+        setListSyncUser(userId);
+    }, [userId]);
+
+    // Offline, the token auto-refresh only queues up failing retries: pause it until we're back.
+    // Back online after starting offline: refresh the saved session (emits TOKEN_REFRESHED).
+    useEffect(() => {
+        return subscribeConnectivity(online => {
+            if (!online) {
+                supabase.auth.stopAutoRefresh();
+                return;
+            }
+            if (AppState.currentState === 'active') supabase.auth.startAutoRefresh();
+            if (usingStoredSession.current) supabase.auth.getSession().catch(() => { });
+        });
+    }, []);
 
     // Retry a guest list move that failed (e.g. offline at sign-in) whenever the app comes back
     useEffect(() => {

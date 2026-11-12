@@ -430,8 +430,20 @@ export const translations = {
             retry: 'Retry',
         },
         offline: {
-            title: 'No Internet Connection',
-            message: 'Some features may be unavailable.',
+            title: "Offline",
+            savedData: "Showing saved data",
+            pending: { one: "1 change will sync", other: "{{count}} changes will sync" },
+            details: "Your lists and anime you've opened work offline. Search, Arena and sharing need a connection.",
+            backOnline: "Back online",
+            synced: { one: "1 change synced", other: "{{count}} changes synced" },
+            syncFailed: { one: "1 change couldn't be saved", other: "{{count}} changes couldn't be saved" },
+            needsConnection: "This needs an internet connection.",
+            detailUnavailable: "This anime isn't saved for offline use yet. It will load when you're back online.",
+            searchUnavailable: "Search needs an internet connection. Your lists still work offline.",
+            updateFailed: "Couldn't save your change. Please try again.",
+            loadFailed: "Couldn't load this. Please try again.",
+            retry: "Try again",
+            goBack: "Go back",
         },
         terms: {
             title: 'Terms of Service',
@@ -1012,8 +1024,20 @@ export const translations = {
             retry: 'Tekrar dene',
         },
         offline: {
-            title: 'İnternet Bağlantısı Yok',
-            message: 'Bazı özellikler kullanılamayabilir.',
+            title: "Çevrimdışı",
+            savedData: "Kayıtlı veriler gösteriliyor",
+            pending: { one: "1 değişiklik senkronize edilecek", other: "{{count}} değişiklik senkronize edilecek" },
+            details: "Listelerin ve açtığın animeler internetsiz de çalışır. Arama, Arena ve paylaşım için bağlantı gerekir.",
+            backOnline: "Tekrar çevrimiçi",
+            synced: { one: "1 değişiklik senkronize edildi", other: "{{count}} değişiklik senkronize edildi" },
+            syncFailed: { one: "1 değişiklik kaydedilemedi", other: "{{count}} değişiklik kaydedilemedi" },
+            needsConnection: "Bunun için internet bağlantısı gerekiyor.",
+            detailUnavailable: "Bu anime henüz çevrimdışı kullanım için kaydedilmedi. Bağlantı gelince yüklenecek.",
+            searchUnavailable: "Arama için internet gerekiyor. Listelerin çevrimdışı da çalışır.",
+            updateFailed: "Değişikliğin kaydedilemedi. Lütfen tekrar dene.",
+            loadFailed: "Yüklenemedi. Lütfen tekrar dene.",
+            retry: "Tekrar dene",
+            goBack: "Geri dön",
         },
         terms: {
             title: 'Kullanım Koşulları',
@@ -1594,8 +1618,20 @@ export const translations = {
             retry: '再試行',
         },
         offline: {
-            title: 'インターネット接続がありません',
-            message: '一部の機能が利用できない場合があります。',
+            title: "オフライン",
+            savedData: "保存済みのデータを表示中",
+            pending: { one: "1件の変更を同期待ち", other: "{{count}}件の変更を同期待ち" },
+            details: "リストと開いたことのあるアニメはオフラインでも使えます。検索・アリーナ・共有には接続が必要です。",
+            backOnline: "オンラインに戻りました",
+            synced: { one: "1件の変更を同期しました", other: "{{count}}件の変更を同期しました" },
+            syncFailed: { one: "1件の変更を保存できませんでした", other: "{{count}}件の変更を保存できませんでした" },
+            needsConnection: "インターネット接続が必要です。",
+            detailUnavailable: "このアニメはまだオフライン用に保存されていません。接続が戻ると読み込まれます。",
+            searchUnavailable: "検索にはインターネット接続が必要です。リストはオフラインでも使えます。",
+            updateFailed: "変更を保存できませんでした。もう一度お試しください。",
+            loadFailed: "読み込めませんでした。もう一度お試しください。",
+            retry: "再試行",
+            goBack: "戻る",
         },
         terms: {
             title: '利用規約',
@@ -2176,8 +2212,20 @@ export const translations = {
             retry: 'Повторить',
         },
         offline: {
-            title: 'Нет подключения к Интернету',
-            message: 'Некоторые функции могут быть недоступны.',
+            title: "Офлайн",
+            savedData: "Показаны сохранённые данные",
+            pending: { one: "1 изменение будет синхронизировано", other: "Изменений к синхронизации: {{count}}" },
+            details: "Ваши списки и открытые аниме работают офлайн. Для поиска, Арены и отправки ссылок нужен интернет.",
+            backOnline: "Снова онлайн",
+            synced: { one: "1 изменение синхронизировано", other: "Синхронизировано изменений: {{count}}" },
+            syncFailed: { one: "Не удалось сохранить 1 изменение", other: "Не удалось сохранить изменений: {{count}}" },
+            needsConnection: "Для этого нужно подключение к интернету.",
+            detailUnavailable: "Это аниме ещё не сохранено для офлайн-доступа. Оно загрузится, когда появится связь.",
+            searchUnavailable: "Для поиска нужен интернет. Ваши списки работают и офлайн.",
+            updateFailed: "Не удалось сохранить изменение. Попробуйте ещё раз.",
+            loadFailed: "Не удалось загрузить. Попробуйте ещё раз.",
+            retry: "Повторить",
+            goBack: "Назад",
         },
         terms: {
             title: 'Условия использования',
@@ -2722,8 +2770,20 @@ export const translations = {
             retry: 'Erneut versuchen',
         },
         offline: {
-            title: 'Keine Internetverbindung',
-            message: 'Einige Funktionen sind möglicherweise nicht verfügbar.',
+            title: "Offline",
+            savedData: "Gespeicherte Daten werden angezeigt",
+            pending: { one: "1 Änderung wird synchronisiert", other: "{{count}} Änderungen werden synchronisiert" },
+            details: "Deine Listen und bereits geöffnete Anime funktionieren offline. Suche, Arena und Teilen brauchen eine Verbindung.",
+            backOnline: "Wieder online",
+            synced: { one: "1 Änderung synchronisiert", other: "{{count}} Änderungen synchronisiert" },
+            syncFailed: { one: "1 Änderung konnte nicht gespeichert werden", other: "{{count}} Änderungen konnten nicht gespeichert werden" },
+            needsConnection: "Dafür ist eine Internetverbindung nötig.",
+            detailUnavailable: "Dieser Anime ist noch nicht offline gespeichert. Er lädt, sobald du wieder online bist.",
+            searchUnavailable: "Die Suche braucht eine Internetverbindung. Deine Listen funktionieren auch offline.",
+            updateFailed: "Deine Änderung konnte nicht gespeichert werden. Bitte versuche es erneut.",
+            loadFailed: "Konnte nicht geladen werden. Bitte versuche es erneut.",
+            retry: "Erneut versuchen",
+            goBack: "Zurück",
         },
         terms: {
             title: 'Nutzungsbedingungen',
@@ -3304,8 +3364,20 @@ export const translations = {
             retry: 'إعادة المحاولة',
         },
         offline: {
-            title: 'لا يوجد اتصال بالإنترنت',
-            message: 'قد تكون بعض الميزات غير متوفرة.',
+            title: "غير متصل",
+            savedData: "يتم عرض البيانات المحفوظة",
+            pending: { one: "ستتم مزامنة تغيير واحد", other: "ستتم مزامنة {{count}} تغييرات" },
+            details: "تعمل قوائمك والأنمي الذي فتحته دون اتصال. يحتاج البحث والساحة والمشاركة إلى اتصال.",
+            backOnline: "عاد الاتصال",
+            synced: { one: "تمت مزامنة تغيير واحد", other: "تمت مزامنة {{count}} تغييرات" },
+            syncFailed: { one: "تعذّر حفظ تغيير واحد", other: "تعذّر حفظ {{count}} تغييرات" },
+            needsConnection: "يتطلب هذا اتصالاً بالإنترنت.",
+            detailUnavailable: "لم يُحفظ هذا الأنمي للاستخدام دون اتصال بعد. سيتم تحميله عند عودة الاتصال.",
+            searchUnavailable: "يتطلب البحث اتصالاً بالإنترنت. قوائمك تعمل دون اتصال.",
+            updateFailed: "تعذّر حفظ التغيير. يرجى المحاولة مرة أخرى.",
+            loadFailed: "تعذّر التحميل. يرجى المحاولة مرة أخرى.",
+            retry: "إعادة المحاولة",
+            goBack: "رجوع",
         },
         terms: {
             title: 'شروط الخدمة',
@@ -3886,8 +3958,20 @@ export const translations = {
             retry: 'Reintentar',
         },
         offline: {
-            title: 'Sin Conexión a Internet',
-            message: 'Algunas funciones pueden no estar disponibles.',
+            title: "Sin conexión",
+            savedData: "Mostrando datos guardados",
+            pending: { one: "1 cambio se sincronizará", other: "{{count}} cambios se sincronizarán" },
+            details: "Tus listas y los anime que ya abriste funcionan sin conexión. La búsqueda, la Arena y compartir necesitan conexión.",
+            backOnline: "Conexión restablecida",
+            synced: { one: "1 cambio sincronizado", other: "{{count}} cambios sincronizados" },
+            syncFailed: { one: "No se pudo guardar 1 cambio", other: "No se pudieron guardar {{count}} cambios" },
+            needsConnection: "Esto necesita conexión a internet.",
+            detailUnavailable: "Este anime aún no está guardado para usar sin conexión. Se cargará cuando vuelvas a estar en línea.",
+            searchUnavailable: "La búsqueda necesita conexión a internet. Tus listas funcionan sin conexión.",
+            updateFailed: "No se pudo guardar tu cambio. Inténtalo de nuevo.",
+            loadFailed: "No se pudo cargar. Inténtalo de nuevo.",
+            retry: "Reintentar",
+            goBack: "Volver",
         },
         terms: {
             title: 'Términos de Servicio',
@@ -4468,8 +4552,20 @@ export const translations = {
             retry: 'Tentar novamente',
         },
         offline: {
-            title: 'Sem Conexão com a Internet',
-            message: 'Alguns recursos podem não estar disponíveis.',
+            title: "Offline",
+            savedData: "Mostrando dados salvos",
+            pending: { one: "1 alteração será sincronizada", other: "{{count}} alterações serão sincronizadas" },
+            details: "Suas listas e os animes que você já abriu funcionam offline. Busca, Arena e compartilhamento precisam de conexão.",
+            backOnline: "Online novamente",
+            synced: { one: "1 alteração sincronizada", other: "{{count}} alterações sincronizadas" },
+            syncFailed: { one: "Não foi possível salvar 1 alteração", other: "Não foi possível salvar {{count}} alterações" },
+            needsConnection: "Isso precisa de conexão com a internet.",
+            detailUnavailable: "Este anime ainda não foi salvo para uso offline. Ele vai carregar quando você voltar a ficar online.",
+            searchUnavailable: "A busca precisa de conexão com a internet. Suas listas funcionam offline.",
+            updateFailed: "Não foi possível salvar sua alteração. Tente novamente.",
+            loadFailed: "Não foi possível carregar. Tente novamente.",
+            retry: "Tentar novamente",
+            goBack: "Voltar",
         },
         terms: {
             title: 'Termos de Serviço',
@@ -5050,8 +5146,20 @@ export const translations = {
             retry: 'Coba lagi',
         },
         offline: {
-            title: 'Tidak Ada Koneksi Internet',
-            message: 'Beberapa fitur mungkin tidak tersedia.',
+            title: "Offline",
+            savedData: "Menampilkan data tersimpan",
+            pending: { one: "1 perubahan akan disinkronkan", other: "{{count}} perubahan akan disinkronkan" },
+            details: "Daftar kamu dan anime yang pernah dibuka tetap berfungsi offline. Pencarian, Arena, dan berbagi butuh koneksi.",
+            backOnline: "Kembali online",
+            synced: { one: "1 perubahan disinkronkan", other: "{{count}} perubahan disinkronkan" },
+            syncFailed: { one: "1 perubahan gagal disimpan", other: "{{count}} perubahan gagal disimpan" },
+            needsConnection: "Ini memerlukan koneksi internet.",
+            detailUnavailable: "Anime ini belum disimpan untuk offline. Akan dimuat saat kamu kembali online.",
+            searchUnavailable: "Pencarian memerlukan koneksi internet. Daftar kamu tetap berfungsi offline.",
+            updateFailed: "Perubahan gagal disimpan. Silakan coba lagi.",
+            loadFailed: "Gagal memuat. Silakan coba lagi.",
+            retry: "Coba lagi",
+            goBack: "Kembali",
         },
         terms: {
             title: 'Ketentuan Layanan',
@@ -5668,8 +5776,20 @@ export const translations = {
             retry: 'फिर से कोशिश करें',
         },
         offline: {
-            title: 'कोई इंटरनेट कनेक्शन नहीं',
-            message: 'कुछ सुविधाएं अनुपलब्ध हो सकती हैं।',
+            title: "ऑफ़लाइन",
+            savedData: "सहेजा गया डेटा दिखाया जा रहा है",
+            pending: { one: "1 बदलाव सिंक होगा", other: "{{count}} बदलाव सिंक होंगे" },
+            details: "आपकी सूचियाँ और खोले गए एनीमे ऑफ़लाइन भी काम करते हैं। खोज, एरीना और शेयर करने के लिए कनेक्शन चाहिए।",
+            backOnline: "फिर से ऑनलाइन",
+            synced: { one: "1 बदलाव सिंक हुआ", other: "{{count}} बदलाव सिंक हुए" },
+            syncFailed: { one: "1 बदलाव सहेजा नहीं जा सका", other: "{{count}} बदलाव सहेजे नहीं जा सके" },
+            needsConnection: "इसके लिए इंटरनेट कनेक्शन चाहिए।",
+            detailUnavailable: "यह एनीमे अभी ऑफ़लाइन उपयोग के लिए सहेजा नहीं गया है। कनेक्शन लौटने पर लोड होगा।",
+            searchUnavailable: "खोज के लिए इंटरनेट चाहिए। आपकी सूचियाँ ऑफ़लाइन भी काम करती हैं।",
+            updateFailed: "आपका बदलाव सहेजा नहीं जा सका। कृपया फिर से कोशिश करें।",
+            loadFailed: "लोड नहीं हो सका। कृपया फिर से कोशिश करें।",
+            retry: "फिर से कोशिश करें",
+            goBack: "वापस जाएँ",
         },
         terms: {
             title: 'सेवा की शर्तें',
@@ -5824,6 +5944,22 @@ export const translations = {
         }
     },
     fr: {
+        offline: {
+            title: "Hors ligne",
+            savedData: "Données enregistrées affichées",
+            pending: { one: "1 modification sera synchronisée", other: "{{count}} modifications seront synchronisées" },
+            details: "Vos listes et les anime déjà ouverts fonctionnent hors ligne. La recherche, l’Arène et le partage nécessitent une connexion.",
+            backOnline: "De nouveau en ligne",
+            synced: { one: "1 modification synchronisée", other: "{{count}} modifications synchronisées" },
+            syncFailed: { one: "1 modification n’a pas pu être enregistrée", other: "{{count}} modifications n’ont pas pu être enregistrées" },
+            needsConnection: "Une connexion Internet est nécessaire.",
+            detailUnavailable: "Cet anime n’est pas encore enregistré hors ligne. Il se chargera dès votre retour en ligne.",
+            searchUnavailable: "La recherche nécessite une connexion Internet. Vos listes fonctionnent hors ligne.",
+            updateFailed: "Impossible d’enregistrer votre modification. Veuillez réessayer.",
+            loadFailed: "Chargement impossible. Veuillez réessayer.",
+            retry: "Réessayer",
+            goBack: "Retour",
+        },
         "pulse": {
             "title": "Fil de la commu",
             "watching": "{user} a commencé {anime}",
@@ -6592,10 +6728,6 @@ export const translations = {
             "message": "Notre fournisseur de données ne répond pas. Réessaie dans un instant.",
             "retry": "Réessayer"
         },
-        "offline": {
-            "title": "Pas de connexion Internet",
-            "message": "Certaines fonctions peuvent être indisponibles."
-        },
         "terms": {
             "title": "Conditions d'utilisation",
             "readAppleEula": "Lire le CLUF standard d'Apple",
@@ -6785,6 +6917,22 @@ export const translations = {
         }
     },
     it: {
+        offline: {
+            title: "Offline",
+            savedData: "Dati salvati in visualizzazione",
+            pending: { one: "1 modifica verrà sincronizzata", other: "{{count}} modifiche verranno sincronizzate" },
+            details: "Le tue liste e gli anime già aperti funzionano offline. Ricerca, Arena e condivisione richiedono una connessione.",
+            backOnline: "Di nuovo online",
+            synced: { one: "1 modifica sincronizzata", other: "{{count}} modifiche sincronizzate" },
+            syncFailed: { one: "Impossibile salvare 1 modifica", other: "Impossibile salvare {{count}} modifiche" },
+            needsConnection: "Serve una connessione a Internet.",
+            detailUnavailable: "Questo anime non è ancora salvato per l’uso offline. Verrà caricato quando tornerai online.",
+            searchUnavailable: "La ricerca richiede una connessione a Internet. Le tue liste funzionano offline.",
+            updateFailed: "Impossibile salvare la modifica. Riprova.",
+            loadFailed: "Impossibile caricare. Riprova.",
+            retry: "Riprova",
+            goBack: "Indietro",
+        },
         "pulse": {
             "title": "Community Pulse",
             "watching": "{user} ha iniziato {anime}",
@@ -7553,10 +7701,6 @@ export const translations = {
             "message": "Il nostro fornitore di dati non risponde. Riprova tra poco.",
             "retry": "Riprova"
         },
-        "offline": {
-            "title": "Nessuna connessione a Internet",
-            "message": "Alcune funzioni potrebbero non essere disponibili."
-        },
         "terms": {
             "title": "Termini di servizio",
             "readAppleEula": "Leggi l'EULA standard di Apple",
@@ -7746,6 +7890,22 @@ export const translations = {
         }
     },
     pl: {
+        offline: {
+            title: "Offline",
+            savedData: "Wyświetlane są zapisane dane",
+            pending: { one: "1 zmiana zostanie zsynchronizowana", other: "Zmiany do synchronizacji: {{count}}" },
+            details: "Twoje listy i otwierane wcześniej anime działają offline. Wyszukiwanie, Arena i udostępnianie wymagają połączenia.",
+            backOnline: "Znów online",
+            synced: { one: "Zsynchronizowano 1 zmianę", other: "Zsynchronizowane zmiany: {{count}}" },
+            syncFailed: { one: "Nie udało się zapisać 1 zmiany", other: "Niezapisane zmiany: {{count}}" },
+            needsConnection: "Wymaga połączenia z internetem.",
+            detailUnavailable: "To anime nie jest jeszcze zapisane offline. Załaduje się po przywróceniu połączenia.",
+            searchUnavailable: "Wyszukiwanie wymaga połączenia z internetem. Twoje listy działają offline.",
+            updateFailed: "Nie udało się zapisać zmiany. Spróbuj ponownie.",
+            loadFailed: "Nie udało się wczytać. Spróbuj ponownie.",
+            retry: "Spróbuj ponownie",
+            goBack: "Wróć",
+        },
         "pulse": {
             "title": "Puls fanów",
             "watching": "{user} zaczyna oglądać {anime}",
@@ -8514,10 +8674,6 @@ export const translations = {
             "message": "Nasz dostawca danych nie odpowiada. Spróbuj ponownie za chwilę.",
             "retry": "Ponów"
         },
-        "offline": {
-            "title": "Brak połączenia z internetem",
-            "message": "Niektóre funkcje mogą być niedostępne."
-        },
         "terms": {
             "title": "Warunki korzystania",
             "readAppleEula": "Przeczytaj standardową umowę EULA Apple",
@@ -8707,6 +8863,22 @@ export const translations = {
         }
     },
     vi: {
+        offline: {
+            title: "Ngoại tuyến",
+            savedData: "Đang hiển thị dữ liệu đã lưu",
+            pending: { one: "1 thay đổi sẽ được đồng bộ", other: "{{count}} thay đổi sẽ được đồng bộ" },
+            details: "Danh sách và anime bạn đã mở vẫn dùng được khi ngoại tuyến. Tìm kiếm, Đấu trường và chia sẻ cần kết nối.",
+            backOnline: "Đã trực tuyến trở lại",
+            synced: { one: "Đã đồng bộ 1 thay đổi", other: "Đã đồng bộ {{count}} thay đổi" },
+            syncFailed: { one: "Không thể lưu 1 thay đổi", other: "Không thể lưu {{count}} thay đổi" },
+            needsConnection: "Cần có kết nối Internet.",
+            detailUnavailable: "Anime này chưa được lưu để xem ngoại tuyến. Sẽ tải khi bạn có mạng trở lại.",
+            searchUnavailable: "Tìm kiếm cần kết nối Internet. Danh sách của bạn vẫn dùng được ngoại tuyến.",
+            updateFailed: "Không thể lưu thay đổi. Vui lòng thử lại.",
+            loadFailed: "Không thể tải. Vui lòng thử lại.",
+            retry: "Thử lại",
+            goBack: "Quay lại",
+        },
         "pulse": {
             "title": "Nhịp cộng đồng",
             "watching": "{user} bắt đầu xem {anime}",
@@ -9475,10 +9647,6 @@ export const translations = {
             "message": "Nhà cung cấp dữ liệu đang không phản hồi. Vui lòng thử lại sau ít phút.",
             "retry": "Thử lại"
         },
-        "offline": {
-            "title": "Không có kết nối Internet",
-            "message": "Một số tính năng có thể không khả dụng."
-        },
         "terms": {
             "title": "Điều khoản dịch vụ",
             "readAppleEula": "Đọc EULA tiêu chuẩn của Apple",
@@ -9668,6 +9836,22 @@ export const translations = {
         }
     },
     th: {
+        offline: {
+            title: "ออฟไลน์",
+            savedData: "กำลังแสดงข้อมูลที่บันทึกไว้",
+            pending: { one: "1 การเปลี่ยนแปลงจะซิงค์ภายหลัง", other: "{{count}} การเปลี่ยนแปลงจะซิงค์ภายหลัง" },
+            details: "รายการของคุณและอนิเมะที่เคยเปิดใช้งานได้แบบออฟไลน์ การค้นหา อารีน่า และการแชร์ต้องใช้การเชื่อมต่อ",
+            backOnline: "กลับมาออนไลน์แล้ว",
+            synced: { one: "ซิงค์ 1 การเปลี่ยนแปลงแล้ว", other: "ซิงค์ {{count}} การเปลี่ยนแปลงแล้ว" },
+            syncFailed: { one: "บันทึก 1 การเปลี่ยนแปลงไม่สำเร็จ", other: "บันทึก {{count}} การเปลี่ยนแปลงไม่สำเร็จ" },
+            needsConnection: "ต้องใช้การเชื่อมต่ออินเทอร์เน็ต",
+            detailUnavailable: "อนิเมะนี้ยังไม่ได้บันทึกไว้สำหรับออฟไลน์ จะโหลดเมื่อกลับมาออนไลน์",
+            searchUnavailable: "การค้นหาต้องใช้อินเทอร์เน็ต รายการของคุณยังใช้งานได้แบบออฟไลน์",
+            updateFailed: "บันทึกการเปลี่ยนแปลงไม่สำเร็จ โปรดลองอีกครั้ง",
+            loadFailed: "โหลดไม่สำเร็จ โปรดลองอีกครั้ง",
+            retry: "ลองอีกครั้ง",
+            goBack: "ย้อนกลับ",
+        },
         "pulse": {
             "title": "ชีพจรคอมมู",
             "watching": "{user} เริ่มดู {anime}",
@@ -10435,10 +10619,6 @@ export const translations = {
             "title": "ตอนนี้ยังใช้ข้อมูลอนิเมะไม่ได้",
             "message": "ผู้ให้บริการข้อมูลของเราไม่ตอบสนอง ลองใหม่อีกสักครู่",
             "retry": "ลองใหม่"
-        },
-        "offline": {
-            "title": "ไม่มีการเชื่อมต่ออินเทอร์เน็ต",
-            "message": "บางฟีเจอร์อาจใช้งานไม่ได้"
         },
         "terms": {
             "title": "ข้อกำหนดการให้บริการ",

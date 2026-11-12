@@ -6,6 +6,10 @@ import { useRouter, useFocusEffect } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { supabase } from '../../lib/supabase';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getSessionOfflineAware, isUsingStoredSession } from '../../lib/session';
+import { isNetworkError, isOnlineNow } from '../../lib/connectivity';
+import { useOnReconnect } from '../../context/NetworkContext';
 import { List } from '../../types/lists';
 import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
@@ -40,11 +44,23 @@ export default function MyListsScreen() {
     const fetchLists = async () => {
         try {
             setLoading(true);
-            const { data: { session } } = await supabase.auth.getSession();
+            const session = await getSessionOfflineAware();
 
             if (!session) {
                 setLists([]);
                 setSharedLists([]);
+                return;
+            }
+
+            // Offline: the lists as they were last loaded
+            const cacheKey = `custom_lists_cache_${session.user.id}`;
+            if (!isOnlineNow() || isUsingStoredSession()) {
+                const cached = await AsyncStorage.getItem(cacheKey).catch(() => null);
+                if (cached) {
+                    const { mine, shared } = JSON.parse(cached);
+                    setLists(mine || []);
+                    setSharedLists(shared || []);
+                }
                 return;
             }
 
@@ -77,10 +93,12 @@ export default function MyListsScreen() {
                 .sort((a: any, b: any) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
 
             setSharedLists(formattedSharedLists);
+            AsyncStorage.setItem(cacheKey, JSON.stringify({ mine: myData || [], shared: formattedSharedLists })).catch(() => { });
 
         } catch (error) {
             console.error('Error fetching lists:', error);
-            Alert.alert('Error', 'Failed to load your lists.');
+            // A dropped connection keeps what's on screen; the offline indicator explains it
+            if (!isNetworkError(error)) Alert.alert(t('common.error'), t('offline.loadFailed'));
         } finally {
             setLoading(false);
             setRefreshing(false);
@@ -97,6 +115,8 @@ export default function MyListsScreen() {
         setRefreshing(true);
         fetchLists();
     };
+
+    useOnReconnect(() => fetchLists());
 
     const leaveSharedList = (listId: string, listTitle: string) => {
         if (Platform.OS === 'web') {

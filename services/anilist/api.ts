@@ -9,6 +9,7 @@
  */
 
 import { fetchGraphQL } from './client';
+import { isOnlineNow } from '../../lib/connectivity';
 import {
   ANIME_PAGE_QUERY,
   ANIME_DETAIL_QUERY,
@@ -72,6 +73,7 @@ export const anilistApi = {
       isAdult: false,
     }, {
       cacheKey: `top_anime_${page}`,
+      persist: true,
     });
     return normalizeMediaPage(data, page);
   },
@@ -85,20 +87,23 @@ export const anilistApi = {
     if (isNaN(numericId)) throw new Error(`Invalid anime ID: ${id}`);
 
     let result: { Media: any } | null = null;
+    // Offline, the MAL-ID lookup fails without a saved copy; the AniList-ID one may still have one
+    let offlineError: unknown = null;
 
     // 1. Try by MAL ID first
     try {
       result = await fetchGraphQL<{ Media: any }>(
         ANIME_DETAIL_QUERY,
         { idMal: numericId },
-        { cacheKey: `detail_mal_${numericId}`, cacheDuration: 1000 * 60 * 15 }
+        { cacheKey: `detail_mal_${numericId}`, cacheDuration: 1000 * 60 * 15, persist: true }
       );
     } catch (err: any) {
       // Only a genuine 404 means "not a MAL ID". Timeouts, rate limits and network errors
       // must surface as-is — otherwise the AniList-ID fallback 404s and the screen shows
       // a misleading "Anime not found".
       const isNotFound = err?.gqlErrors?.some((e: any) => e.status === 404);
-      if (!isNotFound) throw err;
+      if (!isNotFound && isOnlineNow()) throw err;
+      if (!isNotFound) offlineError = err;
       console.log(`[AniList] MAL ID ${numericId} not found, trying AniList ID fallback…`);
     }
 
@@ -108,7 +113,7 @@ export const anilistApi = {
         result = await fetchGraphQL<{ Media: any }>(
           ANIME_DETAIL_BY_ID_QUERY,
           { id: numericId },
-          { cacheKey: `detail_al_${numericId}`, cacheDuration: 1000 * 60 * 15 }
+          { cacheKey: `detail_al_${numericId}`, cacheDuration: 1000 * 60 * 15, persist: true }
         );
       } catch (err) {
         console.warn(`[AniList] AniList ID ${numericId} fallback lookup failed as well:`, err);
@@ -119,6 +124,7 @@ export const anilistApi = {
       return { data: normalizeMedia(result.Media) };
     }
 
+    if (offlineError) throw offlineError;
     throw new Error(`Anime not found: ${id}`);
   },
 
@@ -175,6 +181,7 @@ export const anilistApi = {
       isAdult: false,
     }, {
       cacheKey: `season_now_${page}`,
+      persist: true,
     });
     return normalizeMediaPage(data, page);
   },
@@ -192,6 +199,7 @@ export const anilistApi = {
       isAdult: false,
     }, {
       cacheKey: `top_airing_${page}`,
+      persist: true,
     });
     return normalizeMediaPage(data, page);
   },
@@ -208,6 +216,7 @@ export const anilistApi = {
       isAdult: false,
     }, {
       cacheKey: `popular_${page}`,
+      persist: true,
     });
     return normalizeMediaPage(data, page);
   },
@@ -262,6 +271,7 @@ export const anilistApi = {
       isAdult: false,
     }, {
       cacheKey: `season_${year}_${season}_${page}`,
+      persist: true,
     });
     return normalizeMediaPage(data, page);
   },
@@ -279,6 +289,7 @@ export const anilistApi = {
       isAdult: false,
     }, {
       cacheKey: `upcoming_${page}`,
+      persist: true,
     });
     return normalizeMediaPage(data, page);
   },
