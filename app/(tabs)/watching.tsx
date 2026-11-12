@@ -24,6 +24,8 @@ import { useWalkthroughTargets, useWalkthroughAutoStart } from '../../context/Wa
 import { useAuth } from '../../context/AuthProvider';
 import { useLanguage } from '../../context/LanguageContext';
 import { useRequireAuth } from '../../hooks/useRequireAuth';
+import { getGuestList, saveGuestEntry, waitForGuestMigration } from '../../lib/guestList';
+import { GuestListBanner } from '../../components/GuestListBanner';
 
 const { width } = Dimensions.get('window');
 
@@ -138,14 +140,14 @@ export default function WatchingScreen() {
     try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) {
-        // Guest: never show a previous user's data
-        setWatchingList([]);
+        // Guest: their on-device list only, never a previous user's data
+        const guestList = await getGuestList();
+        setWatchingList(guestList.filter(item => item.status === 'watching') as AnimeListItem[]);
         setAvatarUrl(null);
-        setLoading(false);
-        setRefreshing(false);
         return;
       }
 
+      await waitForGuestMigration();
       const { data: animeData, error: animeError } = await supabase
         .from('user_anime_list')
         .select('*')
@@ -240,6 +242,11 @@ export default function WatchingScreen() {
 
       if (isCompleted) {
         updateData.status = 'completed';
+      }
+
+      if (!authSession) {
+        await saveGuestEntry({ anime_id: item.anime_id, ...updateData });
+        return;
       }
 
       const { error } = await supabase
@@ -349,19 +356,8 @@ export default function WatchingScreen() {
           refreshControl={
             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#FACC15" />
           }
+          ListHeaderComponent={!authSession && watchingList.length > 0 ? <GuestListBanner /> : null}
           ListEmptyComponent={
-            !authSession ? (
-              <View style={styles.emptyContainer}>
-                <Ionicons name="person-circle-outline" size={48} color={colors.subtext} />
-                <Text style={[styles.emptySubText, { color: colors.subtext, maxWidth: 280 }]}>{t('guest.watching_empty')}</Text>
-                <TouchableOpacity
-                  style={[styles.signInButton, { backgroundColor: colors.primary }]}
-                  onPress={() => requireAuth('list')}
-                >
-                  <Text style={styles.signInButtonText}>{t('guest.sign_in')}</Text>
-                </TouchableOpacity>
-              </View>
-            ) : (
             <View style={styles.emptyContainer}>
               <Ionicons name={searchQuery ? "search" : "play-circle-outline"} size={48} color={colors.subtext} />
               <Text style={[styles.emptyText, { color: colors.subtext }]}>
@@ -371,7 +367,6 @@ export default function WatchingScreen() {
                 <Text style={[styles.emptySubText, { color: colors.subtext }]}>{t('watchingTab.emptyDesc')}</Text>
               )}
             </View>
-            )
           }
         />
       )}

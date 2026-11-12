@@ -22,7 +22,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { upperCase } from '../lib/textCase';
 import { useAuth } from '../context/AuthProvider';
-import { useRequireAuth } from '../hooks/useRequireAuth';
+import { getGuestEntry, saveGuestEntry } from '../lib/guestList';
 import { supabase } from '../lib/supabase';
 import { analytics } from '../lib/analytics';
 import {
@@ -74,7 +74,6 @@ export default function DiscoverScreen() {
   const { colors, isDark } = useTheme();
   const { t, language } = useLanguage();
   const { session } = useAuth();
-  const requireAuth = useRequireAuth();
   const userId = session?.user.id ?? null;
 
   const [result, setResult] = useState<DiscoverResult | null>(null);
@@ -238,41 +237,44 @@ export default function DiscoverScreen() {
     router.push(`/anime/${item.key}`);
   };
 
-  const saveToPlan = (item: DiscoverItem, position: number) => {
-    requireAuth('list', async () => {
-      const { data: { session: current } } = await supabase.auth.getSession();
-      if (!current) return;
-      setSaved(prev => new Set(prev).add(item.key));
-      const { anime } = item;
-      const { error: saveError } = await supabase.from('user_anime_list').upsert(
-        {
-          user_id: current.user.id,
-          anime_id: item.key,
-          anime_title: anime.title_english || anime.title,
-          anime_image: anime.images?.jpg?.large_image_url,
-          status: 'plan_to_watch',
-          is_favorite: true,
-          total_episodes: anime.episodes || 0,
-          current_episode: 0,
-          score: anime.score,
-          updated_at: new Date().toISOString(),
-        },
+  const saveToPlan = async (item: DiscoverItem, position: number) => {
+    const { data: { session: current } } = await supabase.auth.getSession();
+    setSaved(prev => new Set(prev).add(item.key));
+    const { anime } = item;
+    const row = {
+      anime_id: item.key,
+      anime_title: anime.title_english || anime.title,
+      anime_image: anime.images?.jpg?.large_image_url,
+      status: 'plan_to_watch',
+      is_favorite: true,
+      total_episodes: anime.episodes || 0,
+      current_episode: 0,
+      score: anime.score,
+      updated_at: new Date().toISOString(),
+    };
+    let saveError = null;
+    if (!current) {
+      // Guest: on-device list (an anime already there keeps its status, like ignoreDuplicates)
+      if (!(await getGuestEntry(item.key))) await saveGuestEntry(row);
+    } else {
+      ({ error: saveError } = await supabase.from('user_anime_list').upsert(
+        { ...row, user_id: current.user.id },
         { onConflict: 'user_id, anime_id', ignoreDuplicates: true }
-      );
-      if (saveError) {
-        console.error('[Discover] save failed:', saveError);
-        setSaved(prev => {
-          const next = new Set(prev);
-          next.delete(item.key);
-          return next;
-        });
-        Alert.alert(t('common.error', { defaultValue: 'Error' }), t('discover.saveError'));
-        return;
-      }
-      recommendationService.clearCache();
-      analytics.track('discover_item_saved', { position, reason: item.reasons[0]?.type, match: item.match });
-      analytics.track('anime_list_status_changed', { anime_id: item.key, from: null, to: 'plan_to_watch' });
-    });
+      ));
+    }
+    if (saveError) {
+      console.error('[Discover] save failed:', saveError);
+      setSaved(prev => {
+        const next = new Set(prev);
+        next.delete(item.key);
+        return next;
+      });
+      Alert.alert(t('common.error', { defaultValue: 'Error' }), t('discover.saveError'));
+      return;
+    }
+    recommendationService.clearCache();
+    analytics.track('discover_item_saved', { position, reason: item.reasons[0]?.type, match: item.match });
+    analytics.track('anime_list_status_changed', { anime_id: item.key, from: null, to: 'plan_to_watch', source: 'discover' });
   };
 
   const hide = async (item: DiscoverItem, position: number) => {

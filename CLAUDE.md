@@ -15,7 +15,7 @@ eas build --profile development|preview|production --platform ios|android
 
 There is no test suite. Root-level `test-*.js` / `test_*.js` and `scripts/test_*.js` are ad-hoc Node scripts run directly (`node scripts/foo.js`), not a test runner.
 
-Env vars: `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY` (in `.env`). RevenueCat keys are in `constants/Config.ts`.
+Env vars: `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY` (in `.env`). `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` / `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` turn on native Google sign-in (`lib/googleAuth.native.ts`); the iOS one also adds the `@react-native-google-signin` plugin via `app.config.js`. Without them Google sign-in uses the browser flow. RevenueCat keys are in `constants/Config.ts`.
 
 When bumping a release, update `version` in both `package.json` and `app.json`, plus `ios.buildNumber` and `android.versionCode` in `app.json`.
 
@@ -42,7 +42,7 @@ Claude performs GitHub and Supabase operations directly in this repo.
 
 **Anime data — AniList only, behind a Jikan-shaped facade.** The Jikan (MyAnimeList) REST API shut down in September 2026; AniList GraphQL is the only anime data source. Never add calls to `api.jikan.moe` — remaining ones are dead code: `services/jikanApi.ts`, the "ultimate fallback" in `services/anilist/api.ts` (`getAnimeDetails`), `test-jikan.js`, `scripts/seed_arena_pools.js`. Screens still import `{ Anime, jikanApi }` from `lib/jikan.ts`, which now delegates to `services/anilist/api.ts`; `services/anilist/normalizer.ts` converts AniList media into the Jikan-shaped `Anime` type (incl. `mal_id`, Jikan genre-ID → AniList genre-name mapping). Keep that contract when adding fields. `services/anilist/client.ts#fetchGraphQL` is the single HTTP entry point: global request throttling (350 ms spacing), 429 retry/back-off, and an in-memory cache via `cacheKey`. Avoid firing many parallel AniList queries — rate-limit loops have been a recurring bug. `services/anilistApi.ts` is a separate airing-schedule fetcher used by the calendar tab. The `jikanApi` / `mal_id` names are historical; IDs passed around are resolved against AniList (`idMal` first, then AniList `id`).
 
-**Supabase.** Arena saves only the final quiz winner to `arena_results`; per-match stats were intentionally dropped — the legacy `arena_stats` table is unused. Migrations are in `supabase/migrations/` plus loose `supabase/*_migration.sql` files.
+**Supabase.** Guests keep their anime list on the device (`lib/guestList.ts`, same shape as `user_anime_list` rows); `AuthProvider` merges it into `user_anime_list` on sign-in, and list screens call `waitForGuestMigration()` before reading. Arena saves only the final quiz winner to `arena_results`; per-match stats were intentionally dropped — the legacy `arena_stats` table is unused. Migrations are in `supabase/migrations/` plus loose `supabase/*_migration.sql` files.
 
 **Platform-split modules.** Native-only features use `.native.ts` / `.web.ts` / base `.ts` variants (e.g. `hooks/useInterstitialAd.*`, `lib/tracking.*`, `lib/appleAuth.*`). Ads (`react-native-google-mobile-ads`) are `require`d lazily inside the native hook; the ATT prompt is deferred until the first ad. Premium status comes from `RevenueCatProvider` and suppresses ads.
 

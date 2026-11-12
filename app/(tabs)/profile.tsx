@@ -35,6 +35,7 @@ import { AvatarCutout, AvatarFrame, CUTOUT_WIDTH, DecoratedName, hasBanner, Prof
 import { Top10Showcase } from '../../components/Profile/Top10Showcase';
 import { ContentCardSlot } from '../../components/ContentCard/ContentCardSlot';
 import { analytics } from '../../lib/analytics';
+import { signOutGoogleNative } from '../../lib/googleAuth';
 import { openStoreReviewPage } from '../../lib/reviewPrompt';
 
 import { ThemedSwitch } from '../../components/ThemedSwitch';
@@ -355,6 +356,7 @@ export default function ProfileScreen() {
 
         // Force sign out locally to clear session
         await supabase.auth.signOut();
+        await signOutGoogleNative();
 
         if (Platform.OS === 'web') {
           window.alert('Account deleted successfully. We are sorry to see you go.');

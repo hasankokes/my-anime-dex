@@ -34,18 +34,19 @@ import { useNetwork } from '../../context/NetworkContext';
 import { useAuth } from '../../context/AuthProvider';
 import { supabase } from '../../lib/supabase';
 import { useLanguage } from '../../context/LanguageContext';
-import { useWalkthroughStatus, useWalkthroughTargets, useWalkthroughAutoStart } from '../../context/WalkthroughContext';
+import { useWalkthroughStatus, useWalkthroughTargets } from '../../context/WalkthroughContext';
 import { recommendationService } from '../../services/recommendationService';
 import { useRequireAuth } from '../../hooks/useRequireAuth';
 import { useAniListStatus } from '../../hooks/useAniListStatus';
 import { analytics, queryShape } from '../../lib/analytics';
+import { needsOnboarding } from '../../lib/onboarding';
 
 export default function HomeScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { colors, isDark, toggleTheme } = useTheme();
   const { isConnected, isInternetReachable } = useNetwork();
-  const { session, avatarUrl } = useAuth();
+  const { session, avatarUrl, status: authStatus } = useAuth();
   const requireAuth = useRequireAuth();
   const { t } = useLanguage();
   const { isActive: walkthroughActive, activeWalkthroughId } = useWalkthroughStatus();
@@ -84,7 +85,18 @@ export default function HomeScreen() {
       return true;
     },
   );
-  useWalkthroughAutoStart('home', true, 1200);
+  // First launch: a new guest picks anime they've watched (app/onboarding.tsx). The home tour no
+  // longer starts by itself (most people skipped it on the first card); it stays in Help & Support.
+  useFocusEffect(
+    useCallback(() => {
+      if (authStatus === 'loading') return;
+      let cancelled = false;
+      needsOnboarding(authStatus === 'authenticated').then(need => {
+        if (!cancelled && need) router.push('/onboarding');
+      });
+      return () => { cancelled = true; };
+    }, [authStatus]) // eslint-disable-line react-hooks/exhaustive-deps
+  );
 
   // The tour walks the header top-down, so start it from the top of the feed
   useEffect(() => {
@@ -137,7 +149,6 @@ export default function HomeScreen() {
         setSearchText('');
         setActiveQuery('');
         setIsSearching(false);
-        setIsSearchVisible(false);
         setSelectedCategory(null);
       };
     }, [])
@@ -147,7 +158,6 @@ export default function HomeScreen() {
   const [searchText, setSearchText] = useState(''); // Text in input
   const [activeQuery, setActiveQuery] = useState(''); // Text actually searched
   const [isSearching, setIsSearching] = useState(false); // UI mode
-  const [isSearchVisible, setIsSearchVisible] = useState(false); // Visibility of search bar
   const [isPulseVisible, setIsPulseVisible] = useState(false); // Visibility of community pulse
   const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
   const searchInputRef = useRef<TextInput>(null);
@@ -187,6 +197,16 @@ export default function HomeScreen() {
       }
 
       const { data, pagination } = response;
+
+      // Tracked once results are in, so searches that find nothing show up as result_count 0
+      if (query.trim().length > 0 && pageNum === 1) {
+        analytics.track('search_performed', {
+          source: 'home',
+          ...queryShape(query),
+          category_id: currCategory,
+          result_count: pagination?.items?.total ?? data.length,
+        });
+      }
 
       if (shouldRefresh) {
         setAnimes(data);
@@ -368,7 +388,6 @@ export default function HomeScreen() {
     setActiveQuery(query);
 
     if (query.length > 0) {
-      analytics.track('search_performed', { source: 'home', ...queryShape(query), category_id: selectedCategory });
       setIsSearching(true);
       setPage(1);
       setHasNextPage(true);
@@ -383,7 +402,6 @@ export default function HomeScreen() {
     setSearchText('');
     setActiveQuery('');
     setIsSearching(false);
-    setIsSearchVisible(false);
     setPage(1);
     setHasNextPage(true);
     fetchAnimes(1, true, '', selectedCategory);
@@ -418,34 +436,14 @@ export default function HomeScreen() {
           style={styles.headerLogo}
           contentFit="contain"
         />
-        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-          <Text style={[styles.headerBrandText, { color: colors.text }]}>ANIME</Text>
-          <Text style={[styles.headerBrandText, { color: '#FACC15' }]}>DEX</Text>
-        </View>
+        {/* One Text so it can shrink on narrow phones instead of pushing the header icons off screen */}
+        <Text style={[styles.headerBrandText, { color: colors.text, flexShrink: 1 }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+          MYANIME<Text style={{ color: '#FACC15' }}>DEX</Text>
+        </Text>
       </TouchableOpacity>
 
       {/* Right: Controls */}
       <View style={styles.headerRight}>
-        {/* Search Icon */}
-        <TouchableOpacity ref={searchButtonRef as any} {...({ collapsable: false } as any)} style={styles.iconButton} onPress={() => {
-          setIsSearchVisible(prev => {
-            const next = !prev;
-            if (next) {
-              scrollToTop();
-              setTimeout(() => {
-                if (searchInputRef.current) {
-                  searchInputRef.current.focus();
-                }
-              }, 300);
-            } else {
-              cancelSearch();
-            }
-            return next;
-          });
-        }}>
-          <Ionicons name={isSearchVisible ? "close-outline" : "search-outline"} size={24} color={colors.text} />
-        </TouchableOpacity>
-
         {/* Theme Toggle */}
         <TouchableOpacity
           ref={themeToggleRef as any}
@@ -474,14 +472,12 @@ export default function HomeScreen() {
   const renderHeader = () => (
     <View style={styles.headerContainer} collapsable={false}>
 
-      {/* Search Bar */}
-      {isSearchVisible && (
+      {/* Search Bar (always visible at the top) */}
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 12 }}>
         <View
-          
+          ref={searchButtonRef}
           collapsable={false}
           style={[styles.searchBar, { backgroundColor: colors.inputBg, flex: 1 }]}
-          
         >
           <TouchableOpacity onPress={performSearch}>
             <Ionicons name="search" size={20} color={colors.subtext} style={{ marginRight: 8 }} />
@@ -512,7 +508,6 @@ export default function HomeScreen() {
           )}
         </View>
       </View>
-      )}
 
       {/* Pulse & My Lists Row */}
       {!isSearching && (
@@ -822,6 +817,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginLeft: 0,
+    flexShrink: 1,
+    marginRight: 8,
   },
   headerLogo: {
     width: 110,

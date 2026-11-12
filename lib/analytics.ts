@@ -35,6 +35,9 @@ export type AnalyticsEvent =
     | 'walkthrough_step_viewed'
     | 'walkthrough_completed'
     | 'walkthrough_skipped'
+    | 'onboarding_viewed'
+    | 'onboarding_completed'
+    | 'onboarding_skipped'
     // Auth funnel
     | 'auth_wall_hit'
     | 'login_viewed'
@@ -45,6 +48,9 @@ export type AnalyticsEvent =
     | 'signup_completed'
     | 'login_completed'
     | 'logout'
+    | 'guest_signup_prompt_shown'
+    | 'guest_signup_prompt_accepted'
+    | 'guest_list_migrated'
     | 'password_reset_requested'
     // Core anime actions
     | 'anime_viewed'
@@ -128,6 +134,9 @@ export type AnalyticsEvent =
     | 'restore_failed'
     | 'ad_shown'
     | 'ad_failed'
+    | 'ad_load_failed'
+    | 'reminder_prompt_shown'
+    | 'reminder_prompt_answered'
     | 'review_requested'
     | 'review_store_opened'
     // Content cards
@@ -145,6 +154,8 @@ const OPEN_COUNT_KEY = 'analytics_open_count';
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 let firstOpenAt: number | null = null;
+// Last app-wide properties from setContext, re-registered after reset() clears them
+let lastContext: Record<string, any> = {};
 let identifiedUserId: string | null = null;
 let lastScreenKey: string | null = null;
 
@@ -232,6 +243,7 @@ export const analytics = {
     setContext(props: Props) {
         const cleaned = clean(props);
         if (!cleaned) return;
+        lastContext = { ...lastContext, ...cleaned };
         posthog?.register(cleaned);
         posthog?.setPersonProperties(cleaned, undefined, false);
     },
@@ -257,6 +269,13 @@ export const analytics = {
         posthog?.reset();
         const count = Number(await AsyncStorage.getItem(OPEN_COUNT_KEY).catch(() => null)) || 1;
         await registerDeviceProps(count);
+        // Language, theme etc. don't change on sign-out, so nothing would register them again
+        if (Object.keys(lastContext).length) posthog?.register(lastContext);
+    },
+
+    /** True during the first 24 hours after this device first opened the app. */
+    isFirstDay() {
+        return firstOpenAt != null && Date.now() - firstOpenAt < DAY_MS;
     },
 
     /** The screen the user came from, e.g. to see which screen leads to anime detail views. */

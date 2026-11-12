@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, StyleSheet, Image, Dimensions, Alert, Platform, ActivityIndicator, AppState, TouchableOpacity, TextInput, KeyboardAvoidingView, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, Image, Dimensions, Alert, Platform, ActivityIndicator, AppState, TouchableOpacity, TextInput, KeyboardAvoidingView, ScrollView, Linking } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -10,6 +10,7 @@ import { makeRedirectUri } from 'expo-auth-session';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PREDEFINED_AVATARS } from '../lib/constants';
 import { signInWithAppleNative } from '../lib/appleAuth';
+import { isNativeGoogleAvailable, signInWithGoogleNative } from '../lib/googleAuth';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthProvider';
 import { authIntent } from '../lib/authIntent';
@@ -28,6 +29,24 @@ const BASE_HEIGHT = 812;
 // and let it shrink as much as needed for smaller devices.
 const scale = Math.min(width / BASE_WIDTH, height / BASE_HEIGHT);
 const normalize = (size: number) => Math.round(size * scale);
+
+// Safety after a social sign-in: make sure the profile row exists (in case the trigger failed)
+const ensureProfile = async () => {
+  try {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+    const { data: profile } = await supabase.from('profiles').select('id').eq('id', user.id).single();
+    if (!profile) {
+      await supabase.from('profiles').insert({
+        id: user.id,
+        username: user.user_metadata.full_name || user.email?.split('@')[0] || 'User',
+        avatar_url: user.user_metadata.avatar_url
+      });
+    }
+  } catch (e) {
+
+  }
+};
 
 import { useTheme } from '../context/ThemeContext';
 
@@ -205,6 +224,37 @@ export default function LoginScreen() {
     }
   };
 
+  // Google: native account picker when its client IDs are configured, otherwise the browser flow
+  const performGoogleAuth = async () => {
+    if (!isNativeGoogleAvailable()) {
+      await performOAuth('google');
+      return;
+    }
+
+    analytics.track('login_method_selected', { method: 'google' });
+    try {
+      setLoading(true);
+      const idToken = await signInWithGoogleNative();
+      if (!idToken) {
+        analytics.track('login_failed', { method: 'google', error: 'cancel' });
+        return;
+      }
+
+      const { error } = await supabase.auth.signInWithIdToken({ provider: 'google', token: idToken });
+      if (error) throw error;
+
+      await ensureProfile();
+      checkSession();
+    } catch (e: any) {
+      // e.g. DEVELOPER_ERROR (signing key not registered) or a rejected token: the browser flow still works
+      analytics.track('login_failed', { method: 'google', error: e?.code ?? e?.name, native: true });
+      setLoading(false);
+      await performOAuth('google');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const performOAuth = async (provider: 'google' | 'apple') => {
     analytics.track('login_method_selected', { method: provider });
     try {
@@ -235,18 +285,30 @@ export default function LoginScreen() {
         if (error) throw error;
 
         if (data?.url) {
-          const result = await WebBrowser.openAuthSessionAsync(
-            data.url,
-            redirectTo
-          );
+          // Android reports "dismiss" when the app returns to the foreground a moment before the
+          // redirect link arrives, which dropped the sign-in. Catch that link ourselves.
+          let redirectedUrl: string | null = null;
+          const linkSubscription = Linking.addEventListener('url', ({ url }) => {
+            if (url.startsWith(redirectTo)) redirectedUrl = url;
+          });
+          let result: WebBrowser.WebBrowserAuthSessionResult;
+          try {
+            result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
+            if (result.type === 'dismiss' && Platform.OS === 'android' && !redirectedUrl) {
+              await new Promise((resolve) => setTimeout(resolve, 1500));
+            }
+          } finally {
+            linkSubscription.remove();
+          }
+          const returnUrl = result.type === 'success' ? result.url : redirectedUrl;
 
-          if (result.type !== 'success') {
+          if (!returnUrl) {
             analytics.track('login_failed', { method: provider, error: result.type });
           }
 
-          if (result.type === 'success' && result.url) {
+          if (returnUrl) {
 
-            const url = new URL(result.url);
+            const url = new URL(returnUrl);
             const code = url.searchParams.get('code');
             const access_token = new URLSearchParams(url.hash.substring(1)).get('access_token');
             const refresh_token = new URLSearchParams(url.hash.substring(1)).get('refresh_token');
@@ -262,23 +324,7 @@ export default function LoginScreen() {
               if (sessionError) throw sessionError;
             }
 
-            // Safety: Ensure profile exists (in case trigger failed or user already existed)
-            try {
-              const { data: { user } } = await supabase.auth.getUser();
-              if (user) {
-                const { data: profile } = await supabase.from('profiles').select('id').eq('id', user.id).single();
-                if (!profile) {
-                  await supabase.from('profiles').insert({
-                    id: user.id,
-                    username: user.user_metadata.full_name || user.email?.split('@')[0] || 'User',
-                    avatar_url: user.user_metadata.avatar_url
-                  });
-                }
-              }
-            } catch (e) {
-
-            }
-
+            await ensureProfile();
             checkSession();
           }
         }
@@ -404,7 +450,7 @@ export default function LoginScreen() {
             )}
             <SocialButton
               provider="google"
-              onPress={() => performOAuth('google')}
+              onPress={performGoogleAuth}
               isLoading={loading}
               style={Platform.OS === 'ios' ? { flex: 1 } : undefined}
               iconOnly={Platform.OS === 'ios'}

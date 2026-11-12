@@ -24,6 +24,8 @@ import { useTheme } from '../../context/ThemeContext';
 import { HeaderAvatar } from '../../components/HeaderAvatar';
 import { useAuth } from '../../context/AuthProvider'; // Added useAuth import
 import { useRequireAuth } from '../../hooks/useRequireAuth';
+import { getGuestList, waitForGuestMigration } from '../../lib/guestList';
+import { GuestListBanner } from '../../components/GuestListBanner';
 import { useLanguage } from '../../context/LanguageContext';
 import { useWalkthroughTargets, useWalkthroughAutoStart } from '../../context/WalkthroughContext';
 import { AnimeCard } from '../../components/AnimeCard';
@@ -96,12 +98,15 @@ export default function FavoritesScreen() {
       const isOnline = isConnected && isInternetReachable !== false;
 
       if (!session) {
-        // Guest: never show a previous user's data
-        setFavorites([]);
+        // Guest: their on-device list only, never a previous user's data
+        const guestList = await getGuestList();
+        setFavorites(guestList.filter(item => item.is_favorite) as AnimeListItem[]);
         setLoading(false);
         setRefreshing(false);
         return;
       }
+
+      await waitForGuestMigration();
 
       const CACHE_KEY = `favorites_cache_${session.user.id}`;
 
@@ -424,19 +429,8 @@ export default function FavoritesScreen() {
           refreshControl={
             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#FACC15" />
           }
+          ListHeaderComponent={!authSession && favorites.length > 0 ? <GuestListBanner /> : null}
           ListEmptyComponent={
-            !authSession ? (
-              <View style={styles.emptyContainer}>
-                <Ionicons name="person-circle-outline" size={48} color={colors.subtext} />
-                <Text style={[styles.emptySubText, { color: colors.subtext, maxWidth: 280 }]}>{t('guest.favorites_empty')}</Text>
-                <TouchableOpacity
-                  style={[styles.signInButton, { backgroundColor: colors.primary }]}
-                  onPress={() => requireAuth('favorite')}
-                >
-                  <Text style={styles.signInButtonText}>{t('guest.sign_in')}</Text>
-                </TouchableOpacity>
-              </View>
-            ) : (
             <View style={styles.emptyContainer}>
               <Ionicons name={searchQuery ? "search" : "heart-dislike-outline"} size={48} color={colors.subtext} />
               <Text style={[styles.emptyText, { color: colors.subtext }]}>
@@ -446,7 +440,6 @@ export default function FavoritesScreen() {
                 <Text style={[styles.emptySubText, { color: colors.subtext }]}>{t('favorites.addFavoritesDesc')}</Text>
               )}
             </View>
-            )
           }
         />
       )}

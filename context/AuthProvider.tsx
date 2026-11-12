@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { Platform } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import * as Linking from 'expo-linking';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Session, User } from '@supabase/supabase-js';
@@ -8,6 +8,8 @@ import { authIntent } from '../lib/authIntent';
 import { pendingArenaResult } from '../lib/pendingArenaResult';
 import { recommendationService } from '../services/recommendationService';
 import { analytics } from '../lib/analytics';
+import { signOutGoogleNative } from '../lib/googleAuth';
+import { migrateGuestList } from '../lib/guestList';
 
 // A sign-in within this window of account creation counts as the sign-up (covers email confirmation delays)
 const NEW_ACCOUNT_WINDOW_MS = 30 * 60 * 1000;
@@ -86,6 +88,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         setAvatarUrl(null);
         setServerIsPro(false);
         await supabase.auth.signOut();
+        await signOutGoogleNative();
     };
 
     const signUp = async (email: string) => {
@@ -141,6 +144,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         // Listen for changes to auth state
         const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
             if (event === 'SIGNED_IN' && session?.user) trackSignIn(session.user);
+            // A guest's on-device list moves into the account (INITIAL_SESSION retries a failed move).
+            // Started before setSession so list screens refetching on the new user can wait for it.
+            if (session?.user && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION')) {
+                migrateGuestList(session.user.id).catch(() => { });
+            }
             setSession(session);
             if (session?.user) {
                 // Always fetch from DB first, passing metadata as fallback
@@ -200,6 +208,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             clearUserCaches();
         }
         prevUserId.current = userId;
+    }, [userId]);
+
+    // Retry a guest list move that failed (e.g. offline at sign-in) whenever the app comes back
+    useEffect(() => {
+        if (!userId) return;
+        const sub = AppState.addEventListener('change', state => {
+            if (state === 'active') migrateGuestList(userId).catch(() => { });
+        });
+        return () => sub.remove();
     }, [userId]);
 
     const status: AuthStatus = loading ? 'loading' : session ? 'authenticated' : 'guest';

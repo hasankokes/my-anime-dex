@@ -8,6 +8,9 @@ import { Poppins_500Medium, Poppins_600SemiBold, Poppins_700Bold } from '@expo-g
 import { BeVietnamPro_500Medium } from '@expo-google-fonts/be-vietnam-pro/500Medium';
 import { BeVietnamPro_600SemiBold } from '@expo-google-fonts/be-vietnam-pro/600SemiBold';
 import { BeVietnamPro_700Bold } from '@expo-google-fonts/be-vietnam-pro/700Bold';
+import { Cairo_500Medium } from '@expo-google-fonts/cairo/500Medium';
+import { Cairo_600SemiBold } from '@expo-google-fonts/cairo/600SemiBold';
+import { Cairo_700Bold } from '@expo-google-fonts/cairo/700Bold';
 
 // Languages whose letters Poppins doesn't cover. Styles everywhere reference the
 // `Poppins_*` family names, so for these we register a look-alike font under the
@@ -19,6 +22,12 @@ const POPPINS_REPLACEMENTS: Record<string, Record<string, number>> = {
         Poppins_500Medium: BeVietnamPro_500Medium,
         Poppins_600SemiBold: BeVietnamPro_600SemiBold,
         Poppins_700Bold: BeVietnamPro_700Bold,
+    },
+    // Poppins has no Arabic letters; Cairo covers Arabic and Latin in one matching design
+    ar: {
+        Poppins_500Medium: Cairo_500Medium,
+        Poppins_600SemiBold: Cairo_600SemiBold,
+        Poppins_700Bold: Cairo_700Bold,
     },
 };
 

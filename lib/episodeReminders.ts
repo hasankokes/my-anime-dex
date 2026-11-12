@@ -6,7 +6,7 @@ export const getRemindersEnabled = async (): Promise<boolean> => false;
 
 export const syncEpisodeReminders = async (_userId: string | null | undefined, _premium = false): Promise<void> => {};
 
-export const enableEpisodeReminders = async (_userId: string, _premium = false): Promise<'enabled' | 'denied'> => 'denied';
+export const enableEpisodeReminders = async (_userId: string | null, _premium = false): Promise<'enabled' | 'denied'> => 'denied';
 
 export const disableEpisodeReminders = async (): Promise<void> => {};
 

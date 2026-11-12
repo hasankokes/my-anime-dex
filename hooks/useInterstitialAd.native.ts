@@ -136,6 +136,9 @@ const adManager = (() => {
                         load();
                         return;
                     }
+                    // Why preloading failed (no fill, config, network): ad_failed only says "not_loaded".
+                    // Once per load cycle; the backed-off retries would only repeat it.
+                    if (retries === 0) analytics.track('ad_load_failed', { error: error?.code ?? error?.message ?? 'unknown' });
                     teardown();
                     if (retries < MAX_RETRIES) {
                         const delay = RETRY_BASE_MS * Math.pow(2, retries);
@@ -223,6 +226,8 @@ const readDaily = async (key: string) => {
 const showAdIfNeeded = async (actionType: AdActionType = 'general'): Promise<boolean> => {
     try {
         if (!adManager.isEligible()) return false;
+        // No interstitials on a new user's first day: they're still deciding whether to keep the app
+        if (analytics.isFirstDay()) return false;
 
         if (actionType === 'trailer') {
             // From the 2nd trailer of the day, every 2nd one
@@ -257,8 +262,8 @@ const showAdIfNeeded = async (actionType: AdActionType = 'general'): Promise<boo
 };
 
 /**
- * Mounted once in the root layout: preloads an ad only for signed-in, non-premium users
- * (guests cannot perform the actions that show ads, premium users never see them).
+ * Mounted once in the root layout: preloads an ad only for signed-in, non-premium users.
+ * Guests can add to their (on-device) list too, but see no ads for now; premium users never do.
  */
 export const useAdsBootstrap = () => {
     const { user } = useAuth();

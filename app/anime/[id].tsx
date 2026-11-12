@@ -20,6 +20,9 @@ import { useInterstitialAd } from '@/hooks/useInterstitialAd';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAuth } from '../../context/AuthProvider';
 import { useRequireAuth } from '../../hooks/useRequireAuth';
+import { useReminderPrompt } from '../../hooks/useReminderPrompt';
+import { useWalkthroughTargets, useWalkthroughAutoStart } from '../../context/WalkthroughContext';
+import { getGuestEntry, isGuestEntryId, removeGuestEntry, saveGuestEntry, shouldPromptGuestSignup, waitForGuestMigration } from '../../lib/guestList';
 import { translateText } from '../../lib/translation';
 import { analytics } from '../../lib/analytics';
 import { WebView } from 'react-native-webview';
@@ -96,6 +99,21 @@ const AnimeDetailsScreen = () => {
   const [showTrailerModal, setShowTrailerModal] = useState(false);
   const { session: authSession } = useAuth();
   const requireAuth = useRequireAuth();
+  const askForReminders = useReminderPrompt();
+
+  // One-time tip on the first anime page a user opens: point at "Add to list"
+  const addButtonRef = React.useRef<View>(null);
+  const scrollViewRef = React.useRef<ScrollView>(null);
+  const scrollYRef = React.useRef(0);
+  useWalkthroughTargets('detail', { addToList: addButtonRef }, (dy) => {
+    const y = Math.max(0, scrollYRef.current + dy);
+    if (Math.abs(y - scrollYRef.current) < 1) return false;
+    // Not animated: the tour measures the button right after scrolling, so it must already be in place
+    scrollViewRef.current?.scrollTo({ y, animated: false });
+    scrollYRef.current = y;
+    return true;
+  });
+  useWalkthroughAutoStart('detail', !loading && !!anime && !userEntry?.status, 900);
 
   useEffect(() => {
     const translateSynopsis = async () => {
@@ -139,9 +157,14 @@ const AnimeDetailsScreen = () => {
         from_screen: analytics.previousScreen(),
       });
 
-      // 2. Fetch User Entry from Supabase
+      // 2. Fetch User Entry from Supabase (guests: from the on-device list)
       const { data: { session } } = await supabase.auth.getSession();
-      if (session) {
+      if (!session) {
+        const guestEntry = await getGuestEntry(String(id));
+        setUserEntry(guestEntry);
+        setEpisodeInput(guestEntry?.current_episode?.toString() || '0');
+      } else {
+        await waitForGuestMigration();
         const { data: entry, error } = await supabase
           .from('user_anime_list')
           .select('*')
@@ -197,11 +220,14 @@ const AnimeDetailsScreen = () => {
   // resumed action works on the user's real saved state instead of the guest's empty one)
   const reloadUserEntry = useCallback(async () => {
     const { data: { session } } = await supabase.auth.getSession();
-    if (!session || !id) {
-      setUserEntry(null);
-      setEpisodeInput('0');
-      return null;
+    if (!id) return null;
+    if (!session) {
+      const guestEntry = await getGuestEntry(String(id));
+      setUserEntry(guestEntry);
+      setEpisodeInput(guestEntry?.current_episode?.toString() || '0');
+      return guestEntry;
     }
+    await waitForGuestMigration();
     const { data: entry } = await supabase
       .from('user_anime_list')
       .select('*')
@@ -221,7 +247,41 @@ const AnimeDetailsScreen = () => {
     reloadUserEntry();
   }, [authSession?.user?.id, reloadUserEntry]);
 
-  // base: entry to build on (defaults to current state); forceValue: set instead of toggle
+  // Signed in: upsert into user_anime_list. Guest: keep it on this device until they sign in (lib/guestList).
+  const saveEntry = async (session: any, row: Record<string, any> & { anime_id: string }) => {
+    if (!session) return saveGuestEntry(row);
+    const { id: rowId, ...rest } = row;
+    const { data, error } = await supabase
+      .from('user_anime_list')
+      .upsert({
+        ...rest,
+        ...(rowId && !isGuestEntryId(rowId) ? { id: rowId } : {}),
+        user_id: session.user.id,
+      }, { onConflict: 'user_id, anime_id' })
+      .select()
+      .single();
+    if (error) throw error;
+    return data;
+  };
+
+  // A guest who has saved a few anime is asked once to create an account, so the list isn't lost.
+  // Returns true when the prompt was shown (callers then skip the store review dialog).
+  const maybePromptGuestSignup = async () => {
+    if (!(await shouldPromptGuestSignup())) return false;
+    analytics.track('guest_signup_prompt_shown');
+    Alert.alert(t('guest.list_prompt_title'), t('guest.list_prompt_message'), [
+      { text: t('guest.list_prompt_later'), style: 'cancel' },
+      {
+        text: t('guest.list_prompt_signup'),
+        onPress: () => {
+          analytics.track('guest_signup_prompt_accepted');
+          requireAuth('guest_list');
+        },
+      },
+    ]);
+    return true;
+  };
+
   // The link opens this screen when the app is installed, otherwise a preview page on the website.
   const shareAnime = async () => {
     if (!anime) return;
@@ -234,14 +294,11 @@ const AnimeDetailsScreen = () => {
     } catch { }
   };
 
+  // base: entry to build on (defaults to current state); forceValue: set instead of toggle
   const toggleFavorite = async (base: any = userEntry, forceValue?: boolean) => {
     if (!anime) return;
     try {
       const { data: { session } } = await supabase.auth.getSession();
-      if (!session) {
-        Alert.alert('Login Required', 'Please log in to add favorites.');
-        return;
-      }
 
       const newIsFavorite = forceValue ?? !base?.is_favorite;
       if (!!base?.is_favorite === newIsFavorite) return; // already in the requested state
@@ -249,27 +306,19 @@ const AnimeDetailsScreen = () => {
       setUserEntry(optimisticEntry); // Optimistic update
 
       const payload = {
-        user_id: session.user.id,
         anime_id: anime.mal_id.toString(),
         anime_title: anime.title_english || anime.title,
         anime_image: anime.images.jpg.large_image_url,
         is_favorite: newIsFavorite,
+        total_episodes: anime.episodes || base?.total_episodes || 0,
         score: anime.score,
         ...metadataFromAnime(anime),
         updated_at: new Date().toISOString(),
       };
 
-      const { error } = await supabase
-        .from('user_anime_list')
-        .upsert({
-          ...base,
-          ...payload
-        }, { onConflict: 'user_id, anime_id' })
-        .select()
-        .single();
-
-      if (error) throw error;
-      analytics.track(newIsFavorite ? 'anime_favorited' : 'anime_unfavorited', { anime_id: anime.mal_id.toString() });
+      await saveEntry(session, { ...base, ...payload });
+      analytics.track(newIsFavorite ? 'anime_favorited' : 'anime_unfavorited', { anime_id: anime.mal_id.toString(), source: 'detail', from_screen: analytics.previousScreen() });
+      if (newIsFavorite && !(await askForReminders(anime)) && !session) maybePromptGuestSignup();
 
     } catch (error) {
       console.error('Error toggling favorite:', error);
@@ -308,13 +357,8 @@ const AnimeDetailsScreen = () => {
 
     try {
       const { data: { session } } = await supabase.auth.getSession();
-      if (!session) {
-        // Optionally alert user or just revert
-        return;
-      }
 
       const payload = {
-        user_id: session.user.id,
         anime_id: anime.mal_id.toString(),
         anime_title: anime.title_english || anime.title,
         anime_image: anime.images.jpg.large_image_url,
@@ -327,25 +371,17 @@ const AnimeDetailsScreen = () => {
         updated_at: new Date().toISOString(),
       };
 
-      const { data: newEntry, error } = await supabase
-        .from('user_anime_list')
-        .upsert({
-          ...userEntry,
-          ...payload
-        }, { onConflict: 'user_id, anime_id' })
-        .select()
-        .single();
-
-      if (error) throw error;
+      const newEntry = await saveEntry(session, { ...userEntry, ...payload });
       setUserEntry(newEntry);
-      logPulseActivity(newStatus, userEntry?.status, session, anime);
+      if (session) logPulseActivity(newStatus, userEntry?.status, session, anime);
       analytics.track('anime_episode_progress', {
         anime_id: anime.mal_id.toString(),
         episode: validatedEp,
         total_episodes: totalepisodes,
         status: newStatus,
       });
-      if (newStatus === 'completed' && userEntry?.status !== 'completed') maybeRequestReview('completed');
+      const prompted = !session && (await maybePromptGuestSignup());
+      if (!prompted && newStatus === 'completed' && userEntry?.status !== 'completed') maybeRequestReview('completed');
 
     } catch (error) {
       console.error('Error updating episode:', error);
@@ -360,13 +396,8 @@ const AnimeDetailsScreen = () => {
     try {
       setActionLoading(true);
       const { data: { session } } = await supabase.auth.getSession();
-      if (!session) {
-        Alert.alert('Login Required', 'Please log in to manage your list.');
-        return;
-      }
 
       const payload = {
-        user_id: session.user.id,
         anime_id: anime.mal_id.toString(),
         anime_title: anime.title_english || anime.title,
         anime_image: anime.images.jpg.large_image_url,
@@ -379,36 +410,41 @@ const AnimeDetailsScreen = () => {
       };
 
       if (status === 'remove' && !userEntry?.is_favorite) {
-        const { error } = await supabase
-          .from('user_anime_list')
-          .delete()
-          .eq('user_id', session.user.id)
-          .eq('anime_id', anime.mal_id.toString());
-        if (error) throw error;
+        if (session) {
+          const { error } = await supabase
+            .from('user_anime_list')
+            .delete()
+            .eq('user_id', session.user.id)
+            .eq('anime_id', anime.mal_id.toString());
+          if (error) throw error;
+        } else {
+          await removeGuestEntry(anime.mal_id.toString());
+        }
         setUserEntry(null);
         setEpisodeInput('0');
-        analytics.track('anime_list_status_changed', { anime_id: anime.mal_id.toString(), from: userEntry?.status ?? null, to: 'remove' });
+        analytics.track('anime_list_status_changed', { anime_id: anime.mal_id.toString(), from: userEntry?.status ?? null, to: 'remove', source: 'detail', from_screen: analytics.previousScreen() });
       } else {
-        const { data: newEntry, error } = await supabase
-          .from('user_anime_list')
-          .upsert({
-            ...userEntry,
-            ...payload,
-            // If manual status update, keep existing episode count unless 'completed' -> max
-            current_episode: status === 'completed' ? (anime.episodes || 0) : (userEntry?.current_episode || 0),
-          }, { onConflict: 'user_id, anime_id' })
-          .select()
-          .single();
+        const newEntry = await saveEntry(session, {
+          ...userEntry,
+          ...payload,
+          // If manual status update, keep existing episode count unless 'completed' -> max
+          current_episode: status === 'completed' ? (anime.episodes || 0) : (userEntry?.current_episode || 0),
+        });
 
-        if (error) throw error;
         setUserEntry(newEntry);
         setEpisodeInput(newEntry.current_episode?.toString() || '0');
-        logPulseActivity(status, userEntry?.status, session, anime);
-        analytics.track('anime_list_status_changed', { anime_id: anime.mal_id.toString(), from: userEntry?.status ?? null, to: status });
+        if (session) logPulseActivity(status, userEntry?.status, session, anime);
+        analytics.track('anime_list_status_changed', { anime_id: anime.mal_id.toString(), from: userEntry?.status ?? null, to: status, source: 'detail', from_screen: analytics.previousScreen() });
 
-        if (status !== 'remove') {
-          // Never stack the review dialog on top of an interstitial; dropping is not a positive moment
-          const isPositive = status !== 'dropped' && status !== userEntry?.status;
+        // Dropping is not a positive moment
+        const isPositive = status !== 'remove' && status !== 'dropped' && status !== userEntry?.status;
+        if (isPositive && (await askForReminders(anime))) {
+          // The one-time reminder question replaces the ad and the other prompts for this action
+        } else if (!session) {
+          // Guests see no ads; the sign-up prompt takes the place of the review dialog when it shows
+          if (!(await maybePromptGuestSignup()) && isPositive) maybeRequestReview(status === 'completed' ? 'completed' : 'list_add');
+        } else if (status !== 'remove') {
+          // Never stack the review dialog on top of an interstitial
           showAdIfNeeded().then(adShown => {
             if (!adShown && isPositive) maybeRequestReview(status === 'completed' ? 'completed' : 'list_add');
           });
@@ -475,7 +511,13 @@ const AnimeDetailsScreen = () => {
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <Stack.Screen options={{ headerShown: false }} />
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+      <ScrollView
+        ref={scrollViewRef}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
+        onScroll={e => { scrollYRef.current = e.nativeEvent.contentOffset.y; }}
+        scrollEventThrottle={64}
+      >
         {/* Hero Image Section */}
         <View style={styles.heroContainer}>
           <PosterImage
@@ -515,15 +557,7 @@ const AnimeDetailsScreen = () => {
           {/* Favorite Button */}
           <TouchableOpacity
             style={[styles.favButton, { top: insets.top + 10 }]}
-            onPress={() => requireAuth('favorite', async ({ resumed }) => {
-              if (resumed) {
-                // Guest tapped "like": after sign-in, favorite it on top of the saved entry (never un-favorite)
-                const fresh = await reloadUserEntry();
-                await toggleFavorite(fresh, true);
-              } else {
-                await toggleFavorite();
-              }
-            })}
+            onPress={() => toggleFavorite()}
           >
             <BlurView intensity={80} tint={isDark ? "light" : "dark"} style={styles.blurButton}>
               <Ionicons
@@ -593,15 +627,6 @@ const AnimeDetailsScreen = () => {
                 <Text style={{ color: colors.subtext, fontSize: 16 }}>
                   / {anime.episodes || '?'}
                 </Text>
-                {!authSession && (
-                  // Guests can't edit progress: tapping asks them to sign in
-                  <TouchableOpacity
-                    style={StyleSheet.absoluteFill}
-                    onPress={() => requireAuth('list', async ({ resumed }) => {
-                      if (resumed) await reloadUserEntry();
-                    })}
-                  />
-                )}
               </View>
 
               {/* Trailer Box */}
@@ -669,14 +694,13 @@ const AnimeDetailsScreen = () => {
 
           {/* Action Button */}
           <TouchableOpacity
+            ref={addButtonRef as any}
+            {...({ collapsable: false } as any)}
             style={[
               styles.actionButton,
               currentStatus ? styles.actionButtonActive : null
             ]}
-            onPress={() => requireAuth('list', async ({ resumed }) => {
-              if (resumed) await reloadUserEntry();
-              setShowStatusModal(true);
-            })}
+            onPress={() => setShowStatusModal(true)}
             disabled={actionLoading}
           >
             {actionLoading ? (
@@ -707,7 +731,7 @@ const AnimeDetailsScreen = () => {
           </TouchableOpacity>
 
           {/* Tags & note (premium) — only for anime that are in the user's list */}
-          {listTools.enabled && userEntry?.id && (
+          {listTools.enabled && userEntry?.id && !isGuestEntryId(userEntry.id) && (
             <PremiumGate
               feature="premium_list_tools"
               source="anime_tags"
