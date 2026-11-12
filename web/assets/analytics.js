@@ -25,6 +25,7 @@
 
   var placement = function (el) {
     if (el.closest('.hero, .anime-hero')) return 'hero';
+    if (el.closest('.mid-cta')) return 'mid';
     if (el.closest('#download, .cta')) return 'cta';
     if (el.closest('.nav, header')) return 'nav';
     if (el.closest('footer')) return 'footer';
