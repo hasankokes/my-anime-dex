@@ -17,7 +17,8 @@ import { analytics } from '../../lib/analytics';
 import { maybeRequestReview } from '../../lib/reviewPrompt';
 import { useRequireAuth } from '../../hooks/useRequireAuth';
 import { Confetti } from '../../components/Arena/Confetti';
-import { ARENA_GOLD, ARENA_GOLD_DEEP, getArenaCategory } from '../../components/Arena/arenaTheme';
+import { ARENA_GOLD, ARENA_GOLD_DEEP } from '../../components/Arena/arenaTheme';
+import { getArenaCategory, getArenaCategoryLabel } from '../../lib/arenaCategories';
 
 export default function ArenaResultScreen() {
   const { winnerId, winnerName, winnerImage, category, size } = useLocalSearchParams();
@@ -187,7 +188,7 @@ export default function ArenaResultScreen() {
 
             <View style={[styles.catChip, { backgroundColor: `${cat.color}2E`, borderColor: `${cat.color}66` }]}>
               <Ionicons name={cat.icon as any} size={12} color={cat.color} />
-              <Text style={[styles.catChipText, { color: '#FFF' }]} numberOfLines={1}>{t(cat.labelKey)}</Text>
+              <Text style={[styles.catChipText, { color: '#FFF' }]} numberOfLines={1}>{getArenaCategoryLabel(cat)}</Text>
             </View>
 
             <Text style={styles.crown}>👑</Text>

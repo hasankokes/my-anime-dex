@@ -20,7 +20,8 @@ import Animated, {
 } from 'react-native-reanimated';
 import { PosterImage } from '../../components/PosterImage';
 import { VsMark } from '../../components/Arena/VsMark';
-import { ARENA_GOLD, getArenaCategory, getRoundLabel } from '../../components/Arena/arenaTheme';
+import { ARENA_GOLD, getRoundLabel } from '../../components/Arena/arenaTheme';
+import { getArenaCategory, getArenaCategoryLabel } from '../../lib/arenaCategories';
 import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { supabase } from '../../lib/supabase';
@@ -401,7 +402,7 @@ export default function ArenaGameScreen() {
           <Animated.View entering={ZoomIn.duration(420).springify().damping(12)} style={styles.introInner}>
             <VsMark size={72} />
             <Text style={styles.introText}>{roundIntro}</Text>
-            <Text style={[styles.introSub, { color: cat.color }]}>{t(cat.labelKey)}</Text>
+            <Text style={[styles.introSub, { color: cat.color }]}>{getArenaCategoryLabel(cat)}</Text>
           </Animated.View>
         </Animated.View>
       )}
