@@ -24,6 +24,12 @@ const AnalyticsTracker = () => {
     const { isDark } = useTheme();
     const { isPro } = useRevenueCat();
 
+    // Language and theme are known right away: register them before init() and the first screen
+    // event, so first_open and the first screens carry them (auth_status waits for the session check)
+    useEffect(() => {
+        analytics.setContext({ app_language: language, app_theme: isDark ? 'dark' : 'light' });
+    }, [language, isDark]);
+
     useEffect(() => {
         analytics.init();
     }, []);
@@ -67,10 +73,8 @@ const AnalyticsTracker = () => {
         analytics.setContext({
             auth_status: status,
             is_premium: isPro,
-            app_language: language,
-            app_theme: isDark ? 'dark' : 'light',
         });
-    }, [status, isPro, language, isDark]);
+    }, [status, isPro]);
 
     return null;
 };

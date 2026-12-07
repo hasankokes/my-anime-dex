@@ -8,7 +8,7 @@ import { ThemeProvider } from '../context/ThemeContext';
 import { AuthProvider, useAuth } from '../context/AuthProvider';
 import { pendingArenaResult } from '../lib/pendingArenaResult';
 import { NetworkProvider } from '../context/NetworkContext';
-import { OfflineBanner } from '../components/OfflineBanner';
+import { OfflineIndicator } from '../components/OfflineIndicator';
 import { AniListStatusBanner } from '../components/AniListStatusBanner';
 import { LanguageProvider } from '../context/LanguageContext';
 import { RevenueCatProvider } from '../context/RevenueCatProvider';
@@ -97,7 +97,24 @@ export default function RootLayout() {
                             animation: 'slide_from_bottom'
                           }}
                         />
+                        <Stack.Screen
+                          name="onboarding"
+                          options={{
+                            presentation: 'fullScreenModal',
+                            headerShown: false,
+                            gestureEnabled: false,
+                            animation: 'fade'
+                          }}
+                        />
                         <Stack.Screen name="anime/[id]" options={{ headerShown: false }} />
+                        <Stack.Screen
+                          name="recap"
+                          options={{
+                            presentation: 'fullScreenModal',
+                            headerShown: false,
+                            animation: 'fade'
+                          }}
+                        />
 
                         <Stack.Screen
                           name="subscription"
@@ -109,7 +126,7 @@ export default function RootLayout() {
                         />
                       </Stack>
                     </AuthGuard>
-                    <OfflineBanner />
+                    <OfflineIndicator />
                     <AniListStatusBanner />
                     <WalkthroughOverlay />
                   </WalkthroughProvider>

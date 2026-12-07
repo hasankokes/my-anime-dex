@@ -5,6 +5,9 @@
  * with rate limit management, automatic retries, and in-memory caching.
  */
 
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { isNetworkError, isOnlineNow } from '../../lib/connectivity';
+
 const ANILIST_URL = 'https://graphql.anilist.co';
 
 const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
@@ -44,7 +47,79 @@ interface FetchOptions {
   cacheDuration?: number;
   /** Number of retry attempts on transient errors (default: 5) */
   retries?: number;
+  /**
+   * Also keep the last good response on disk, so the screen still has something to show offline
+   * or during an AniList outage (stale-if-error). Needs cacheKey.
+   */
+  persist?: boolean;
 }
+
+// ---------------------------------------------------------------------------
+// Persisted (disk) cache: last good response per key, served when the network fails
+// ---------------------------------------------------------------------------
+const PERSIST_PREFIX = 'anilist_persist_v1:';
+const PERSIST_INDEX_KEY = 'anilist_persist_index_v1';
+// Storage is shared with the session and the list outbox (web localStorage ~5 MB, Android 6 MB):
+// keep this copy small. Detail pages are ~10-20 KB, list pages ~40 KB.
+const PERSIST_MAX_ENTRIES = 60;
+const PERSIST_MAX_BYTES = 120 * 1024;
+
+let persistIndexPromise: Promise<Record<string, number>> | null = null;
+const loadPersistIndex = (): Promise<Record<string, number>> => {
+  if (!persistIndexPromise) {
+    persistIndexPromise = AsyncStorage.getItem(PERSIST_INDEX_KEY)
+      .then(raw => (raw ? JSON.parse(raw) : {}))
+      .catch(() => ({}));
+  }
+  return persistIndexPromise;
+};
+
+// Index updates run one at a time
+let persistChain: Promise<unknown> = Promise.resolve();
+
+function writePersisted(key: string, data: any, timestamp: number) {
+  persistChain = persistChain.then(() => writePersistedNow(key, data, timestamp), () => writePersistedNow(key, data, timestamp));
+}
+
+async function writePersistedNow(key: string, data: any, timestamp: number) {
+  try {
+    const payload = JSON.stringify({ data, timestamp });
+    if (payload.length > PERSIST_MAX_BYTES) return;
+    const index = await loadPersistIndex();
+    index[key] = timestamp;
+    const keys = Object.keys(index);
+    const evicted: string[] = [];
+    if (keys.length > PERSIST_MAX_ENTRIES) {
+      keys.sort((a, b) => index[a] - index[b]);
+      for (const old of keys.slice(0, keys.length - PERSIST_MAX_ENTRIES)) {
+        delete index[old];
+        evicted.push(PERSIST_PREFIX + old);
+      }
+    }
+    await AsyncStorage.setItem(PERSIST_PREFIX + key, payload);
+    await AsyncStorage.setItem(PERSIST_INDEX_KEY, JSON.stringify(index));
+    if (evicted.length) await AsyncStorage.multiRemove(evicted);
+  } catch {
+    // disk full or unavailable: the in-memory cache still works
+  }
+}
+
+async function readPersisted(key: string): Promise<{ data: any; timestamp: number } | null> {
+  try {
+    const raw = await AsyncStorage.getItem(PERSIST_PREFIX + key);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Errors where an older copy is better than nothing: no network, timeout, outage (not "not found"). */
+const shouldServeStale = (error: any) => {
+  if (error?.gqlErrors?.some((e: any) => e.status === 404 || e.status === 400)) return false;
+  if (isNetworkError(error) || !isOnlineNow()) return true;
+  const msg = String(error?.message ?? '').toLowerCase();
+  return msg.includes('timed out') || /http (403|5\d\d)/.test(msg) || msg.includes('rate limit');
+};
 
 /**
  * Execute a GraphQL query against the AniList API.
@@ -68,7 +143,6 @@ export async function fetchGraphQL<T = any>(
   variables?: Record<string, any>,
   options?: FetchOptions
 ): Promise<T> {
-  const retries = options?.retries ?? 5;
   const cacheDuration = options?.cacheDuration ?? DEFAULT_CACHE_DURATION;
 
   // Check cache
@@ -80,6 +154,46 @@ export async function fetchGraphQL<T = any>(
     }
   }
 
+  const staleCopy = async (): Promise<T | undefined> => {
+    if (!fullCacheKey) return undefined;
+    const inMemory = cache.get(fullCacheKey);
+    if (inMemory) return inMemory.data as T;
+    if (!options?.persist) return undefined;
+    const onDisk = await readPersisted(fullCacheKey);
+    if (!onDisk) return undefined;
+    cache.set(fullCacheKey, onDisk);
+    return onDisk.data as T;
+  };
+
+  // Known offline: answer from the saved copy right away instead of waiting for a timeout.
+  // Without one, still try: the "offline" reading can be wrong (VPNs, captive checks).
+  if (!isOnlineNow()) {
+    const stale = await staleCopy();
+    if (stale !== undefined) return stale;
+  }
+
+  try {
+    const data = await requestGraphQL<T>(query, variables, options?.retries ?? 5);
+    if (fullCacheKey) {
+      const timestamp = Date.now();
+      cache.set(fullCacheKey, { data, timestamp });
+      if (options?.persist) writePersisted(fullCacheKey, data, timestamp);
+    }
+    return data;
+  } catch (error) {
+    if (shouldServeStale(error)) {
+      const stale = await staleCopy();
+      if (stale !== undefined) return stale;
+    }
+    throw error;
+  }
+}
+
+async function requestGraphQL<T>(
+  query: string,
+  variables: Record<string, any> | undefined,
+  retries: number
+): Promise<T> {
   let retriesLeft = retries;
 
   while (true) {
@@ -156,15 +270,8 @@ export async function fetchGraphQL<T = any>(
         throw err;
       }
 
-      const data = json.data as T;
       setServiceStatus('ok');
-
-      // Store in cache
-      if (fullCacheKey) {
-        cache.set(fullCacheKey, { data, timestamp: Date.now() });
-      }
-
-      return data;
+      return json.data as T;
     } catch (error) {
       const errMsg = error instanceof Error ? error.message.toLowerCase() : '';
       const isRateLimit = errMsg.includes('rate limit') || errMsg.includes('too many requests') || errMsg.includes('429');
@@ -176,7 +283,8 @@ export async function fetchGraphQL<T = any>(
         continue;
       }
       if (error instanceof Error && error.name === 'AbortError') {
-        setServiceStatus('down');
+        // A timeout on a dead connection is not AniList's fault
+        if (isOnlineNow()) setServiceStatus('down');
         throw new Error('AniList request timed out. Please try again.');
       }
       throw error;

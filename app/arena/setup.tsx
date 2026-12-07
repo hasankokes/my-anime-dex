@@ -14,7 +14,8 @@ import { supabase } from '../../lib/supabase';
 import { analytics } from '../../lib/analytics';
 import { useRequireAuth } from '../../hooks/useRequireAuth';
 import { VsMark } from '../../components/Arena/VsMark';
-import { ARENA_CATEGORIES, ARENA_SIZES, ARENA_GOLD, ARENA_GOLD_DEEP, getArenaCategory } from '../../components/Arena/arenaTheme';
+import { ARENA_SIZES, ARENA_GOLD, ARENA_GOLD_DEEP } from '../../components/Arena/arenaTheme';
+import { useArenaCategories, getArenaCategory, getArenaCategoryLabel } from '../../lib/arenaCategories';
 
 interface HistoryItem {
   id: string;
@@ -49,8 +50,11 @@ export default function ArenaSetupScreen() {
   const [userHistory, setUserHistory] = useState<HistoryItem[]>([]);
   const [communityWinners, setCommunityWinners] = useState<CommunityWinner[]>([]);
 
+  const categories = useArenaCategories();
+
   const tileWidth = (width - 32 - 10) / 2;
-  const selected = getArenaCategory(selectedCategory);
+  // A category hidden remotely falls back to the first one still offered
+  const selected = categories.find(c => c.id === selectedCategory) ?? categories[0] ?? getArenaCategory(selectedCategory);
 
   useFocusEffect(
     useCallback(() => {
@@ -98,8 +102,8 @@ export default function ArenaSetupScreen() {
   };
 
   const handleStart = () => {
-    analytics.track('arena_setup_started', { category: selectedCategory, bracket_size: selectedSize });
-    router.push({ pathname: '/arena/game', params: { category: selectedCategory, size: selectedSize } });
+    analytics.track('arena_setup_started', { category: selected.id, bracket_size: selectedSize });
+    router.push({ pathname: '/arena/game', params: { category: selected.id, size: selectedSize } });
   };
 
   const subtleBg = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)';
@@ -154,7 +158,7 @@ export default function ArenaSetupScreen() {
               </View>
               <View style={styles.statChip}>
                 <Ionicons name="grid" size={12} color={ARENA_GOLD} />
-                <Text style={styles.statChipText}>{t('arena.categories_count')}</Text>
+                <Text style={styles.statChipText}>{(t('arena.categories_count') || '{count}').replace('{count}', String(categories.length))}</Text>
               </View>
             </View>
           </View>
@@ -194,8 +198,8 @@ export default function ArenaSetupScreen() {
         <Animated.View entering={FadeInDown.duration(500).delay(160)}>
           <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('arena.choose_category')}</Text>
           <View style={styles.grid}>
-            {ARENA_CATEGORIES.map((cat) => {
-              const isSelected = selectedCategory === cat.id;
+            {categories.map((cat) => {
+              const isSelected = selected.id === cat.id;
               return (
                 <Pressable
                   key={cat.id}
@@ -231,7 +235,7 @@ export default function ArenaSetupScreen() {
                     style={[styles.tileLabel, { color: isSelected ? '#FFF' : colors.text }]}
                     numberOfLines={2}
                   >
-                    {t(cat.labelKey)}
+                    {getArenaCategoryLabel(cat)}
                   </Text>
                   {isSelected && (
                     <View style={styles.tileCheck}>
@@ -308,7 +312,7 @@ export default function ArenaSetupScreen() {
                       <Text style={[styles.historyName, { color: colors.text }]} numberOfLines={2}>{item.winner_name}</Text>
                       <View style={[styles.historyCat, { backgroundColor: `${cat.color}22` }]}>
                         <Ionicons name={cat.icon as any} size={10} color={cat.color} />
-                        <Text style={[styles.historyCatText, { color: cat.color }]} numberOfLines={1}>{t(cat.labelKey)}</Text>
+                        <Text style={[styles.historyCatText, { color: cat.color }]} numberOfLines={1}>{getArenaCategoryLabel(cat)}</Text>
                       </View>
                       {item.rating > 0 && (
                         <View style={styles.historyStars}>
@@ -338,7 +342,7 @@ export default function ArenaSetupScreen() {
             <View style={styles.startTextCol}>
               <Text style={styles.startText}>{t('arena.start_button')}</Text>
               <Text style={styles.startSub} numberOfLines={1}>
-                {t(selected.labelKey)} · {selectedSize}
+                {getArenaCategoryLabel(selected)} · {selectedSize}
               </Text>
             </View>
             <View style={styles.startArrow}>

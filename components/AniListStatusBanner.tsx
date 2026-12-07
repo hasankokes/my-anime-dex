@@ -15,7 +15,7 @@ import { checkAniListStatus } from '../services/anilist/client';
  */
 export const AniListStatusBanner = () => {
     const status = useAniListStatus();
-    const { isConnected, isInternetReachable } = useNetwork();
+    const { isOnline } = useNetwork();
     const { t } = useLanguage();
     const { colors, isDark } = useTheme();
     const insets = useSafeAreaInsets();
@@ -27,10 +27,8 @@ export const AniListStatusBanner = () => {
         if (status === 'ok') setDismissed(false);
     }, [status]);
 
-    // The offline banner already explains this case
-    const isOffline = isConnected === false || (isConnected === true && isInternetReachable === false);
-
-    if (status !== 'down' || dismissed || isOffline) return null;
+    // The offline indicator already explains this case
+    if (status !== 'down' || dismissed || !isOnline) return null;
 
     const retry = async () => {
         setChecking(true);

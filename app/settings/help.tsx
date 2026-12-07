@@ -11,12 +11,13 @@ export default function HelpScreen() {
     const router = useRouter();
     const { colors } = useTheme();
     const { t } = useLanguage();
-    const { resetWalkthroughs } = useWalkthrough();
+    const { resetWalkthroughs, startWalkthrough } = useWalkthrough();
 
-    // Replays every tour: home starts right away, the others on their next visit
+    // Replays every tour: home starts here (it no longer starts by itself), the others on their next visit
     const handleStartWalkthrough = async () => {
         await resetWalkthroughs();
         router.replace('/(tabs)');
+        setTimeout(() => startWalkthrough('home'), 1200);
     };
 
 

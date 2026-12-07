@@ -35,7 +35,7 @@ export function useEpisodeReminders() {
     }, [userId, premium, notifications.isReady]);
 
     useEffect(() => addReminderOpenListener(animeId => {
-        analytics.track('calendar_reminder_opened');
+        analytics.track('calendar_reminder_opened', { anime_id: String(animeId) });
         router.push(`/anime/${animeId}`);
     }), [router]);
 }

@@ -35,9 +35,13 @@ import { AvatarCutout, AvatarFrame, CUTOUT_WIDTH, DecoratedName, hasBanner, Prof
 import { Top10Showcase } from '../../components/Profile/Top10Showcase';
 import { ContentCardSlot } from '../../components/ContentCard/ContentCardSlot';
 import { analytics } from '../../lib/analytics';
+import { signOutGoogleNative } from '../../lib/googleAuth';
 import { openStoreReviewPage } from '../../lib/reviewPrompt';
+import { adsPrivacyOptionsRequired, showAdsPrivacyOptions } from '../../lib/adsConsent';
 
 import { ThemedSwitch } from '../../components/ThemedSwitch';
+import { RecapHomeBanner } from '../../components/Recap/RecapHomeBanner';
+import { useRecapYear } from '../../hooks/useRecapYear';
 export default function ProfileScreen() {
   const router = useRouter();
   const { colors, isDark, toggleTheme } = useTheme();
@@ -45,6 +49,10 @@ export default function ProfileScreen() {
   const { signOut, refreshProfile, status } = useAuth();
   const { isPremium, openPaywall } = usePremium();
   const statsFeature = useFeature('premium_stats');
+  // EEA/UK/CH users who got the ads consent message must be able to change their choice
+  const [adsPrivacyRow, setAdsPrivacyRow] = useState(false);
+  useEffect(() => { adsPrivacyOptionsRequired().then(setAdsPrivacyRow); }, []);
+  const recapYear = useRecapYear();
   const cosmetics = useCosmetics();
   const { config: appConfig } = useAppConfig();
   const decor = cosmetics.myDecor;
@@ -355,6 +363,7 @@ export default function ProfileScreen() {
 
         // Force sign out locally to clear session
         await supabase.auth.signOut();
+        await signOutGoogleNative();
 
         if (Platform.OS === 'web') {
           window.alert('Account deleted successfully. We are sorry to see you go.');
@@ -671,6 +680,15 @@ export default function ProfileScreen() {
           <ProfileStatsCard stats={cardStats} items={parseStatsCard(profile.stats_card).items} />
         )}
 
+        {recapYear != null && (
+          <RecapHomeBanner
+            year={recapYear}
+            source="profile"
+            style={{ marginHorizontal: 20, marginTop: 0, marginBottom: 24 }}
+            onPress={() => router.push({ pathname: '/recap', params: { source: 'profile' } })}
+          />
+        )}
+
         <ContentCardSlot placement="profile" style={{ marginHorizontal: 20, marginBottom: 24 }} />
 
         {cosmetics.enabled && isPremium && (
@@ -881,6 +899,21 @@ export default function ProfileScreen() {
             </View>
             <Ionicons name="chevron-forward" size={20} color={colors.subtext} />
           </TouchableOpacity>
+
+          {adsPrivacyRow && (
+            <>
+              <View style={[styles.settingDivider, { backgroundColor: colors.border }]} />
+              <TouchableOpacity style={styles.settingItem} onPress={showAdsPrivacyOptions}>
+                <View style={styles.settingLeft}>
+                  <View style={[styles.settingIconContainer, { backgroundColor: colors.border }]}>
+                    <Ionicons name="shield-checkmark-outline" size={20} color={colors.text} />
+                  </View>
+                  <Text style={[styles.settingLabel, { color: colors.text }]}>{t('ads.privacyOptions')}</Text>
+                </View>
+                <Ionicons name="chevron-forward" size={20} color={colors.subtext} />
+              </TouchableOpacity>
+            </>
+          )}
 
           <View style={[styles.settingDivider, { backgroundColor: colors.border }]} />
 

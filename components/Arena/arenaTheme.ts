@@ -5,9 +5,15 @@ export interface ArenaCategory {
   icon: string;
   color: string;
   gradient: readonly [string, string];
-  labelKey: string;
+  /** Remote titles by language code (from public.arena_categories) */
+  labels?: Record<string, string>;
+  /** Bundled i18n key, used by the offline fallback list below */
+  labelKey?: string;
+  isActive?: boolean;
 }
 
+// Fallback only: the live list comes from Supabase via lib/arenaCategories.ts.
+// Keep it in sync with public.arena_categories so first launch offline still looks right.
 export const ARENA_CATEGORIES: ArenaCategory[] = [
   { id: 'all_time_anime', icon: 'trophy', color: '#FACC15', gradient: ['#FACC15', '#F59E0B'], labelKey: 'arena.cat_all_time' },
   { id: 'best_opening', icon: 'musical-notes', color: '#14B8A6', gradient: ['#14B8A6', '#0F766E'], labelKey: 'arena.cat_best_opening' },
@@ -36,9 +42,6 @@ export const ARENA_SIZES = [
   { size: 16, labelKey: 'arena.size_classic' },
   { size: 32, labelKey: 'arena.size_epic' },
 ] as const;
-
-export const getArenaCategory = (id?: string | null): ArenaCategory =>
-  ARENA_CATEGORIES.find(c => c.id === id) || ARENA_CATEGORIES[0];
 
 // Arena screens are always dark ("stage lights"), but the surrounding chrome follows the theme.
 export const ARENA_GOLD = '#FACC15';

@@ -11,6 +11,7 @@ export type AuthReason =
     | 'profile'
     | 'lists'
     | 'recommendations'
+    | 'guest_list'
     | 'calendar';
 
 export type ResumableAction = (ctx: { resumed: boolean }) => void | Promise<void>;

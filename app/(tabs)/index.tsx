@@ -26,28 +26,45 @@ import { ForYouHeroCard } from '../../components/Home/ForYouHeroCard';
 import { AnimePulse } from '../../components/Home/AnimePulse';
 import { DiceRollModal } from '../../components/Home/DiceRollModal';
 import { ArenaHomeBanner } from '../../components/Arena/ArenaHomeBanner';
+import { RecapHomeBanner } from '../../components/Recap/RecapHomeBanner';
+import { useRecapYear } from '../../hooks/useRecapYear';
 import { ContentCardSlot } from '../../components/ContentCard/ContentCardSlot';
 import { useTheme } from '../../context/ThemeContext';
 import { HeaderAvatar } from '../../components/HeaderAvatar';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useNetwork } from '../../context/NetworkContext';
+import { useOnReconnect } from '../../context/NetworkContext';
+import { isNetworkError, isOnlineNow } from '../../lib/connectivity';
 import { useAuth } from '../../context/AuthProvider';
 import { supabase } from '../../lib/supabase';
 import { useLanguage } from '../../context/LanguageContext';
-import { useWalkthroughStatus, useWalkthroughTargets, useWalkthroughAutoStart } from '../../context/WalkthroughContext';
+import { useWalkthroughStatus, useWalkthroughTargets } from '../../context/WalkthroughContext';
 import { recommendationService } from '../../services/recommendationService';
 import { useRequireAuth } from '../../hooks/useRequireAuth';
 import { useAniListStatus } from '../../hooks/useAniListStatus';
 import { analytics, queryShape } from '../../lib/analytics';
+import { needsOnboarding } from '../../lib/onboarding';
+import { useHomeNativeAd } from '../../hooks/useHomeNativeAd';
+import { NativeAdCard } from '../../components/Home/NativeAdCard';
+
+// The grid under Trending starts on a category drawn once per app launch ("All" included), so it
+// isn't the same list every time. Horror stays out of the draw: not a first impression to force on anyone.
+const RANDOM_CATEGORY_POOL: (number | null)[] = [null, 1, 2, 4, 8, 10, 24, 22, 36];
+const launchCategory = RANDOM_CATEGORY_POOL[Math.floor(Math.random() * RANDOM_CATEGORY_POOL.length)];
+
+// The home grid's native ad takes this position (the 7th card), once there are cards after it
+const NATIVE_AD_INDEX = 6;
+const NATIVE_AD_SLOT = { nativeAdSlot: true } as const;
 
 export default function HomeScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { colors, isDark, toggleTheme } = useTheme();
-  const { isConnected, isInternetReachable } = useNetwork();
-  const { session, avatarUrl } = useAuth();
+  // Why the grid is empty: no connection (and nothing saved) vs. any other failure
+  const [gridError, setGridError] = useState<'offline' | 'failed' | null>(null);
+  const { session, avatarUrl, status: authStatus } = useAuth();
   const requireAuth = useRequireAuth();
   const { t } = useLanguage();
+  const recapYear = useRecapYear();
   const { isActive: walkthroughActive, activeWalkthroughId } = useWalkthroughStatus();
   const flatListRef = useRef<FlatList>(null);
 
@@ -84,7 +101,18 @@ export default function HomeScreen() {
       return true;
     },
   );
-  useWalkthroughAutoStart('home', true, 1200);
+  // First launch: a new guest picks anime they've watched (app/onboarding.tsx). The home tour no
+  // longer starts by itself (most people skipped it on the first card); it stays in Help & Support.
+  useFocusEffect(
+    useCallback(() => {
+      if (authStatus === 'loading') return;
+      let cancelled = false;
+      needsOnboarding(authStatus === 'authenticated').then(need => {
+        if (!cancelled && need) router.push('/onboarding');
+      });
+      return () => { cancelled = true; };
+    }, [authStatus]) // eslint-disable-line react-hooks/exhaustive-deps
+  );
 
   // The tour walks the header top-down, so start it from the top of the feed
   useEffect(() => {
@@ -108,6 +136,7 @@ export default function HomeScreen() {
   ];
 
   const [animes, setAnimes] = useState<Anime[]>([]);
+  const nativeAd = useHomeNativeAd(authStatus === 'authenticated');
   const [trendingAnimes, setTrendingAnimes] = useState<Anime[]>([]); // Trending State
   const [trendingMode, setTrendingMode] = useState<'trending' | 'season' | 'upcoming'>('trending');
   const [seasonAnimes, setSeasonAnimes] = useState<Anime[]>([]);
@@ -137,8 +166,6 @@ export default function HomeScreen() {
         setSearchText('');
         setActiveQuery('');
         setIsSearching(false);
-        setIsSearchVisible(false);
-        setSelectedCategory(null);
       };
     }, [])
   );
@@ -147,24 +174,19 @@ export default function HomeScreen() {
   const [searchText, setSearchText] = useState(''); // Text in input
   const [activeQuery, setActiveQuery] = useState(''); // Text actually searched
   const [isSearching, setIsSearching] = useState(false); // UI mode
-  const [isSearchVisible, setIsSearchVisible] = useState(false); // Visibility of search bar
   const [isPulseVisible, setIsPulseVisible] = useState(false); // Visibility of community pulse
-  const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<number | null>(launchCategory);
+  // Whether the grid's category is this launch's draw or one the user picked (for analytics)
+  const [categorySource, setCategorySource] = useState<'random' | 'user'>('random');
+  const categoriesScrollRef = useRef<ScrollView>(null);
+  const scrolledToLaunchCategory = useRef(false);
   const searchInputRef = useRef<TextInput>(null);
 
   // Fetch Logic
   const fetchAnimes = async (pageNum: number, shouldRefresh = false, query = activeQuery, currCategory = selectedCategory) => {
     if (!shouldRefresh && !hasNextPage) return;
 
-    // Offline Check
-    const isOnline = isConnected && isInternetReachable !== false;
-    if (!isOnline) {
-      setLoading(false);
-      setRefreshing(false);
-      setLoadingMore(false);
-      return;
-    }
-
+    // Offline, saved results still come back (services/anilist/client.ts serves the last good copy)
     try {
       if (shouldRefresh) {
         setRefreshing(true);
@@ -187,6 +209,17 @@ export default function HomeScreen() {
       }
 
       const { data, pagination } = response;
+      setGridError(null);
+
+      // Tracked once results are in, so searches that find nothing show up as result_count 0
+      if (query.trim().length > 0 && pageNum === 1) {
+        analytics.track('search_performed', {
+          source: 'home',
+          ...queryShape(query),
+          category_id: currCategory,
+          result_count: pagination?.items?.total ?? data.length,
+        });
+      }
 
       if (shouldRefresh) {
         setAnimes(data);
@@ -204,6 +237,11 @@ export default function HomeScreen() {
     } catch (error) {
       console.warn('Error fetching animes:', error);
       setHasNextPage(false); // To prevent infinite loadMore loops on error
+      if (pageNum === 1) {
+        // Never leave the previous list on screen as if it were these results
+        if (shouldRefresh) setAnimes([]);
+        setGridError(!isOnlineNow() || isNetworkError(error) ? 'offline' : 'failed');
+      }
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -235,11 +273,6 @@ export default function HomeScreen() {
   const fetchTrending = async () => {
     try {
       setTrendingLoading(true);
-      const isOnline = isConnected && isInternetReachable !== false;
-      if (!isOnline) {
-        setTrendingLoading(false);
-        return;
-      }
       const response = await jikanApi.getTopAiringAnime(1);
       const { shuffled, repeated } = processInfiniteData(response.data);
       setTrendingAnimes(shuffled);
@@ -300,7 +333,7 @@ export default function HomeScreen() {
   // Initial load
   useEffect(() => {
     checkInitialData();
-  }, [session, isConnected]); // added session dependency
+  }, [session]); // reconnecting is handled by useOnReconnect below
 
   useEffect(() => {
     const fetchUserListCountAndProfile = async () => {
@@ -350,6 +383,22 @@ export default function HomeScreen() {
     prevAniListStatus.current = aniListStatus;
   }, [aniListStatus, onRefresh]);
 
+  // Title and poster go along, so the detail screen has something to show if it can't load offline
+  const openAnime = (item: Anime) => router.push({
+    pathname: '/anime/[id]',
+    params: {
+      id: String(item.mal_id),
+      title: item.title_english || item.title,
+      image: item.images?.jpg?.large_image_url || item.images?.jpg?.image_url || '',
+    },
+  });
+
+  // Back online: replace saved/empty content with fresh data
+  useOnReconnect(() => {
+    setHasNextPage(true);
+    onRefresh();
+  });
+
   const loadMore = () => {
     if (!loadingMore && !loading && hasNextPage) {
       fetchAnimes(page + 1, false, activeQuery, selectedCategory);
@@ -368,7 +417,6 @@ export default function HomeScreen() {
     setActiveQuery(query);
 
     if (query.length > 0) {
-      analytics.track('search_performed', { source: 'home', ...queryShape(query), category_id: selectedCategory });
       setIsSearching(true);
       setPage(1);
       setHasNextPage(true);
@@ -383,7 +431,6 @@ export default function HomeScreen() {
     setSearchText('');
     setActiveQuery('');
     setIsSearching(false);
-    setIsSearchVisible(false);
     setPage(1);
     setHasNextPage(true);
     fetchAnimes(1, true, '', selectedCategory);
@@ -394,6 +441,7 @@ export default function HomeScreen() {
     analytics.track('home_section_clicked', { section: 'category_filter', category_id: categoryId });
 
     setSelectedCategory(categoryId);
+    setCategorySource('user');
     setPage(1);
     setHasNextPage(true);
     fetchAnimes(1, true, activeQuery, categoryId);
@@ -418,34 +466,14 @@ export default function HomeScreen() {
           style={styles.headerLogo}
           contentFit="contain"
         />
-        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-          <Text style={[styles.headerBrandText, { color: colors.text }]}>ANIME</Text>
-          <Text style={[styles.headerBrandText, { color: '#FACC15' }]}>DEX</Text>
-        </View>
+        {/* One Text so it can shrink on narrow phones instead of pushing the header icons off screen */}
+        <Text style={[styles.headerBrandText, { color: colors.text, flexShrink: 1 }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+          MYANIME<Text style={{ color: '#FACC15' }}>DEX</Text>
+        </Text>
       </TouchableOpacity>
 
       {/* Right: Controls */}
       <View style={styles.headerRight}>
-        {/* Search Icon */}
-        <TouchableOpacity ref={searchButtonRef as any} {...({ collapsable: false } as any)} style={styles.iconButton} onPress={() => {
-          setIsSearchVisible(prev => {
-            const next = !prev;
-            if (next) {
-              scrollToTop();
-              setTimeout(() => {
-                if (searchInputRef.current) {
-                  searchInputRef.current.focus();
-                }
-              }, 300);
-            } else {
-              cancelSearch();
-            }
-            return next;
-          });
-        }}>
-          <Ionicons name={isSearchVisible ? "close-outline" : "search-outline"} size={24} color={colors.text} />
-        </TouchableOpacity>
-
         {/* Theme Toggle */}
         <TouchableOpacity
           ref={themeToggleRef as any}
@@ -474,14 +502,12 @@ export default function HomeScreen() {
   const renderHeader = () => (
     <View style={styles.headerContainer} collapsable={false}>
 
-      {/* Search Bar */}
-      {isSearchVisible && (
+      {/* Search Bar (always visible at the top) */}
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 12 }}>
         <View
-          
+          ref={searchButtonRef}
           collapsable={false}
           style={[styles.searchBar, { backgroundColor: colors.inputBg, flex: 1 }]}
-          
         >
           <TouchableOpacity onPress={performSearch}>
             <Ionicons name="search" size={20} color={colors.subtext} style={{ marginRight: 8 }} />
@@ -512,7 +538,6 @@ export default function HomeScreen() {
           )}
         </View>
       </View>
-      )}
 
       {/* Pulse & My Lists Row */}
       {!isSearching && (
@@ -608,6 +633,16 @@ export default function HomeScreen() {
 
       {!isSearching && <ContentCardSlot placement="home" style={{ marginTop: 12 }} />}
 
+      {!isSearching && recapYear != null && (
+        <RecapHomeBanner
+          year={recapYear}
+          onPress={() => {
+            analytics.track('home_section_clicked', { section: 'recap_banner' });
+            router.push({ pathname: '/recap', params: { source: 'home' } });
+          }}
+        />
+      )}
+
       {!isSearching && (
         <View ref={arenaRef} collapsable={false}>
           <ArenaHomeBanner
@@ -667,7 +702,7 @@ export default function HomeScreen() {
                   style={[styles.trendingCard, { backgroundColor: colors.card }]}
                   onPress={() => {
                     analytics.track('home_section_clicked', { section: trendingMode, anime_id: String(item.mal_id), position: index });
-                    router.push(`/anime/${item.mal_id}`);
+                    openAnime(item);
                   }}
                 >
                   <Image
@@ -702,6 +737,7 @@ export default function HomeScreen() {
           {t('home.categories')}
         </Text>
         <ScrollView
+          ref={categoriesScrollRef}
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.categoriesContent}
@@ -710,6 +746,12 @@ export default function HomeScreen() {
             <TouchableOpacity
               key={cat.id || 'all'}
               onPress={() => handleCategorySelect(cat.id)}
+              onLayout={cat.id === launchCategory ? (e) => {
+                // Bring the drawn category's chip into view once, so it's clear what the grid shows
+                if (scrolledToLaunchCategory.current) return;
+                scrolledToLaunchCategory.current = true;
+                categoriesScrollRef.current?.scrollTo({ x: Math.max(0, e.nativeEvent.layout.x - 20), animated: false });
+              } : undefined}
               style={[
                 styles.categoryTab,
                 {
@@ -753,34 +795,64 @@ export default function HomeScreen() {
     );
   }
 
+  // Browsing the grid (not search results) with enough cards: one native ad at NATIVE_AD_INDEX
+  const showGridAd = !!nativeAd && !isSearching && animes.length > NATIVE_AD_INDEX;
+  const gridItems: (Anime | typeof NATIVE_AD_SLOT)[] = showGridAd
+    ? [...animes.slice(0, NATIVE_AD_INDEX), NATIVE_AD_SLOT, ...animes.slice(NATIVE_AD_INDEX)]
+    : animes;
+
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       {FixedHeader()}
       <FlatList
         ref={flatListRef}
         key={`grid-${numColumns}`}
-        data={animes}
-        renderItem={({ item, index }) => (
-          <AnimeCard
-            anime={item}
-            onPress={() => {
-              if (isSearching) {
-                analytics.track('search_result_clicked', { source: 'home', anime_id: String(item.mal_id), position: index, ...queryShape(activeQuery) });
-              } else {
-                analytics.track('home_section_clicked', { section: 'grid', category_id: selectedCategory, anime_id: String(item.mal_id), position: index });
-              }
-              router.push(`/anime/${item.mal_id}`);
-            }}
-            numColumns={numColumns}
-          />
-        )}
-        keyExtractor={(item) => item.mal_id.toString()}
+        data={gridItems}
+        renderItem={({ item, index }) => {
+          if ('nativeAdSlot' in item) {
+            return nativeAd ? <NativeAdCard nativeAd={nativeAd} numColumns={numColumns} /> : null;
+          }
+          // Positions count anime only, as before the ad slot existed
+          const position = showGridAd && index > NATIVE_AD_INDEX ? index - 1 : index;
+          return (
+            <AnimeCard
+              anime={item}
+              onPress={() => {
+                if (isSearching) {
+                  analytics.track('search_result_clicked', { source: 'home', anime_id: String(item.mal_id), position, ...queryShape(activeQuery) });
+                } else {
+                  analytics.track('home_section_clicked', { section: 'grid', category_id: selectedCategory, category_source: categorySource, anime_id: String(item.mal_id), position });
+                }
+                openAnime(item);
+              }}
+              numColumns={numColumns}
+            />
+          );
+        }}
+        keyExtractor={(item) => ('nativeAdSlot' in item ? 'native-ad' : item.mal_id.toString())}
         numColumns={numColumns}
         columnWrapperStyle={styles.columnWrapper}
         contentContainerStyle={[styles.listContent, { paddingTop: 0 }]}
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={renderHeader()}
         ListFooterComponent={renderFooter}
+        ListEmptyComponent={gridError ? (
+          <View style={styles.gridMessage}>
+            <Ionicons
+              name={gridError === 'offline' ? 'cloud-offline-outline' : 'alert-circle-outline'}
+              size={40}
+              color={colors.subtext}
+            />
+            <Text style={[styles.gridMessageText, { color: colors.subtext }]}>
+              {gridError === 'offline'
+                ? (isSearching || selectedCategory ? t('offline.searchUnavailable') : t('offline.needsConnection'))
+                : t('offline.loadFailed')}
+            </Text>
+            <TouchableOpacity style={styles.gridRetry} onPress={onRefresh}>
+              <Text style={styles.gridRetryText}>{t('offline.retry')}</Text>
+            </TouchableOpacity>
+          </View>
+        ) : null}
         onEndReached={loadMore}
         onEndReachedThreshold={0.5}
         refreshControl={
@@ -803,6 +875,29 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
+  gridMessage: {
+    alignItems: 'center',
+    paddingHorizontal: 32,
+    paddingVertical: 40,
+    gap: 12,
+  },
+  gridMessageText: {
+    fontFamily: 'Poppins_500Medium',
+    fontSize: 14,
+    lineHeight: 20,
+    textAlign: 'center',
+  },
+  gridRetry: {
+    backgroundColor: '#FACC15',
+    borderRadius: 12,
+    paddingHorizontal: 18,
+    paddingVertical: 9,
+  },
+  gridRetryText: {
+    fontFamily: 'Poppins_600SemiBold',
+    fontSize: 13,
+    color: '#000',
+  },
   center: {
     justifyContent: 'center',
     alignItems: 'center',
@@ -822,6 +917,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginLeft: 0,
+    flexShrink: 1,
+    marginRight: 8,
   },
   headerLogo: {
     width: 110,

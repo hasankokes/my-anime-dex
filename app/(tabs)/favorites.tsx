@@ -24,11 +24,15 @@ import { useTheme } from '../../context/ThemeContext';
 import { HeaderAvatar } from '../../components/HeaderAvatar';
 import { useAuth } from '../../context/AuthProvider'; // Added useAuth import
 import { useRequireAuth } from '../../hooks/useRequireAuth';
+import { getGuestList, waitForGuestMigration } from '../../lib/guestList';
+import { GuestListBanner } from '../../components/GuestListBanner';
 import { useLanguage } from '../../context/LanguageContext';
 import { useWalkthroughTargets, useWalkthroughAutoStart } from '../../context/WalkthroughContext';
 import { AnimeCard } from '../../components/AnimeCard';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useNetwork } from '../../context/NetworkContext';
+import { useOnReconnect } from '../../context/NetworkContext';
+import { cacheListRows, flushListOutbox, getCachedListRows, ListRow, withPendingChanges } from '../../lib/listSync';
+import { isOnlineNow } from '../../lib/connectivity';
+import { getSessionOfflineAware, isUsingStoredSession } from '../../lib/session';
 import { useFeature } from '../../hooks/usePremium';
 import { AdvancedFilterSheet } from '../../components/ListTools/AdvancedFilterSheet';
 import { AdvancedFilters, applyAdvancedFilters, countActiveFilters, distinctValues, EMPTY_FILTERS } from '../../lib/listFilters';
@@ -43,7 +47,6 @@ export default function FavoritesScreen() {
   const { avatarUrl, session: authSession } = useAuth(); // Added avatarUrl from auth context
   const requireAuth = useRequireAuth();
   const insets = useSafeAreaInsets();
-  const { isConnected, isInternetReachable } = useNetwork();
   const { t } = useLanguage();
   const { width: screenWidth } = useWindowDimensions();
   const numColumns = screenWidth >= 1024 ? 4 : screenWidth >= 768 ? 3 : 2;
@@ -92,43 +95,44 @@ export default function FavoritesScreen() {
 
   const fetchFavorites = async () => {
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      const isOnline = isConnected && isInternetReachable !== false;
+      const session = await getSessionOfflineAware();
 
       if (!session) {
-        // Guest: never show a previous user's data
-        setFavorites([]);
+        // Guest: their on-device list only, never a previous user's data
+        const guestList = await getGuestList();
+        setFavorites(guestList.filter(item => item.is_favorite) as AnimeListItem[]);
         setLoading(false);
         setRefreshing(false);
         return;
       }
 
-      const CACHE_KEY = `favorites_cache_${session.user.id}`;
+      const userId = session.user.id;
+      const isFavorite = (row: ListRow) => !!row.is_favorite;
 
-      if (!isOnline) {
-        const cached = await AsyncStorage.getItem(CACHE_KEY);
-        if (cached) {
-          setFavorites(JSON.parse(cached));
-        }
+      // Saved copy first: the tab opens instantly and works offline
+      const cached = await getCachedListRows(userId, isFavorite);
+      const canQueryServer = isOnlineNow() && !isUsingStoredSession();
+      if (cached.length || !canQueryServer) {
+        setFavorites(cached as AnimeListItem[]);
         setLoading(false);
-        setRefreshing(false);
-        return;
       }
+      if (!canQueryServer) return;
+
+      await waitForGuestMigration();
+      // Queued offline changes go first, so the server's answer already includes them
+      await flushListOutbox(userId).catch(() => { });
 
       // Fetch ALL favorites (no filtering by status or sort in DB)
       const { data, error } = await supabase
         .from('user_anime_list')
         .select('*')
-        .eq('user_id', session.user.id)
+        .eq('user_id', userId)
         .eq('is_favorite', true);
 
       if (error) throw error;
 
-      setFavorites(data || []);
-
-      if (data) {
-        await AsyncStorage.setItem(CACHE_KEY, JSON.stringify(data));
-      }
+      await cacheListRows(userId, data || [], isFavorite);
+      setFavorites((await withPendingChanges(userId, data || [], isFavorite)) as AnimeListItem[]);
     } catch (error) {
       console.error('Error fetching favorites:', error);
     } finally {
@@ -161,6 +165,8 @@ export default function FavoritesScreen() {
     setRefreshing(true);
     fetchFavorites();
   };
+
+  useOnReconnect(() => fetchFavorites());
 
   const filters = [
     { label: t('favorites.filters.all'), value: 'all' },
@@ -424,19 +430,8 @@ export default function FavoritesScreen() {
           refreshControl={
             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#FACC15" />
           }
+          ListHeaderComponent={!authSession && favorites.length > 0 ? <GuestListBanner /> : null}
           ListEmptyComponent={
-            !authSession ? (
-              <View style={styles.emptyContainer}>
-                <Ionicons name="person-circle-outline" size={48} color={colors.subtext} />
-                <Text style={[styles.emptySubText, { color: colors.subtext, maxWidth: 280 }]}>{t('guest.favorites_empty')}</Text>
-                <TouchableOpacity
-                  style={[styles.signInButton, { backgroundColor: colors.primary }]}
-                  onPress={() => requireAuth('favorite')}
-                >
-                  <Text style={styles.signInButtonText}>{t('guest.sign_in')}</Text>
-                </TouchableOpacity>
-              </View>
-            ) : (
             <View style={styles.emptyContainer}>
               <Ionicons name={searchQuery ? "search" : "heart-dislike-outline"} size={48} color={colors.subtext} />
               <Text style={[styles.emptyText, { color: colors.subtext }]}>
@@ -446,7 +441,6 @@ export default function FavoritesScreen() {
                 <Text style={[styles.emptySubText, { color: colors.subtext }]}>{t('favorites.addFavoritesDesc')}</Text>
               )}
             </View>
-            )
           }
         />
       )}

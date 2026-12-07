@@ -4,11 +4,14 @@ import { I18n } from 'i18n-js';
 // Define translations
 export const translations = {
     en: {
+        recap: {"bannerTitle":"Your %{year} in Anime","bannerSub":"See your year and share it","preparing":"Preparing your recap…","loadError":"Your recap couldn't be loaded. Check your connection and try again.","tapHint":"Tap to continue","introTitle":"Your year\nin anime","introSub":"Let's look back at the anime that made your year.","countTitle":"This year you watched","watchedLabel":"anime","busiestMonth":"%{month} was your busiest month.","timeTitle":"Time well spent","episodesLabel":"episodes","hoursLine":"≈ %{hours} hours of anime","daysLine":"That's about %{days} full days, nonstop!","estimateNote":"Estimated from your list","genresTitle":"Your top genres","animeCount":"%{count} anime","studioTitle":"Your studio of the year","studioLine":"%{count} of the anime you watched came from them.","firstTitle":"Where it all started","firstSub":"The first anime you added this year.","topRatedTitle":"Your highest rated","arenaTitle":"Your Arena champion","arenaLine":"Crowned %{wins}× in %{played} Arena battles.","summaryTitle":"My %{year} in anime","statWatched":"Anime","statEpisodes":"Episodes","statHours":"Hours","topGenres":"Top genres","statStudio":"Studio","statTopRated":"Highest rated","statFirst":"First of the year","share":"Share my recap","shareText":"My %{year} in anime: %{watched} anime, %{episodes} episodes. #MyAnimeDex","tooSmallTitle":"Your recap needs a few more anime","tooSmallBody":"Add at least %{count} anime you watched in %{year} to your list to unlock your recap.","tooSmallCta":"Find anime","firstAddedOn":"Added on %{date}","getYours":"Get your recap at","tileCompleted":"completed","tileAdded":"added","tileFavorites":"favorites"},
         pulse: { title: 'Community Pulse', watching: '{user} started watching {anime}', completed: '{user} completed {anime}' },
         discover: {"title": "Discover", "loading": "Analyzing your taste…", "error": "Recommendations could not be loaded. Check your connection and try again.", "retry": "Try Again", "tasteTitle": "Your Taste", "tasteBasedOn": "Based on %{count} anime in your list", "tasteBasedOnPicks": "Based on the genres you picked", "tasteThemes": "Themes you enjoy", "editGenres": "Fine-tune with genres", "addGenres": "Add favorite genres", "pickTitle": "What do you like to watch?", "pickSubtitle": "Pick up to 5 genres and we'll tailor the list to you.", "pickSave": "Show My Picks", "pickApply": "Apply", "pickClear": "Clear", "pickHint": "Tip: add anime to your list and recommendations get even smarter.", "popularHeader": "Popular picks to start with", "forYouHeader": "Picked for You", "continueTitle": "Continue the Story", "continueSub": "Next seasons of anime you watched", "sequelTo": "Sequel to %{title}", "comingSoon": "Soon", "match": "%{percent}% match", "episodes": "%{count} ep", "planToWatch": "Plan to Watch", "saved": "Added", "notInterested": "Not interested", "saveError": "Could not add it to your list. Please try again.", "hiddenCount": "%{count} hidden", "restoreHidden": "Show again", "showMore": "Show More", "empty": "No recommendations yet. Add some anime to your list!", "emptyFilter": "Nothing here for this filter. Try another one.", "tipTitle": "How Discover Works", "tipContent": "Recommendations learn from the anime you complete or watch, your reviews (5★ counts the most, 1–2★ pushes similar shows down) and the genres you pick. Shows recommended by fans of your anime rank highest. \"Not interested\" hides a show.", "filters": {"all": "All", "airing": "Airing", "movie": "Movies", "short": "Short", "gems": "Hidden Gems", "new": "New"}, "reasons": {"because": "Because you liked %{title}", "becauseMore": "Because you liked %{title} and %{count} more", "themes": "Themes you enjoy: %{tags}", "genres": "Matches your taste for %{genres}", "gem": "Hidden gem: highly rated, less known", "trending": "Trending right now", "topRated": "One of the highest rated anime"}, "formats": {"TV": "TV", "TV_SHORT": "TV Short", "MOVIE": "Movie", "ONA": "ONA"}, "genres": {"action": "Action", "adventure": "Adventure", "comedy": "Comedy", "drama": "Drama", "fantasy": "Fantasy", "romance": "Romance", "sliceOfLife": "Slice of Life", "sciFi": "Sci-Fi", "mystery": "Mystery", "psychological": "Psychological", "thriller": "Thriller", "horror": "Horror", "supernatural": "Supernatural", "sports": "Sports", "mecha": "Mecha", "music": "Music", "mahouShoujo": "Magical Girl", "ecchi": "Ecchi"}},
-        guest: { reason_default: 'Sign in to continue', reason_favorite: 'Sign in to add to your favorites', reason_list: 'Sign in to add to your list', reason_custom_list: 'Sign in to save to your custom lists', reason_review: 'Sign in to write a review', reason_arena: 'Sign in to save your Arena score', reason_profile: 'Sign in to see your profile', reason_lists: 'Sign in to see your lists', reason_recommendations: 'Sign in to get personal recommendations', reason_calendar: "Sign in to follow your favorites' airing times and get episode reminders", sign_in: 'Sign In', favorites_empty: 'Sign in to keep your favorite anime in one place.', watching_empty: 'Sign in to track the episodes you\'re watching.', save_score: 'Save Score', score_saved: 'Score saved' },
+        ads: { label: "Ad", privacyOptions: "Ad privacy choices" },
+        onboarding: { airingTitle: "Airing now: tap what you're watching", popularTitle: "Popular: tap what you've watched", title: "Which anime have you watched?", subtitle: "Pick at least %{count} and we'll start your list with them.", skip: "Skip", continue: "Continue (%{count})", pickMore: "Pick %{count} more", loadError: "Couldn't load anime. You can skip and add them later." },
+        guest: { reason_guest_list: "Create a free account to keep your list safe", list_banner: "Back up your list and use it on any device. Sign in for free.", list_prompt_title: "Don't lose your list", list_prompt_message: "Your list is only on this device. Create a free account to back it up and use it on any device.", list_prompt_signup: "Create account", list_prompt_later: "Later", reason_default: 'Sign in to continue', reason_favorite: 'Sign in to add to your favorites', reason_list: 'Sign in to add to your list', reason_custom_list: 'Sign in to save to your custom lists', reason_review: 'Sign in to write a review', reason_arena: 'Sign in to save your Arena score', reason_profile: 'Sign in to see your profile', reason_lists: 'Sign in to see your lists', reason_recommendations: 'Sign in to get personal recommendations', reason_calendar: "Sign in to follow your favorites' airing times and get episode reminders", sign_in: 'Sign In', favorites_empty: 'Sign in to keep your favorite anime in one place.', watching_empty: 'Sign in to track the episodes you\'re watching.', save_score: 'Save Score', score_saved: 'Score saved' },
         watchingTab: { noResults: 'No results found', emptyTitle: 'Nothing being watched', emptyDesc: 'Start watching an anime to track your progress here.' },
-        arena: { title: 'Anime Arena', choose_category: 'Choose Category', choose_size: 'Choose Size', start_button: 'Start Battle!', your_winner: 'YOUR WINNER!', share: 'Share Result', go_home: 'Go Home', game: 'Arena', result: 'Result', round: 'Round', match: 'Match', go_back: 'Go Back', my_champion: '{name} is my champion!', final: 'FINAL BATTLE', semi_final: 'SEMI FINAL', quarter_final: 'QUARTER FINAL', cat_all_time: 'ALL TIME BEST', cat_movie: 'BEST MOVIES', cat_shounen: 'SHOUNEN', cat_action: 'ACTION & FIGHTS', cat_isekai: 'ISEKAI', cat_romance: 'ROMANCE', cat_comedy: 'COMEDY', cat_horror: 'HORROR & THRILLER', cat_drama: 'DRAMA & TEARS', cat_seinen: 'SEINEN & DARK', cat_worst_sequels: 'WORST SEQUELS', cat_waifu: 'BEST WAIFU', cat_husbando: 'BEST HUSBANDO', cat_best_opening: 'BEST OPENING', cat_best_villain: 'BEST VILLAIN', cat_strongest: 'STRONGEST CHARACTER', cat_saddest: 'MADE ME CRY', cat_hidden_gems: 'HIDDEN GEMS', cat_mascot: 'CUTEST MASCOT', cat_sports: 'SPORTS', total_played: 'Total Played', your_history: 'Your Results', community_winners: 'Community Favorites', rate_quiz: 'Rate this quiz', play_again: 'Play Again', people_played: '{count} played', no_results_yet: 'No results yet. Play your first quiz!', login_to_save: 'Log in to save your results', view_all: 'View All', quizzes: 'quizzes', recent: 'Recent', top_winner: 'Top Winner', hero_tag: '🔥 ULTIMATE ANIME SHOWDOWN', hero_title_1: 'CROWN YOUR', hero_title_2: 'CHAMPION', hero_desc: 'Two legends enter, only one survives. Vote in tournament brackets and crown the ultimate anime!', categories_count: '20 Categories', tournament_mode: 'Bracket Battles', contenders_badge: '+1,000 Contenders', quit_title: 'Quit Battle', quit_confirm: 'Are you sure you want to quit? Your battle progress will be lost.', quit_button: 'Quit', size_quick: 'Quick', size_classic: 'Classic', size_epic: 'Epic', matches_count: '{count} matches', from_contenders: 'Chosen from {count} contenders', tap_to_pick: 'Tap your favorite', champion_label: 'CHAMPION', loading_contestants: 'Loading contestants...', new_badge: 'NEW', home_banner_sub: 'Pick favorites in duels, crown a champion' },
+        arena: { title: 'Anime Arena', choose_category: 'Choose Category', choose_size: 'Choose Size', start_button: 'Start Battle!', your_winner: 'YOUR WINNER!', share: 'Share Result', go_home: 'Go Home', game: 'Arena', result: 'Result', round: 'Round', match: 'Match', go_back: 'Go Back', my_champion: '{name} is my champion!', final: 'FINAL BATTLE', semi_final: 'SEMI FINAL', quarter_final: 'QUARTER FINAL', cat_all_time: 'ALL TIME BEST', cat_movie: 'BEST MOVIES', cat_shounen: 'SHOUNEN', cat_action: 'ACTION & FIGHTS', cat_isekai: 'ISEKAI', cat_romance: 'ROMANCE', cat_comedy: 'COMEDY', cat_horror: 'HORROR & THRILLER', cat_drama: 'DRAMA & TEARS', cat_seinen: 'SEINEN & DARK', cat_worst_sequels: 'WORST SEQUELS', cat_waifu: 'BEST WAIFU', cat_husbando: 'BEST HUSBANDO', cat_best_opening: 'BEST OPENING', cat_best_villain: 'BEST VILLAIN', cat_strongest: 'STRONGEST CHARACTER', cat_saddest: 'MADE ME CRY', cat_hidden_gems: 'HIDDEN GEMS', cat_mascot: 'CUTEST MASCOT', cat_sports: 'SPORTS', total_played: 'Total Played', your_history: 'Your Results', community_winners: 'Community Favorites', rate_quiz: 'Rate this quiz', play_again: 'Play Again', people_played: '{count} played', no_results_yet: 'No results yet. Play your first quiz!', login_to_save: 'Log in to save your results', view_all: 'View All', quizzes: 'quizzes', recent: 'Recent', top_winner: 'Top Winner', hero_tag: '🔥 ULTIMATE ANIME SHOWDOWN', hero_title_1: 'CROWN YOUR', hero_title_2: 'CHAMPION', hero_desc: 'Two legends enter, only one survives. Vote in tournament brackets and crown the ultimate anime!', categories_count: '{count} Categories', tournament_mode: 'Bracket Battles', contenders_badge: '+1,000 Contenders', quit_title: 'Quit Battle', quit_confirm: 'Are you sure you want to quit? Your battle progress will be lost.', quit_button: 'Quit', size_quick: 'Quick', size_classic: 'Classic', size_epic: 'Epic', matches_count: '{count} matches', from_contenders: 'Chosen from {count} contenders', tap_to_pick: 'Tap your favorite', champion_label: 'CHAMPION', loading_contestants: 'Loading contestants...', new_badge: 'NEW', home_banner_sub: 'Pick favorites in duels, crown a champion' },
         common: {
             close: "Close",
             loading: 'Loading...',
@@ -238,6 +241,11 @@ export const translations = {
             showLess: "Hide less popular shows",
             inYourList: "In your list",
             remindersLabel: "Episode reminders",
+            reminderPromptTitle: "Don't miss new episodes",
+            reminderPromptBody: "Want a notification when new episodes of the anime on your list come out?",
+            reminderPromptBodyAiring: "%{title} is airing. Want a notification when each new episode comes out?",
+            reminderPromptYes: "Yes, notify me",
+            reminderPromptNo: "Not now",
             remindersOnTitle: "Reminders on",
             remindersOnBody: "We'll notify you when new episodes of your favorites air.",
             remindersOffTitle: "Reminders off",
@@ -381,6 +389,7 @@ export const translations = {
             leaveList: 'Leave List',
             confirmLeave: 'Are you sure you want to leave this list?',
         },
+        share: {"list": "Check out my anime list “%{title}” on MyAnimeDex", "anime": "Check out %{title} on MyAnimeDex", "arena": "%{name} won my Anime Arena championship!", "button": "Share", "more": "…and %{count} more"},
         lists: {
             by: 'by',
             items: 'items',
@@ -423,8 +432,20 @@ export const translations = {
             retry: 'Retry',
         },
         offline: {
-            title: 'No Internet Connection',
-            message: 'Some features may be unavailable.',
+            title: "Offline",
+            savedData: "Showing saved data",
+            pending: { one: "1 change will sync", other: "{{count}} changes will sync" },
+            details: "Your lists and anime you've opened work offline. Search, Arena and sharing need a connection.",
+            backOnline: "Back online",
+            synced: { one: "1 change synced", other: "{{count}} changes synced" },
+            syncFailed: { one: "1 change couldn't be saved", other: "{{count}} changes couldn't be saved" },
+            needsConnection: "This needs an internet connection.",
+            detailUnavailable: "This anime isn't saved for offline use yet. It will load when you're back online.",
+            searchUnavailable: "Search needs an internet connection. Your lists still work offline.",
+            updateFailed: "Couldn't save your change. Please try again.",
+            loadFailed: "Couldn't load this. Please try again.",
+            retry: "Try again",
+            goBack: "Go back",
         },
         terms: {
             title: 'Terms of Service',
@@ -451,27 +472,51 @@ export const translations = {
             }
         },
         privacy: {
-            title: 'Privacy Policy',
-            lastUpdated: 'Last Updated: December 22, 2025',
-            intro: 'This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service.',
+            title: "Privacy Policy",
+            lastUpdated: "Last updated: October 25, 2026",
+            intro: "MyAnimeDex (\"we\", \"us\") is an app for tracking anime. This policy explains what data we collect when you use the MyAnimeDex app and website, why we collect it, who we share it with and the choices you have.",
             sections: {
                 collection: {
-                    title: '1. Collecting and Using Your Personal Data',
-                    content: 'While using Our Service, We may ask You to provide Us with certain personally identifiable information that can be used to contact or identify You.'
+                    title: "1. Data we collect",
+                    content: "• Account data: your email address, your username and, if you add one, your profile photo. If you sign in with Google or Apple, we receive the email address they share with us (Apple may give us a private relay address).\n• Your content: your anime list, statuses, episode progress, favorites, ratings, reviews, custom lists, tags and notes, Arena results, poll votes and the recommendation feedback you give. If you are a Premium member, copies of your list are kept as backups.\n• Usage data: which screens and features you use, the app version, device model, operating system and language. This is linked to a random identifier and, after you sign in, to your account ID. It never includes your email address or the text you write.\n• Advertising data: when ads are shown, Google AdMob collects your device's advertising identifier, your IP address (used for approximate location) and how you interact with ads.\n• Purchase data: if you subscribe to Premium, we receive your subscription status and purchase history from the App Store or Google Play through RevenueCat. We never see your payment card details.\nYou can browse the app without an account. Guests are only covered by the usage and advertising data above.",
                 },
                 usage: {
-                    title: '2. Use of Your Personal Data',
-                    content: 'The Company may use Personal Data for the following purposes: to provide and maintain our Service, to manage Your Account, and to contact You.'
+                    title: "2. How we use your data",
+                    content: "We use your data to create and run your account, save your list and sync it across your devices, show your profile and reviews to other users, send the episode reminders you turn on, provide Premium features and backups, understand how the app is used so we can fix problems and improve it, and show ads in the free version. We do not sell your personal data.",
                 },
-                security: {
-                    title: '3. Security of Your Personal Data',
-                    content: 'The security of Your Personal Data is important to Us, but remember that no method of transmission over the Internet, or method of electronic storage is 100% secure.'
+                thirdParty: {
+                    title: "3. Services we work with",
+                    content: "• Supabase: database, sign-in and file storage.\n• AniList: anime information. If you import your list from AniList, your public AniList username is sent to AniList.\n• Google AdMob: ads.\n• RevenueCat: Premium subscriptions.\n• PostHog (servers in the EU): product analytics.\n• Google Sign-In and Sign in with Apple: signing in.\n• Google Translate: translating anime synopses. Only the synopsis text is sent.\nEach of these services handles data under its own privacy policy.",
                 },
-                deletion: {
-                    title: '5. Account Deletion',
-                    content: 'You have the right to request the deletion of your account and associated data. You can delete your account directly within the app via Profile > Danger Zone. This action is permanent.'
-                }
-            }
+                ads: {
+                    title: "4. Ads and tracking",
+                    content: "The free version shows ads from Google AdMob. On iPhone and iPad we ask for your permission before your advertising identifier is used; if you decline, only non-personalized ads are shown. On Android you can reset or delete your advertising ID in your device settings. Premium members do not see ads.",
+                },
+                device: {
+                    title: "5. Permissions on your device",
+                    content: "• Notifications: episode and trial reminders are scheduled on your device and are only sent if you allow notifications.\n• Calendar: only when you tap \"Add to calendar\" do we add airing times to your phone's calendar. We do not read or upload your calendar events.\n• Camera and photos: only used to take or choose a profile photo.\nYou can turn these permissions off at any time in your device settings.",
+                },
+                public: {
+                    title: "6. What other users can see",
+                    content: "Your username, profile photo, level, profile showcase (such as your Top 10 and stats card, if you turn it on), reviews, the lists you share and your watch activity in Community Pulse are visible to other users. Your email address, notes, tags and backups are private.",
+                },
+                retention: {
+                    title: "7. Security, retention and deletion",
+                    content: "Your data is sent over encrypted connections and is protected by access rules so that only you can change it. We keep your data for as long as your account exists, and only the last 7 backups are kept. You can delete your account at any time in the app (Profile > Danger Zone > Delete Account) or as explained at myanimedex.com/delete-account. This permanently deletes your account, list, reviews, backups and other content from our database. To also remove your profile photo file or your analytics data, email us and we will delete them.",
+                },
+                children: {
+                    title: "8. Children",
+                    content: "MyAnimeDex is not directed at children under 13, and we do not knowingly collect their personal data. If you believe a child has given us personal data, contact us and we will delete it.",
+                },
+                rights: {
+                    title: "9. Your rights",
+                    content: "Depending on where you live (for example under the GDPR or KVKK), you can ask us to access, correct, export or delete your data, or object to how we process it. Our service providers may process data outside your country, including in the EU and the United States.",
+                },
+                contact: {
+                    title: "10. Contact and changes",
+                    content: "For questions or requests, email support@myanimedex.com. When we change this policy, we update the date at the top of this page.",
+                },
+            },
         },
         help: {
             title: 'Help & Support',
@@ -546,6 +591,7 @@ export const translations = {
                 broadcastTime: 'See the exact broadcast time and live countdown for each anime. Never miss an episode!',
                 dayTabs: 'Switch between days to see the anime schedule for any day of the week.',
                 favoritesToggle: 'Filter the schedule to show only your favorite anime. Quickly find what you care about!',
+                addToList: "Add this anime to your list to track episodes and get new-episode reminders.",
                 episodeControls: 'Use the - and + buttons to track your episode progress. The count updates instantly!',
                 addListButton: 'Tap + to create a new custom anime list.',
                 tabFilter: 'Switch between your own lists and lists shared with you.',
@@ -554,11 +600,14 @@ export const translations = {
         }
     },
     tr: {
+        recap: {"bannerTitle":"Anime ile %{year} Yılın","bannerSub":"Yılına bak ve paylaş","preparing":"Yıl özetin hazırlanıyor…","loadError":"Yıl özetin yüklenemedi. Bağlantını kontrol edip tekrar dene.","tapHint":"Devam etmek için dokun","introTitle":"Anime dolu\nbir yıl","introSub":"Yılına damga vuran animelere birlikte bakalım.","countTitle":"Bu yıl izlediğin","watchedLabel":"anime","busiestMonth":"En yoğun ayın %{month} oldu.","timeTitle":"İyi harcanmış zaman","episodesLabel":"bölüm","hoursLine":"≈ %{hours} saat anime","daysLine":"Bu, aralıksız yaklaşık %{days} tam gün demek!","estimateNote":"Listene göre tahmini","genresTitle":"En sevdiğin türler","animeCount":"%{count} anime","studioTitle":"Yılın stüdyosu","studioLine":"İzlediğin animelerden %{count} tanesi onlardan geldi.","firstTitle":"Her şey burada başladı","firstSub":"Bu yıl listene eklediğin ilk anime.","topRatedTitle":"En yüksek puanın","arenaTitle":"Arena şampiyonun","arenaLine":"%{played} Arena savaşında %{wins} kez şampiyon oldu.","summaryTitle":"Anime ile %{year} yılım","statWatched":"Anime","statEpisodes":"Bölüm","statHours":"Saat","topGenres":"Favori türler","statStudio":"Stüdyo","statTopRated":"En yüksek puan","statFirst":"Yılın ilki","share":"Özetimi paylaş","shareText":"Anime ile %{year} yılım: %{watched} anime, %{episodes} bölüm. #MyAnimeDex","tooSmallTitle":"Yıl özetin için birkaç anime daha lazım","tooSmallBody":"Yıl özetini açmak için %{year} yılında izlediğin en az %{count} animeyi listene ekle.","tooSmallCta":"Anime keşfet","firstAddedOn":"%{date} tarihinde eklendi","getYours":"Kendi özetin için:","tileCompleted":"tamamlandı","tileAdded":"eklendi","tileFavorites":"favori"},
         pulse: { title: 'Topluluk Nabzı', watching: '{user}, {anime} izlemeye başladı', completed: '{user}, {anime} serisini tamamladı' },
         discover: {"title": "Keşfet", "loading": "Zevkin analiz ediliyor…", "error": "Öneriler yüklenemedi. Bağlantını kontrol edip tekrar dene.", "retry": "Tekrar Dene", "tasteTitle": "Zevkin", "tasteBasedOn": "Listendeki %{count} animeye göre", "tasteBasedOnPicks": "Seçtiğin türlere göre", "tasteThemes": "Sevdiğin temalar", "editGenres": "Türlerle ince ayar yap", "addGenres": "Sevdiğin türleri ekle", "pickTitle": "Ne izlemeyi seversin?", "pickSubtitle": "En fazla 5 tür seç, listeyi sana göre hazırlayalım.", "pickSave": "Önerilerimi Göster", "pickApply": "Uygula", "pickClear": "Temizle", "pickHint": "İpucu: listene anime ekledikçe öneriler daha da akıllanır.", "popularHeader": "Başlamak için popüler seçimler", "forYouHeader": "Senin İçin Seçtiklerimiz", "continueTitle": "Hikayeye Devam Et", "continueSub": "İzlediğin animelerin sonraki sezonları", "sequelTo": "%{title} devamı", "comingSoon": "Yakında", "match": "%%{percent} uyum", "episodes": "%{count} bölüm", "planToWatch": "İzleyeceğim", "saved": "Eklendi", "notInterested": "İlgilenmiyorum", "saveError": "Listene eklenemedi. Lütfen tekrar dene.", "hiddenCount": "%{count} gizli", "restoreHidden": "Tekrar göster", "showMore": "Daha Fazla", "empty": "Henüz öneri yok. Listene birkaç anime ekle!", "emptyFilter": "Bu filtrede sonuç yok. Başka bir filtre dene.", "tipTitle": "Keşfet Nasıl Çalışır?", "tipContent": "Öneriler; tamamladığın ve izlediğin animelerden, yorumlarından (5★ en çok etkiler, 1–2★ benzerlerini aşağı iter) ve seçtiğin türlerden öğrenir. Animelerini sevenlerin önerdiği yapımlar en üstte yer alır. \"İlgilenmiyorum\" bir yapımı gizler.", "filters": {"all": "Tümü", "airing": "Yayında", "movie": "Filmler", "short": "Kısa", "gems": "Gizli Cevherler", "new": "Yeni"}, "reasons": {"because": "%{title} sevdiğin için", "becauseMore": "%{title} ve %{count} anime daha sevdiğin için", "themes": "Sevdiğin temalar: %{tags}", "genres": "%{genres} zevkinle eşleşiyor", "gem": "Gizli cevher: yüksek puanlı, az bilinen", "trending": "Şu an trend", "topRated": "En yüksek puanlı animelerden"}, "formats": {"TV": "TV", "TV_SHORT": "Kısa TV", "MOVIE": "Film", "ONA": "ONA"}, "genres": {"action": "Aksiyon", "adventure": "Macera", "comedy": "Komedi", "drama": "Dram", "fantasy": "Fantastik", "romance": "Romantik", "sliceOfLife": "Gündelik Yaşam", "sciFi": "Bilim Kurgu", "mystery": "Gizem", "psychological": "Psikolojik", "thriller": "Gerilim", "horror": "Korku", "supernatural": "Doğaüstü", "sports": "Spor", "mecha": "Mecha", "music": "Müzik", "mahouShoujo": "Büyülü Kız", "ecchi": "Ecchi"}},
-        guest: { reason_default: 'Devam etmek için giriş yap', reason_favorite: 'Favorilerine eklemek için giriş yap', reason_list: 'Listene eklemek için giriş yap', reason_custom_list: 'Özel listelerine kaydetmek için giriş yap', reason_review: 'Yorum yazmak için giriş yap', reason_arena: 'Arena skorunu kaydetmek için giriş yap', reason_profile: 'Profilini görmek için giriş yap', reason_lists: 'Listelerini görmek için giriş yap', reason_recommendations: 'Sana özel öneriler için giriş yap', reason_calendar: "Favorilerinin yayın saatlerini takip etmek ve bölüm hatırlatıcısı almak için giriş yap", sign_in: 'Giriş Yap', favorites_empty: 'Favori animelerini tek yerde toplamak için giriş yap.', watching_empty: 'İzlediğin bölümleri takip etmek için giriş yap.', save_score: 'Skoru Kaydet', score_saved: 'Skor kaydedildi' },
+        ads: { label: "Reklam", privacyOptions: "Reklam gizlilik tercihleri" },
+        onboarding: { airingTitle: "Şu an yayında: izlediklerine dokun", popularTitle: "Popüler: izlediklerine dokun", title: "Hangi animeleri izledin?", subtitle: "En az %{count} tane seç, listeni onlarla başlatalım.", skip: "Atla", continue: "Devam (%{count})", pickMore: "%{count} tane daha seç", loadError: "Animeler yüklenemedi. Atlayıp sonra ekleyebilirsin." },
+        guest: { reason_guest_list: "Listeni güvende tutmak için ücretsiz hesap oluştur", list_banner: "Listeni yedekle, her cihazda kullan. Ücretsiz giriş yap.", list_prompt_title: "Listeni kaybetme", list_prompt_message: "Listen sadece bu cihazda. Yedeklemek ve her cihazda kullanmak için ücretsiz hesap oluştur.", list_prompt_signup: "Hesap oluştur", list_prompt_later: "Sonra", reason_default: 'Devam etmek için giriş yap', reason_favorite: 'Favorilerine eklemek için giriş yap', reason_list: 'Listene eklemek için giriş yap', reason_custom_list: 'Özel listelerine kaydetmek için giriş yap', reason_review: 'Yorum yazmak için giriş yap', reason_arena: 'Arena skorunu kaydetmek için giriş yap', reason_profile: 'Profilini görmek için giriş yap', reason_lists: 'Listelerini görmek için giriş yap', reason_recommendations: 'Sana özel öneriler için giriş yap', reason_calendar: "Favorilerinin yayın saatlerini takip etmek ve bölüm hatırlatıcısı almak için giriş yap", sign_in: 'Giriş Yap', favorites_empty: 'Favori animelerini tek yerde toplamak için giriş yap.', watching_empty: 'İzlediğin bölümleri takip etmek için giriş yap.', save_score: 'Skoru Kaydet', score_saved: 'Skor kaydedildi' },
         watchingTab: { noResults: 'Sonuç bulunamadı', emptyTitle: 'İzlenen bir şey yok', emptyDesc: 'İlerlemeni burada takip etmek için bir anime izlemeye başla.' },
-        arena: { title: 'Anime Arena', choose_category: 'Kategori Seç', choose_size: 'Soru Sayısı Seç', start_button: 'Savaşı Başlat!', your_winner: 'SENİN KAZANANIN!', share: 'Sonucu Paylaş', go_home: 'Anasayfaya Dön', game: 'Arena', result: 'Sonuç', round: 'Tur', match: 'Eşleşme', go_back: 'Geri Dön', my_champion: '{name} benim şampiyonum!', final: 'BÜYÜK FİNAL', semi_final: 'YARI FİNAL', quarter_final: 'ÇEYREK FİNAL', cat_all_time: 'TÜM ZAMANLAR', cat_movie: 'EN İYİ FİLMLER', cat_shounen: 'SHOUNEN', cat_action: 'AKSİYON & DÖVÜŞ', cat_isekai: 'ISEKAI', cat_romance: 'ROMANTİZM', cat_comedy: 'KOMEDİ', cat_horror: 'KORKU & GERİLİM', cat_drama: 'DRAM & DUYGUSAL', cat_seinen: 'SEINEN & KARANLIK', cat_worst_sequels: 'EN KÖTÜ DEVAM SEZONLARI', cat_waifu: 'EN İYİ WAIFU', cat_husbando: 'EN İYİ HUSBANDO', cat_best_opening: 'EN İYİ OPENING', cat_best_villain: 'EN İYİ KÖTÜ KARAKTER', cat_strongest: 'EN GÜÇLÜ KARAKTER', cat_saddest: 'EN ÇOK AĞLATAN', cat_hidden_gems: 'GİZLİ CEVHERLER', cat_mascot: 'EN TATLI MASKOT', cat_sports: 'SPOR', total_played: 'Toplam Oynanan', your_history: 'Sonuçların', community_winners: 'Topluluk Favorileri', rate_quiz: 'Bu quizi puanla', play_again: 'Tekrar Oyna', people_played: '{count} kişi oynadı', no_results_yet: 'Henüz sonuç yok. İlk quizini oyna!', login_to_save: 'Sonuçlarını kaydetmek için giriş yap', view_all: 'Tümünü Gör', quizzes: 'quiz', recent: 'Son', top_winner: 'En Çok Kazanan', hero_tag: '🔥 EFSANELERİN DÜELLOSU', hero_title_1: 'ŞAMPİYONUNU', hero_title_2: 'ZİRVEYE TAŞI', hero_desc: 'İki efsane karşı karşıya. Eşleşmelerde seçimini yap, kendi şampiyonunu belirle!', categories_count: '20 Kategori', tournament_mode: 'Eleme Usulü', contenders_badge: '+1.000 Efsane', quit_title: 'Savaştan Çık', quit_confirm: 'Savaştan çıkmak istediğinize emin misiniz? İlerlemeniz kaydedilmeyecek.', quit_button: 'Çıkış Yap', size_quick: 'Hızlı', size_classic: 'Klasik', size_epic: 'Destansı', matches_count: '{count} eşleşme', from_contenders: '{count} aday arasından seçildi', tap_to_pick: 'Favorine dokun', champion_label: 'ŞAMPİYON', loading_contestants: 'Adaylar yükleniyor...', new_badge: 'YENİ', home_banner_sub: 'Düellolarda seç, şampiyonunu belirle' },
+        arena: { title: 'Anime Arena', choose_category: 'Kategori Seç', choose_size: 'Soru Sayısı Seç', start_button: 'Savaşı Başlat!', your_winner: 'SENİN KAZANANIN!', share: 'Sonucu Paylaş', go_home: 'Anasayfaya Dön', game: 'Arena', result: 'Sonuç', round: 'Tur', match: 'Eşleşme', go_back: 'Geri Dön', my_champion: '{name} benim şampiyonum!', final: 'BÜYÜK FİNAL', semi_final: 'YARI FİNAL', quarter_final: 'ÇEYREK FİNAL', cat_all_time: 'TÜM ZAMANLAR', cat_movie: 'EN İYİ FİLMLER', cat_shounen: 'SHOUNEN', cat_action: 'AKSİYON & DÖVÜŞ', cat_isekai: 'ISEKAI', cat_romance: 'ROMANTİZM', cat_comedy: 'KOMEDİ', cat_horror: 'KORKU & GERİLİM', cat_drama: 'DRAM & DUYGUSAL', cat_seinen: 'SEINEN & KARANLIK', cat_worst_sequels: 'EN KÖTÜ DEVAM SEZONLARI', cat_waifu: 'EN İYİ WAIFU', cat_husbando: 'EN İYİ HUSBANDO', cat_best_opening: 'EN İYİ OPENING', cat_best_villain: 'EN İYİ KÖTÜ KARAKTER', cat_strongest: 'EN GÜÇLÜ KARAKTER', cat_saddest: 'EN ÇOK AĞLATAN', cat_hidden_gems: 'GİZLİ CEVHERLER', cat_mascot: 'EN TATLI MASKOT', cat_sports: 'SPOR', total_played: 'Toplam Oynanan', your_history: 'Sonuçların', community_winners: 'Topluluk Favorileri', rate_quiz: 'Bu quizi puanla', play_again: 'Tekrar Oyna', people_played: '{count} kişi oynadı', no_results_yet: 'Henüz sonuç yok. İlk quizini oyna!', login_to_save: 'Sonuçlarını kaydetmek için giriş yap', view_all: 'Tümünü Gör', quizzes: 'quiz', recent: 'Son', top_winner: 'En Çok Kazanan', hero_tag: '🔥 EFSANELERİN DÜELLOSU', hero_title_1: 'ŞAMPİYONUNU', hero_title_2: 'ZİRVEYE TAŞI', hero_desc: 'İki efsane karşı karşıya. Eşleşmelerde seçimini yap, kendi şampiyonunu belirle!', categories_count: '{count} Kategori', tournament_mode: 'Eleme Usulü', contenders_badge: '+1.000 Efsane', quit_title: 'Savaştan Çık', quit_confirm: 'Savaştan çıkmak istediğinize emin misiniz? İlerlemeniz kaydedilmeyecek.', quit_button: 'Çıkış Yap', size_quick: 'Hızlı', size_classic: 'Klasik', size_epic: 'Destansı', matches_count: '{count} eşleşme', from_contenders: '{count} aday arasından seçildi', tap_to_pick: 'Favorine dokun', champion_label: 'ŞAMPİYON', loading_contestants: 'Adaylar yükleniyor...', new_badge: 'YENİ', home_banner_sub: 'Düellolarda seç, şampiyonunu belirle' },
         common: {
             close: "Kapat",
             loading: 'Yükleniyor...',
@@ -788,6 +837,11 @@ export const translations = {
             showLess: "Az bilinenleri gizle",
             inYourList: "Listende",
             remindersLabel: "Bölüm hatırlatıcıları",
+            reminderPromptTitle: "Yeni bölümleri kaçırma",
+            reminderPromptBody: "Listendeki animelerin yeni bölümleri çıkınca sana bildirim gönderelim mi?",
+            reminderPromptBodyAiring: "%{title} şu an yayında. Her yeni bölüm çıktığında sana bildirim gönderelim mi?",
+            reminderPromptYes: "Evet, haber ver",
+            reminderPromptNo: "Şimdi değil",
             remindersOnTitle: "Hatırlatıcılar açık",
             remindersOnBody: "Favorilerinin yeni bölümleri yayınlandığında sana haber vereceğiz.",
             remindersOffTitle: "Hatırlatıcılar kapalı",
@@ -931,6 +985,7 @@ export const translations = {
             leaveList: 'Listeden Ayrıl',
             confirmLeave: 'Bu listeden ayrılmak istediğinizden emin misiniz?',
         },
+        share: {"list": "MyAnimeDex’teki anime listeme göz at: “%{title}”", "anime": "MyAnimeDex’te %{title} animesine göz at", "arena": "Anime Arena şampiyonum: %{name}!", "button": "Paylaş", "more": "…ve %{count} tane daha"},
         lists: {
             by: 'hazırlayan:',
             items: 'öge',
@@ -973,8 +1028,20 @@ export const translations = {
             retry: 'Tekrar dene',
         },
         offline: {
-            title: 'İnternet Bağlantısı Yok',
-            message: 'Bazı özellikler kullanılamayabilir.',
+            title: "Çevrimdışı",
+            savedData: "Kayıtlı veriler gösteriliyor",
+            pending: { one: "1 değişiklik senkronize edilecek", other: "{{count}} değişiklik senkronize edilecek" },
+            details: "Listelerin ve açtığın animeler internetsiz de çalışır. Arama, Arena ve paylaşım için bağlantı gerekir.",
+            backOnline: "Tekrar çevrimiçi",
+            synced: { one: "1 değişiklik senkronize edildi", other: "{{count}} değişiklik senkronize edildi" },
+            syncFailed: { one: "1 değişiklik kaydedilemedi", other: "{{count}} değişiklik kaydedilemedi" },
+            needsConnection: "Bunun için internet bağlantısı gerekiyor.",
+            detailUnavailable: "Bu anime henüz çevrimdışı kullanım için kaydedilmedi. Bağlantı gelince yüklenecek.",
+            searchUnavailable: "Arama için internet gerekiyor. Listelerin çevrimdışı da çalışır.",
+            updateFailed: "Değişikliğin kaydedilemedi. Lütfen tekrar dene.",
+            loadFailed: "Yüklenemedi. Lütfen tekrar dene.",
+            retry: "Tekrar dene",
+            goBack: "Geri dön",
         },
         terms: {
             title: 'Kullanım Koşulları',
@@ -1001,27 +1068,51 @@ export const translations = {
             }
         },
         privacy: {
-            title: 'Gizlilik Politikası',
-            lastUpdated: 'Son Güncelleme: 22 Aralık 2025',
-            intro: 'Bu Gizlilik Politikası, Hizmeti kullandığınızda bilgilerinizin toplanması, kullanılması ve ifşa edilmesine ilişkin politikalarımızı ve prosedürlerimizi açıklar.',
+            title: "Gizlilik Politikası",
+            lastUpdated: "Son güncelleme: 25 Ekim 2026",
+            intro: "MyAnimeDex (\"biz\") anime takibi için bir uygulamadır. Bu politika, MyAnimeDex uygulamasını ve web sitesini kullandığında hangi verileri topladığımızı, bunları neden topladığımızı, kimlerle paylaştığımızı ve sahip olduğun seçenekleri açıklar.",
             sections: {
                 collection: {
-                    title: '1. Kişisel Verilerinizin Toplanması ve Kullanılması',
-                    content: 'Hizmetimizi kullanırken, Sizinle iletişim kurmak veya Sizi tanımlamak için kullanılabilecek belirli kişisel olarak tanımlanabilir bilgileri Bize sağlamanızı isteyebiliriz.'
+                    title: "1. Topladığımız veriler",
+                    content: "• Hesap verileri: e-posta adresin, kullanıcı adın ve eklersen profil fotoğrafın. Google veya Apple ile giriş yaparsan, bizimle paylaştıkları e-posta adresini alırız (Apple bize gizli bir yönlendirme adresi verebilir).\n• İçeriklerin: anime listen, durumlar, bölüm ilerlemesi, favoriler, puanlar, yorumlar, özel listeler, etiketler ve notlar, Arena sonuçları, anket oyları ve önerilere verdiğin geri bildirimler. Premium üyeysen listenin kopyaları yedek olarak saklanır.\n• Kullanım verileri: hangi ekranları ve özellikleri kullandığın, uygulama sürümü, cihaz modeli, işletim sistemi ve dil. Bu veriler rastgele bir tanımlayıcıya ve giriş yaptıktan sonra hesap kimliğine bağlanır. E-posta adresini veya yazdığın metinleri asla içermez.\n• Reklam verileri: reklam gösterildiğinde Google AdMob, cihazının reklam kimliğini, IP adresini (yaklaşık konum için kullanılır) ve reklamlarla nasıl etkileşime girdiğini toplar.\n• Satın alma verileri: Premium'a abone olursan, abonelik durumunu ve satın alma geçmişini App Store veya Google Play'den RevenueCat aracılığıyla alırız. Ödeme kartı bilgilerini asla görmeyiz.\nUygulamaya hesap olmadan da göz atabilirsin. Misafirler için yalnızca yukarıdaki kullanım ve reklam verileri geçerlidir.",
                 },
                 usage: {
-                    title: '2. Kişisel Verilerinizin Kullanımı',
-                    content: 'Şirket, Kişisel Verileri şu amaçlarla kullanabilir: Hizmetimizi sağlamak ve sürdürmek, Hesabınızı yönetmek ve Sizinle iletişim kurmak.'
+                    title: "2. Verilerini nasıl kullanıyoruz",
+                    content: "Verilerini; hesabını oluşturmak ve yürütmek, listeni kaydetmek ve cihazların arasında senkronize etmek, profilini ve yorumlarını diğer kullanıcılara göstermek, açtığın bölüm hatırlatmalarını göndermek, Premium özellikleri ve yedekleri sağlamak, sorunları düzeltip uygulamayı geliştirebilmek için uygulamanın nasıl kullanıldığını anlamak ve ücretsiz sürümde reklam göstermek için kullanırız. Kişisel verilerini satmayız.",
                 },
-                security: {
-                    title: '3. Kişisel Verilerinizin Güvenliği',
-                    content: 'Kişisel Verilerinizin güvenliği Bizim için önemlidir, ancak İnternet üzerinden hiçbir iletim yönteminin veya elektronik depolama yönteminin %100 güvenli olmadığını unutmayın.'
+                thirdParty: {
+                    title: "3. Birlikte çalıştığımız hizmetler",
+                    content: "• Supabase: veritabanı, giriş ve dosya depolama.\n• AniList: anime bilgileri. Listeni AniList'ten içe aktarırsan, herkese açık AniList kullanıcı adın AniList'e gönderilir.\n• Google AdMob: reklamlar.\n• RevenueCat: Premium abonelikler.\n• PostHog (sunucuları AB'de): ürün analitiği.\n• Google Sign-In ve Sign in with Apple: giriş.\n• Google Translate: anime özetlerinin çevirisi. Yalnızca özet metni gönderilir.\nBu hizmetlerin her biri verileri kendi gizlilik politikasına göre işler.",
                 },
-                deletion: {
-                    title: '5. Hesap Silme',
-                    content: 'Hesabınızın ve ilişkili verilerin silinmesini talep etme hakkına sahipsiniz. Hesabınızı Profil > Tehlike Bölgesi üzerinden doğrudan uygulama içinden silebilirsiniz. Bu işlem kalıcıdır.'
-                }
-            }
+                ads: {
+                    title: "4. Reklamlar ve izleme",
+                    content: "Ücretsiz sürümde Google AdMob reklamları gösterilir. iPhone ve iPad'de reklam kimliğin kullanılmadan önce iznini isteriz; reddedersen yalnızca kişiselleştirilmemiş reklamlar gösterilir. Android'de reklam kimliğini cihaz ayarlarından sıfırlayabilir veya silebilirsin. Premium üyeler reklam görmez.",
+                },
+                device: {
+                    title: "5. Cihazındaki izinler",
+                    content: "• Bildirimler: bölüm ve deneme süresi hatırlatmaları cihazında planlanır ve yalnızca bildirimlere izin verirsen gönderilir.\n• Takvim: yayın saatlerini telefonunun takvimine yalnızca \"Takvime ekle\"ye dokunduğunda ekleriz. Takvim etkinliklerini okumayız veya yüklemeyiz.\n• Kamera ve fotoğraflar: yalnızca profil fotoğrafı çekmek veya seçmek için kullanılır.\nBu izinleri istediğin zaman cihaz ayarlarından kapatabilirsin.",
+                },
+                public: {
+                    title: "6. Diğer kullanıcıların görebildikleri",
+                    content: "Kullanıcı adın, profil fotoğrafın, seviyen, profil vitrinin (açtıysan Favori 10'um listen ve istatistik kartın gibi), yorumların, paylaştığın listeler ve Topluluk Nabzı'ndaki izleme etkinliğin diğer kullanıcılar tarafından görülebilir. E-posta adresin, notların, etiketlerin ve yedeklerin gizlidir.",
+                },
+                retention: {
+                    title: "7. Güvenlik, saklama ve silme",
+                    content: "Verilerin şifreli bağlantılar üzerinden gönderilir ve yalnızca senin değiştirebilmen için erişim kurallarıyla korunur. Verilerini hesabın var olduğu sürece saklarız ve yalnızca son 7 yedek tutulur. Hesabını istediğin zaman uygulamadan (Profil > Tehlike Bölgesi > Hesabı Sil) veya myanimedex.com/delete-account adresinde açıklandığı şekilde silebilirsin. Bu işlem hesabını, listeni, yorumlarını, yedeklerini ve diğer içeriklerini veritabanımızdan kalıcı olarak siler. Profil fotoğrafı dosyanın veya analitik verilerinin de silinmesini istersen bize e-posta gönder, bunları sileriz.",
+                },
+                children: {
+                    title: "8. Çocuklar",
+                    content: "MyAnimeDex 13 yaşından küçük çocuklara yönelik değildir ve onların kişisel verilerini bilerek toplamayız. Bir çocuğun bize kişisel veri verdiğini düşünüyorsan bizimle iletişime geç, bu verileri sileriz.",
+                },
+                rights: {
+                    title: "9. Hakların",
+                    content: "Yaşadığın yere bağlı olarak (örneğin GDPR veya KVKK kapsamında) verilerine erişmeyi, verilerinin düzeltilmesini, dışa aktarılmasını veya silinmesini talep edebilir ya da verilerinin işlenme şekline itiraz edebilirsin. Hizmet sağlayıcılarımız verileri AB ve Amerika Birleşik Devletleri dahil olmak üzere ülken dışında işleyebilir.",
+                },
+                contact: {
+                    title: "10. İletişim ve değişiklikler",
+                    content: "Soruların veya taleplerin için support@myanimedex.com adresine e-posta gönder. Bu politikayı değiştirdiğimizde bu sayfanın üstündeki tarihi güncelleriz.",
+                },
+            },
         },
         help: {
             title: 'Yardım ve Destek',
@@ -1096,6 +1187,7 @@ export const translations = {
                 broadcastTime: 'Her anime için yayın saatini ve canlı geri sayımı görün. Hiçbir bölümü kaçırmayın!',
                 dayTabs: 'Haftanın herhangi bir gününün anime programını görmek için günler arasında geçiş yapın.',
                 favoritesToggle: 'Programı sadece favori animelerinizi gösterecek şekilde filtreleyin. İlginizi çekenleri hızla bulun!',
+                addToList: "Bölümleri takip etmek ve yeni bölüm hatırlatması almak için bu animeyi listene ekle.",
                 episodeControls: 'Bölüm ilerlemenizi takip etmek için - ve + tuşlarını kullanın. Sayı anlık güncellenir!',
                 addListButton: 'Yeni bir özel anime listesi oluşturmak için + butonuna dokunun.',
                 tabFilter: 'Kendi listeleriniz ve sizinle paylaşılanlar arasında geçiş yapın.',
@@ -1104,11 +1196,14 @@ export const translations = {
         }
     },
     ja: {
+        recap: {"bannerTitle":"あなたの%{year}年アニメまとめ","bannerSub":"今年を振り返ってシェア","preparing":"まとめを準備中…","loadError":"まとめを読み込めませんでした。接続を確認してもう一度お試しください。","tapHint":"タップして次へ","introTitle":"あなたの\nアニメな一年","introSub":"あなたの一年を彩ったアニメを振り返りましょう。","countTitle":"今年見たアニメ","watchedLabel":"作品","busiestMonth":"一番アニメを見たのは%{month}でした。","timeTitle":"充実した時間","episodesLabel":"話","hoursLine":"約%{hours}時間のアニメ","daysLine":"休まず見ると約%{days}日分！","estimateNote":"リストからの推定値","genresTitle":"よく見たジャンル","animeCount":"%{count}作品","studioTitle":"今年のスタジオ","studioLine":"見たアニメのうち%{count}作品がこのスタジオ制作。","firstTitle":"すべてはここから","firstSub":"今年最初にリストに追加したアニメ。","topRatedTitle":"最高評価のアニメ","arenaTitle":"あなたのアリーナ王者","arenaLine":"%{played}回のアリーナで%{wins}回優勝。","summaryTitle":"私の%{year}年アニメ","statWatched":"作品","statEpisodes":"話数","statHours":"時間","topGenres":"トップジャンル","statStudio":"スタジオ","statTopRated":"最高評価","statFirst":"今年最初の作品","share":"まとめをシェア","shareText":"私の%{year}年アニメ：%{watched}作品、%{episodes}話。#MyAnimeDex","tooSmallTitle":"まとめにはもう少しアニメが必要です","tooSmallBody":"%{year}年に見たアニメを%{count}作品以上リストに追加すると、まとめが見られます。","tooSmallCta":"アニメを探す","firstAddedOn":"%{date}に追加","getYours":"あなたのまとめは","tileCompleted":"完走","tileAdded":"追加","tileFavorites":"お気に入り"},
         pulse: { title: 'みんなの動き', watching: '{user}が{anime}を見始めました', completed: '{user}が{anime}を見終わりました' },
         discover: {"title": "発見", "loading": "あなたの好みを分析中…", "error": "おすすめを読み込めませんでした。接続を確認して再度お試しください。", "retry": "再試行", "tasteTitle": "あなたの好み", "tasteBasedOn": "リストの%{count}作品に基づく", "tasteBasedOnPicks": "選んだジャンルに基づく", "tasteThemes": "好きなテーマ", "editGenres": "ジャンルで調整", "addGenres": "好きなジャンルを追加", "pickTitle": "どんなアニメが好き？", "pickSubtitle": "ジャンルを最大5つ選ぶと、あなた向けのリストを作ります。", "pickSave": "おすすめを見る", "pickApply": "適用", "pickClear": "クリア", "pickHint": "ヒント：リストにアニメを追加するほど、おすすめが賢くなります。", "popularHeader": "まずは人気作品から", "forYouHeader": "あなたへのおすすめ", "continueTitle": "続きを見る", "continueSub": "視聴したアニメの次のシーズン", "sequelTo": "「%{title}」の続編", "comingSoon": "近日", "match": "一致度 %{percent}%", "episodes": "全%{count}話", "planToWatch": "見たい", "saved": "追加済み", "notInterested": "興味なし", "saveError": "リストに追加できませんでした。もう一度お試しください。", "hiddenCount": "%{count}件非表示", "restoreHidden": "再表示", "showMore": "もっと見る", "empty": "まだおすすめがありません。リストにアニメを追加しましょう！", "emptyFilter": "このフィルターには該当がありません。別のフィルターをお試しください。", "tipTitle": "発見のしくみ", "tipContent": "おすすめは、完了・視聴中のアニメ、あなたのレビュー（★5が最も強く、★1〜2は似た作品を下げます）、選んだジャンルから学習します。あなたのアニメのファンが推す作品が上位に来ます。「興味なし」で作品を非表示にできます。", "filters": {"all": "すべて", "airing": "放送中", "movie": "映画", "short": "短編", "gems": "隠れた名作", "new": "新作"}, "reasons": {"because": "「%{title}」が好きなあなたに", "becauseMore": "「%{title}」ほか%{count}作品が好きなあなたに", "themes": "好きなテーマ：%{tags}", "genres": "%{genres}好きにぴったり", "gem": "隠れた名作：高評価だけど知名度は控えめ", "trending": "今話題", "topRated": "最高評価クラスのアニメ"}, "formats": {"TV": "TV", "TV_SHORT": "TV短編", "MOVIE": "映画", "ONA": "ONA"}, "genres": {"action": "アクション", "adventure": "アドベンチャー", "comedy": "コメディ", "drama": "ドラマ", "fantasy": "ファンタジー", "romance": "恋愛", "sliceOfLife": "日常", "sciFi": "SF", "mystery": "ミステリー", "psychological": "心理", "thriller": "スリラー", "horror": "ホラー", "supernatural": "超常", "sports": "スポーツ", "mecha": "ロボット", "music": "音楽", "mahouShoujo": "魔法少女", "ecchi": "エッチ"}},
-        guest: { reason_default: '続けるにはログインしてください', reason_favorite: 'お気に入りに追加するにはログイン', reason_list: 'リストに追加するにはログイン', reason_custom_list: 'カスタムリストに保存するにはログイン', reason_review: 'レビューを書くにはログイン', reason_arena: 'アリーナのスコアを保存するにはログイン', reason_profile: 'プロフィールを見るにはログイン', reason_lists: 'リストを見るにはログイン', reason_recommendations: 'あなた向けのおすすめにはログイン', reason_calendar: "お気に入りの放送時間を確認し、エピソード通知を受け取るにはログイン", sign_in: 'ログイン', favorites_empty: 'ログインしてお気に入りのアニメをまとめよう。', watching_empty: 'ログインして視聴中のエピソードを記録しよう。', save_score: 'スコアを保存', score_saved: 'スコアを保存しました' },
+        ads: { label: "広告", privacyOptions: "広告のプライバシー設定" },
+        onboarding: { airingTitle: "放送中：見ているものをタップ", popularTitle: "人気：見たことがあるものをタップ", title: "どのアニメを見たことがありますか？", subtitle: "%{count}つ以上選ぶと、それでリストを作ります。", skip: "スキップ", continue: "続ける（%{count}）", pickMore: "あと%{count}つ選んでください", loadError: "アニメを読み込めませんでした。スキップして後で追加できます。" },
+        guest: { reason_guest_list: "無料アカウントを作成してリストを守ろう", list_banner: "リストをバックアップして、どの端末でも使おう。無料でログイン。", list_prompt_title: "リストを失わないで", list_prompt_message: "リストはこの端末にしかありません。無料アカウントを作成してバックアップし、どの端末でも使えるようにしよう。", list_prompt_signup: "アカウント作成", list_prompt_later: "あとで", reason_default: '続けるにはログインしてください', reason_favorite: 'お気に入りに追加するにはログイン', reason_list: 'リストに追加するにはログイン', reason_custom_list: 'カスタムリストに保存するにはログイン', reason_review: 'レビューを書くにはログイン', reason_arena: 'アリーナのスコアを保存するにはログイン', reason_profile: 'プロフィールを見るにはログイン', reason_lists: 'リストを見るにはログイン', reason_recommendations: 'あなた向けのおすすめにはログイン', reason_calendar: "お気に入りの放送時間を確認し、エピソード通知を受け取るにはログイン", sign_in: 'ログイン', favorites_empty: 'ログインしてお気に入りのアニメをまとめよう。', watching_empty: 'ログインして視聴中のエピソードを記録しよう。', save_score: 'スコアを保存', score_saved: 'スコアを保存しました' },
         watchingTab: { noResults: '結果が見つかりません', emptyTitle: '視聴中の作品はありません', emptyDesc: 'アニメを見始めると、ここで進捗を記録できます。' },
-        arena: { title: 'アニメアリーナ', choose_category: 'カテゴリーを選択', choose_size: 'サイズを選択', start_button: 'バトル開始！', your_winner: 'あなたの勝者！', share: '結果をシェア', go_home: 'ホームへ', game: 'アリーナ', result: '結果', round: 'ラウンド', match: '対戦', go_back: '戻る', my_champion: '{name} が私のチャンピオン！', final: '決勝戦', semi_final: '準決勝', quarter_final: '準々決勝', cat_all_time: '歴代名作', cat_movie: '劇場版映画', cat_shounen: '少年', cat_action: 'アクション・バトル', cat_isekai: '異世界', cat_romance: '恋愛', cat_comedy: 'コメディ', cat_horror: 'ホラー・サスペンス', cat_drama: '感動・ドラマ', cat_seinen: '青年・ダーク', cat_worst_sequels: '最悪の続編', cat_waifu: 'ワイフ', cat_husbando: '夫', cat_best_opening: '最高のOP', cat_best_villain: '最高の悪役', cat_strongest: '最強キャラ', cat_saddest: '号泣アニメ', cat_hidden_gems: '隠れた名作', cat_mascot: '最かわマスコット', cat_sports: 'スポーツ', total_played: '総プレイ数', your_history: 'あなたの結果', community_winners: 'コミュニティのお気に入り', rate_quiz: 'このクイズを評価', play_again: 'もう一度プレイ', people_played: '{count}回プレイ', no_results_yet: 'まだ結果がありません。最初のクイズをプレイ！', login_to_save: '結果を保存するにはログイン', view_all: 'すべて表示', quizzes: 'クイズ', recent: '最近', top_winner: '最多勝者', hero_tag: '🔥 究極のアニメ対決', hero_title_1: 'チャンピオンを', hero_title_2: '決めろ', hero_desc: '2人のレジェンドが激突。トーナメントを勝ち抜き、最強を決定しよう！', categories_count: '20カテゴリー', tournament_mode: 'トーナメント', contenders_badge: '1,000+ キャラ', quit_title: 'バトルを終了', quit_confirm: '本当に終了しますか？バトルの進行状況は失われます。', quit_button: '終了する', size_quick: 'クイック', size_classic: 'クラシック', size_epic: 'エピック', matches_count: '{count}試合', from_contenders: '{count}人の中から選出', tap_to_pick: '好きな方をタップ', champion_label: 'チャンピオン', loading_contestants: '出場者を読み込み中...', new_badge: 'NEW', home_banner_sub: '対決で選んで、チャンピオンを決めよう' },
+        arena: { title: 'アニメアリーナ', choose_category: 'カテゴリーを選択', choose_size: 'サイズを選択', start_button: 'バトル開始！', your_winner: 'あなたの勝者！', share: '結果をシェア', go_home: 'ホームへ', game: 'アリーナ', result: '結果', round: 'ラウンド', match: '対戦', go_back: '戻る', my_champion: '{name} が私のチャンピオン！', final: '決勝戦', semi_final: '準決勝', quarter_final: '準々決勝', cat_all_time: '歴代名作', cat_movie: '劇場版映画', cat_shounen: '少年', cat_action: 'アクション・バトル', cat_isekai: '異世界', cat_romance: '恋愛', cat_comedy: 'コメディ', cat_horror: 'ホラー・サスペンス', cat_drama: '感動・ドラマ', cat_seinen: '青年・ダーク', cat_worst_sequels: '最悪の続編', cat_waifu: 'ワイフ', cat_husbando: '夫', cat_best_opening: '最高のOP', cat_best_villain: '最高の悪役', cat_strongest: '最強キャラ', cat_saddest: '号泣アニメ', cat_hidden_gems: '隠れた名作', cat_mascot: '最かわマスコット', cat_sports: 'スポーツ', total_played: '総プレイ数', your_history: 'あなたの結果', community_winners: 'コミュニティのお気に入り', rate_quiz: 'このクイズを評価', play_again: 'もう一度プレイ', people_played: '{count}回プレイ', no_results_yet: 'まだ結果がありません。最初のクイズをプレイ！', login_to_save: '結果を保存するにはログイン', view_all: 'すべて表示', quizzes: 'クイズ', recent: '最近', top_winner: '最多勝者', hero_tag: '🔥 究極のアニメ対決', hero_title_1: 'チャンピオンを', hero_title_2: '決めろ', hero_desc: '2人のレジェンドが激突。トーナメントを勝ち抜き、最強を決定しよう！', categories_count: '{count}カテゴリー', tournament_mode: 'トーナメント', contenders_badge: '1,000+ キャラ', quit_title: 'バトルを終了', quit_confirm: '本当に終了しますか？バトルの進行状況は失われます。', quit_button: '終了する', size_quick: 'クイック', size_classic: 'クラシック', size_epic: 'エピック', matches_count: '{count}試合', from_contenders: '{count}人の中から選出', tap_to_pick: '好きな方をタップ', champion_label: 'チャンピオン', loading_contestants: '出場者を読み込み中...', new_badge: 'NEW', home_banner_sub: '対決で選んで、チャンピオンを決めよう' },
         common: {
             close: "閉じる",
             loading: '読み込み中...',
@@ -1338,6 +1433,11 @@ export const translations = {
             showLess: "マイナーな作品を隠す",
             inYourList: "リストに追加済み",
             remindersLabel: "エピソード通知",
+            reminderPromptTitle: "新しいエピソードを見逃さない",
+            reminderPromptBody: "リストのアニメの新しいエピソードが公開されたら通知しますか？",
+            reminderPromptBodyAiring: "%{title}は放送中です。新しいエピソードが公開されるたびに通知しますか？",
+            reminderPromptYes: "通知する",
+            reminderPromptNo: "今はしない",
             remindersOnTitle: "通知オン",
             remindersOnBody: "お気に入りの新エピソードが放送されたらお知らせします。",
             remindersOffTitle: "通知オフ",
@@ -1481,6 +1581,7 @@ export const translations = {
             leaveList: 'リストから離脱',
             confirmLeave: 'このリストから離脱してもよろしいですか？',
         },
+        share: {"list": "MyAnimeDexのアニメリスト「%{title}」をチェックしてね", "anime": "MyAnimeDexで「%{title}」をチェック", "arena": "私のアニメアリーナのチャンピオンは%{name}！", "button": "共有", "more": "…ほか%{count}作品"},
         lists: {
             by: '作成者:',
             items: 'アイテム',
@@ -1523,8 +1624,20 @@ export const translations = {
             retry: '再試行',
         },
         offline: {
-            title: 'インターネット接続がありません',
-            message: '一部の機能が利用できない場合があります。',
+            title: "オフライン",
+            savedData: "保存済みのデータを表示中",
+            pending: { one: "1件の変更を同期待ち", other: "{{count}}件の変更を同期待ち" },
+            details: "リストと開いたことのあるアニメはオフラインでも使えます。検索・アリーナ・共有には接続が必要です。",
+            backOnline: "オンラインに戻りました",
+            synced: { one: "1件の変更を同期しました", other: "{{count}}件の変更を同期しました" },
+            syncFailed: { one: "1件の変更を保存できませんでした", other: "{{count}}件の変更を保存できませんでした" },
+            needsConnection: "インターネット接続が必要です。",
+            detailUnavailable: "このアニメはまだオフライン用に保存されていません。接続が戻ると読み込まれます。",
+            searchUnavailable: "検索にはインターネット接続が必要です。リストはオフラインでも使えます。",
+            updateFailed: "変更を保存できませんでした。もう一度お試しください。",
+            loadFailed: "読み込めませんでした。もう一度お試しください。",
+            retry: "再試行",
+            goBack: "戻る",
         },
         terms: {
             title: '利用規約',
@@ -1551,27 +1664,51 @@ export const translations = {
             }
         },
         privacy: {
-            title: 'プライバシーポリシー',
-            lastUpdated: '最終更新日：2025年12月22日',
-            intro: 'このプライバシーポリシーは、サービスを使用する際のお客様の情報の収集、使用、開示に関する当社の方針と手順を説明しています。',
+            title: "プライバシーポリシー",
+            lastUpdated: "最終更新日：2026年10月25日",
+            intro: "MyAnimeDex（以下「当社」）は、アニメを記録するためのアプリです。本ポリシーでは、MyAnimeDexのアプリおよびウェブサイトをご利用いただく際に当社が収集するデータ、その収集目的、共有先、およびあなたが選択できる事項について説明します。",
             sections: {
                 collection: {
-                    title: '1. 個人データの収集と使用',
-                    content: '当社のサービスを使用する際、連絡または特定に使用できる特定の個人情報の提供をお願いする場合があります。'
+                    title: "1. 収集するデータ",
+                    content: "• アカウントデータ：メールアドレス、ユーザー名、および登録した場合はプロフィール写真。GoogleまたはAppleでログインした場合は、それらのサービスから共有されるメールアドレスを受け取ります（Appleからはプライベートリレーアドレスが提供されることがあります）。\n• あなたのコンテンツ：アニメリスト、ステータス、エピソードの進捗、お気に入り、評価、レビュー、カスタムリスト、タグとメモ、アリーナの結果、投票、およびおすすめに対してあなたが送ったフィードバック。プレミアム会員の場合は、リストのコピーがバックアップとして保存されます。\n• 利用データ：使用した画面や機能、アプリのバージョン、端末のモデル、OS、言語。これらのデータはランダムな識別子に紐づけられ、ログイン後はアカウントIDにも紐づけられます。メールアドレスやあなたが書いたテキストが含まれることはありません。\n• 広告データ：広告が表示される際、Google AdMobが端末の広告識別子、IPアドレス（おおよその位置の推定に使用）、および広告に対する操作の情報を収集します。\n• 購入データ：プレミアムに登録した場合、App StoreまたはGoogle PlayからRevenueCatを通じて、サブスクリプションの状態と購入履歴を受け取ります。当社が支払いカードの情報を目にすることはありません。\nアプリはアカウントなしでも閲覧できます。ゲストの場合、対象となるのは上記の利用データと広告データのみです。",
                 },
                 usage: {
-                    title: '2. 個人データの使用',
-                    content: '当社は、サービスの提供と維持、アカウントの管理、お客様への連絡のために個人データを使用する場合があります。'
+                    title: "2. データの利用目的",
+                    content: "当社はデータを次の目的で利用します：アカウントの作成と運営、リストの保存と端末間での同期、プロフィールとレビューの他のユーザーへの表示、あなたがオンにしたエピソード通知の送信、プレミアム機能とバックアップの提供、問題の修正とアプリの改善のための利用状況の把握、無料版での広告表示。当社があなたの個人データを販売することはありません。",
                 },
-                security: {
-                    title: '3. 個人データのセキュリティ',
-                    content: '個人データのセキュリティは当社にとって重要ですが、インターネット上の送信方法や電子保存方法は100％安全ではないことを忘れないでください。'
+                thirdParty: {
+                    title: "3. 連携しているサービス",
+                    content: "• Supabase：データベース、ログイン、ファイルストレージ。\n• AniList：アニメ情報。AniListからリストをインポートした場合、公開されているAniListのユーザー名がAniListに送信されます。\n• Google AdMob：広告。\n• RevenueCat：プレミアムのサブスクリプション。\n• PostHog（EU内のサーバー）：プロダクト分析。\n• Google Sign-In、Sign in with Apple：ログイン。\n• Google Translate：アニメのあらすじの翻訳。送信されるのはあらすじのテキストのみです。\nこれらの各サービスは、それぞれのプライバシーポリシーに従ってデータを取り扱います。",
                 },
-                deletion: {
-                    title: "5. アカウントの削除",
-                    content: "お客様は、アカウントおよび関連データの削除を請求する権利があります。アプリ内の「プロフィール > 危険地帯」から直接アカウントを削除できます。この操作は取り消せません。"
-                }
-            }
+                ads: {
+                    title: "4. 広告とトラッキング",
+                    content: "無料版ではGoogle AdMobの広告が表示されます。iPhoneとiPadでは、広告識別子を使用する前にあなたの許可を求めます。許可しない場合は、パーソナライズされていない広告のみが表示されます。Androidでは、端末の設定から広告IDをリセットまたは削除できます。プレミアム会員には広告は表示されません。",
+                },
+                device: {
+                    title: "5. 端末の権限",
+                    content: "• 通知：エピソードとトライアルのリマインダーは端末上で予約され、通知を許可している場合にのみ届きます。\n• カレンダー：「カレンダーに追加」をタップしたときにのみ、放送時間をスマホのカレンダーに追加します。カレンダーの予定を読み取ったりアップロードしたりすることはありません。\n• カメラと写真：プロフィール写真の撮影または選択にのみ使用します。\nこれらの権限は、端末の設定からいつでもオフにできます。",
+                },
+                public: {
+                    title: "6. 他のユーザーに表示される情報",
+                    content: "ユーザー名、プロフィール写真、レベル、プロフィールのショーケース（オンにしている場合のマイトップ10や統計カードなど）、レビュー、共有したリスト、および「みんなの動き」での視聴アクティビティは、他のユーザーに表示されます。メールアドレス、メモ、タグ、バックアップは非公開です。",
+                },
+                retention: {
+                    title: "7. セキュリティ、保存期間、削除",
+                    content: "データは暗号化された通信で送信され、あなただけが変更できるようアクセスルールで保護されています。データはアカウントが存在する間保存し、バックアップは直近の7件のみ保持します。アカウントは、アプリ内（プロフィール > 危険地帯 > アカウントを削除）から、またはmyanimedex.com/delete-accountに記載の方法で、いつでも削除できます。削除すると、アカウント、リスト、レビュー、バックアップ、その他のコンテンツが当社のデータベースから完全に削除されます。プロフィール写真のファイルや分析データも削除したい場合は、メールでご連絡いただければ削除します。",
+                },
+                children: {
+                    title: "8. 子どもについて",
+                    content: "MyAnimeDexは13歳未満の子どもを対象としておらず、当社が子どもの個人データを故意に収集することはありません。子どもが当社に個人データを提供したと思われる場合はご連絡ください。そのデータを削除します。",
+                },
+                rights: {
+                    title: "9. あなたの権利",
+                    content: "お住まいの地域によっては（例：GDPRやKVKKに基づき）、データへのアクセス、訂正、エクスポート、削除を当社に求めたり、データの処理方法に異議を申し立てたりできます。当社のサービス提供者は、EUや米国を含め、あなたの国以外でデータを処理する場合があります。",
+                },
+                contact: {
+                    title: "10. お問い合わせと変更",
+                    content: "ご質問やご依頼は、support@myanimedex.com までメールでご連絡ください。本ポリシーを変更した場合は、このページ上部の日付を更新します。",
+                },
+            },
         },
         help: {
             title: 'ヘルプとサポート',
@@ -1647,6 +1784,7 @@ export const translations = {
                 broadcastTime: '各アニメの正確な放送時間とライブカウントダウンをチェック。エピソードをお見逃しなく！',
                 dayTabs: '曜日を切り替えて、その日のアニメスケジュールを確認しましょう。',
                 favoritesToggle: 'お気に入りのアニメだけを表示するようにフィルタリングします。気になる作品をすぐに見つけましょう！',
+                addToList: "このアニメをリストに追加すると、エピソードの記録と新エピソードの通知ができます。",
                 episodeControls: '- と + ボタンでエピソードの進捗を追跡。カウントは即座に更新されます！',
                 addListButton: '+ をタップして新しいカスタムアニメリストを作成します。',
                 tabFilter: '自分のリストと共有されたリストを切り替えます。',
@@ -1654,11 +1792,14 @@ export const translations = {
         }
     },
     ru: {
+        recap: {"bannerTitle":"Твой %{year} в аниме","bannerSub":"Итоги года — поделись","preparing":"Готовим твои итоги…","loadError":"Не удалось загрузить итоги. Проверь подключение и попробуй снова.","tapHint":"Нажми, чтобы продолжить","introTitle":"Твой год\nв аниме","introSub":"Вспомним аниме, которые сделали твой год.","countTitle":"В этом году ты посмотрел(а)","watchedLabel":"аниме","busiestMonth":"Самый активный месяц — %{month}.","timeTitle":"Время с пользой","episodesLabel":"эпизодов","hoursLine":"≈ %{hours} ч аниме","daysLine":"Это около %{days} суток без перерыва!","estimateNote":"Оценка по твоему списку","genresTitle":"Твои любимые жанры","animeCount":"Аниме: %{count}","studioTitle":"Студия года","studioLine":"Аниме этой студии в твоём году: %{count}.","firstTitle":"С чего всё началось","firstSub":"Первое аниме, добавленное в этом году.","topRatedTitle":"Твоя высшая оценка","arenaTitle":"Твой чемпион Арены","arenaLine":"Побед: %{wins} в %{played} битвах Арены.","summaryTitle":"Мой %{year} в аниме","statWatched":"Аниме","statEpisodes":"Эпизоды","statHours":"Часы","topGenres":"Топ жанров","statStudio":"Студия","statTopRated":"Высшая оценка","statFirst":"Первое в году","share":"Поделиться итогами","shareText":"Мой %{year} в аниме: %{watched} аниме, %{episodes} эпизодов. #MyAnimeDex","tooSmallTitle":"Для итогов нужно ещё немного аниме","tooSmallBody":"Добавь в список хотя бы %{count} аниме, просмотренных в %{year} году, чтобы открыть итоги.","tooSmallCta":"Найти аниме","firstAddedOn":"Добавлено %{date}","getYours":"Свои итоги —","tileCompleted":"завершено","tileAdded":"добавлено","tileFavorites":"в избранном"},
         pulse: { title: 'Пульс фанатов', watching: '{user} начал(а) смотреть {anime}', completed: '{user} завершил(а) просмотр {anime}' },
         discover: {"title": "Подборка", "loading": "Анализируем ваш вкус…", "error": "Не удалось загрузить рекомендации. Проверьте подключение и попробуйте снова.", "retry": "Повторить", "tasteTitle": "Ваш вкус", "tasteBasedOn": "На основе %{count} аниме в вашем списке", "tasteBasedOnPicks": "На основе выбранных жанров", "tasteThemes": "Любимые темы", "editGenres": "Уточнить по жанрам", "addGenres": "Добавить любимые жанры", "pickTitle": "Что вы любите смотреть?", "pickSubtitle": "Выберите до 5 жанров, и мы подберём список для вас.", "pickSave": "Показать подборку", "pickApply": "Применить", "pickClear": "Очистить", "pickHint": "Совет: добавляйте аниме в список — рекомендации станут точнее.", "popularHeader": "Популярное для начала", "forYouHeader": "Подобрано для вас", "continueTitle": "Продолжение истории", "continueSub": "Следующие сезоны просмотренных аниме", "sequelTo": "Продолжение «%{title}»", "comingSoon": "Скоро", "match": "Совпадение %{percent}%", "episodes": "%{count} эп.", "planToWatch": "Буду смотреть", "saved": "Добавлено", "notInterested": "Не интересно", "saveError": "Не удалось добавить в список. Попробуйте ещё раз.", "hiddenCount": "Скрыто: %{count}", "restoreHidden": "Показать снова", "showMore": "Показать ещё", "empty": "Пока нет рекомендаций. Добавьте аниме в свой список!", "emptyFilter": "По этому фильтру ничего нет. Попробуйте другой.", "tipTitle": "Как работает подборка", "tipContent": "Рекомендации учатся на аниме, которые вы досмотрели или смотрите, на ваших отзывах (5★ влияет сильнее всего, 1–2★ опускает похожие) и на выбранных жанрах. Выше всего — то, что советуют фанаты ваших аниме. «Не интересно» скрывает тайтл.", "filters": {"all": "Все", "airing": "Онгоинги", "movie": "Фильмы", "short": "Короткие", "gems": "Скрытые жемчужины", "new": "Новые"}, "reasons": {"because": "Потому что вам понравилось «%{title}»", "becauseMore": "Потому что вам понравилось «%{title}» и ещё %{count}", "themes": "Ваши темы: %{tags}", "genres": "Подходит вашему вкусу: %{genres}", "gem": "Скрытая жемчужина: высокий рейтинг, мало известна", "trending": "Сейчас в тренде", "topRated": "Одно из самых высоко оценённых аниме"}, "formats": {"TV": "ТВ", "TV_SHORT": "ТВ-короткометражка", "MOVIE": "Фильм", "ONA": "ONA"}, "genres": {"action": "Экшен", "adventure": "Приключения", "comedy": "Комедия", "drama": "Драма", "fantasy": "Фэнтези", "romance": "Романтика", "sliceOfLife": "Повседневность", "sciFi": "Фантастика", "mystery": "Детектив", "psychological": "Психология", "thriller": "Триллер", "horror": "Ужасы", "supernatural": "Сверхъестественное", "sports": "Спорт", "mecha": "Меха", "music": "Музыка", "mahouShoujo": "Махо-сёдзё", "ecchi": "Этти"}},
-        guest: { reason_default: 'Войдите, чтобы продолжить', reason_favorite: 'Войдите, чтобы добавить в избранное', reason_list: 'Войдите, чтобы добавить в свой список', reason_custom_list: 'Войдите, чтобы сохранить в свои списки', reason_review: 'Войдите, чтобы написать отзыв', reason_arena: 'Войдите, чтобы сохранить результат Арены', reason_profile: 'Войдите, чтобы открыть профиль', reason_lists: 'Войдите, чтобы увидеть свои списки', reason_recommendations: 'Войдите, чтобы получить персональные рекомендации', reason_calendar: "Войдите, чтобы следить за выходом избранного и получать напоминания о сериях", sign_in: 'Войти', favorites_empty: 'Войдите, чтобы собрать любимые аниме в одном месте.', watching_empty: 'Войдите, чтобы отслеживать просмотренные эпизоды.', save_score: 'Сохранить результат', score_saved: 'Результат сохранён' },
+        ads: { label: "Реклама", privacyOptions: "Настройки конфиденциальности рекламы" },
+        onboarding: { airingTitle: "Сейчас выходит: отметьте, что смотрите", popularTitle: "Популярное: отметьте, что уже смотрели", title: "Какие аниме вы уже смотрели?", subtitle: "Выберите хотя бы %{count}, и мы начнём с них ваш список.", skip: "Пропустить", continue: "Продолжить (%{count})", pickMore: "Выберите ещё %{count}", loadError: "Не удалось загрузить аниме. Можно пропустить и добавить позже." },
+        guest: { reason_guest_list: "Создайте бесплатный аккаунт, чтобы сохранить список", list_banner: "Сохраните список и пользуйтесь им на любом устройстве. Войдите бесплатно.", list_prompt_title: "Не потеряйте свой список", list_prompt_message: "Ваш список есть только на этом устройстве. Создайте бесплатный аккаунт, чтобы сохранить его и пользоваться им на любом устройстве.", list_prompt_signup: "Создать аккаунт", list_prompt_later: "Позже", reason_default: 'Войдите, чтобы продолжить', reason_favorite: 'Войдите, чтобы добавить в избранное', reason_list: 'Войдите, чтобы добавить в свой список', reason_custom_list: 'Войдите, чтобы сохранить в свои списки', reason_review: 'Войдите, чтобы написать отзыв', reason_arena: 'Войдите, чтобы сохранить результат Арены', reason_profile: 'Войдите, чтобы открыть профиль', reason_lists: 'Войдите, чтобы увидеть свои списки', reason_recommendations: 'Войдите, чтобы получить персональные рекомендации', reason_calendar: "Войдите, чтобы следить за выходом избранного и получать напоминания о сериях", sign_in: 'Войти', favorites_empty: 'Войдите, чтобы собрать любимые аниме в одном месте.', watching_empty: 'Войдите, чтобы отслеживать просмотренные эпизоды.', save_score: 'Сохранить результат', score_saved: 'Результат сохранён' },
         watchingTab: { noResults: 'Ничего не найдено', emptyTitle: 'Вы ничего не смотрите', emptyDesc: 'Начните смотреть аниме, чтобы отслеживать прогресс здесь.' },
-        arena: { title: 'Аниме Арена', choose_category: 'Выберите Категорию', choose_size: 'Выберите Размер', start_button: 'Начать Битву!', your_winner: 'ВАШ ПОБЕДИТЕЛЬ!', share: 'Поделиться Результатом', go_home: 'На Главную', game: 'Арена', result: 'Результат', round: 'Раунд', match: 'Матч', go_back: 'Назад', my_champion: '{name} — мой победитель!', final: 'ФИНАЛ', semi_final: 'ПОЛУФИНАЛ', quarter_final: 'ЧЕТВЕРТЬФИНАЛ', cat_all_time: 'ВСЕ ВРЕМЕНА', cat_movie: 'ЛУЧШИЕ ФИЛЬМЫ', cat_shounen: 'СЁНЭН', cat_action: 'ЭКШЕН И БИТВЫ', cat_isekai: 'ИСЭКАЙ', cat_romance: 'РОМАНТИКА', cat_comedy: 'КОМЕДИЯ', cat_horror: 'ХОРРОР И ТРИЛЛЕР', cat_drama: 'ДРАМА', cat_seinen: 'СЭЙНЭН И ДАРК', cat_worst_sequels: 'ХУДШИЕ СИКВЕЛЫ', cat_waifu: 'ВАЙФУ', cat_husbando: 'ХАСБАНДО', cat_best_opening: 'ЛУЧШИЙ ОПЕНИНГ', cat_best_villain: 'ЛУЧШИЙ ЗЛОДЕЙ', cat_strongest: 'САМЫЙ СИЛЬНЫЙ', cat_saddest: 'ДО СЛЁЗ', cat_hidden_gems: 'СКРЫТЫЕ ЖЕМЧУЖИНЫ', cat_mascot: 'МИЛЕЙШИЙ МАСКОТ', cat_sports: 'СПОРТ', total_played: 'Всего сыграно', your_history: 'Ваши результаты', community_winners: 'Фавориты сообщества', rate_quiz: 'Оценить викторину', play_again: 'Играть снова', people_played: '{count} сыграли', no_results_yet: 'Результатов пока нет. Сыграйте первую викторину!', login_to_save: 'Войдите, чтобы сохранить результаты', view_all: 'Показать все', quizzes: 'викторины', recent: 'Недавние', top_winner: 'Топ победитель', hero_tag: '🔥 ГЛАВНАЯ АНИМЕ БИТВА', hero_title_1: 'ВЫБЕРИ СВОЕГО', hero_title_2: 'ЧЕМПИОНА', hero_desc: 'Две легенды сходятся в дуэли. Голосуй в турнирной сетке и определи лучшего!', categories_count: '20 Категорий', tournament_mode: 'Турнирный бой', contenders_badge: '+1000 Персонажей', quit_title: 'Выйти из битвы', quit_confirm: 'Вы уверены, что хотите выйти? Прогресс битвы будет потерян.', quit_button: 'Выйти', size_quick: 'Быстро', size_classic: 'Классика', size_epic: 'Эпик', matches_count: '{count} матчей', from_contenders: 'Выбран из {count} участников', tap_to_pick: 'Нажмите на фаворита', champion_label: 'ЧЕМПИОН', loading_contestants: 'Загрузка участников...', new_badge: 'НОВОЕ', home_banner_sub: 'Выбирайте в дуэлях и определите чемпиона' },
+        arena: { title: 'Аниме Арена', choose_category: 'Выберите Категорию', choose_size: 'Выберите Размер', start_button: 'Начать Битву!', your_winner: 'ВАШ ПОБЕДИТЕЛЬ!', share: 'Поделиться Результатом', go_home: 'На Главную', game: 'Арена', result: 'Результат', round: 'Раунд', match: 'Матч', go_back: 'Назад', my_champion: '{name} — мой победитель!', final: 'ФИНАЛ', semi_final: 'ПОЛУФИНАЛ', quarter_final: 'ЧЕТВЕРТЬФИНАЛ', cat_all_time: 'ВСЕ ВРЕМЕНА', cat_movie: 'ЛУЧШИЕ ФИЛЬМЫ', cat_shounen: 'СЁНЭН', cat_action: 'ЭКШЕН И БИТВЫ', cat_isekai: 'ИСЭКАЙ', cat_romance: 'РОМАНТИКА', cat_comedy: 'КОМЕДИЯ', cat_horror: 'ХОРРОР И ТРИЛЛЕР', cat_drama: 'ДРАМА', cat_seinen: 'СЭЙНЭН И ДАРК', cat_worst_sequels: 'ХУДШИЕ СИКВЕЛЫ', cat_waifu: 'ВАЙФУ', cat_husbando: 'ХАСБАНДО', cat_best_opening: 'ЛУЧШИЙ ОПЕНИНГ', cat_best_villain: 'ЛУЧШИЙ ЗЛОДЕЙ', cat_strongest: 'САМЫЙ СИЛЬНЫЙ', cat_saddest: 'ДО СЛЁЗ', cat_hidden_gems: 'СКРЫТЫЕ ЖЕМЧУЖИНЫ', cat_mascot: 'МИЛЕЙШИЙ МАСКОТ', cat_sports: 'СПОРТ', total_played: 'Всего сыграно', your_history: 'Ваши результаты', community_winners: 'Фавориты сообщества', rate_quiz: 'Оценить викторину', play_again: 'Играть снова', people_played: '{count} сыграли', no_results_yet: 'Результатов пока нет. Сыграйте первую викторину!', login_to_save: 'Войдите, чтобы сохранить результаты', view_all: 'Показать все', quizzes: 'викторины', recent: 'Недавние', top_winner: 'Топ победитель', hero_tag: '🔥 ГЛАВНАЯ АНИМЕ БИТВА', hero_title_1: 'ВЫБЕРИ СВОЕГО', hero_title_2: 'ЧЕМПИОНА', hero_desc: 'Две легенды сходятся в дуэли. Голосуй в турнирной сетке и определи лучшего!', categories_count: '{count} Категорий', tournament_mode: 'Турнирный бой', contenders_badge: '+1000 Персонажей', quit_title: 'Выйти из битвы', quit_confirm: 'Вы уверены, что хотите выйти? Прогресс битвы будет потерян.', quit_button: 'Выйти', size_quick: 'Быстро', size_classic: 'Классика', size_epic: 'Эпик', matches_count: '{count} матчей', from_contenders: 'Выбран из {count} участников', tap_to_pick: 'Нажмите на фаворита', champion_label: 'ЧЕМПИОН', loading_contestants: 'Загрузка участников...', new_badge: 'НОВОЕ', home_banner_sub: 'Выбирайте в дуэлях и определите чемпиона' },
         common: {
             close: "Закрыть",
             loading: 'Загрузка...',
@@ -1888,6 +2029,11 @@ export const translations = {
             showLess: "Скрыть менее популярные",
             inYourList: "В вашем списке",
             remindersLabel: "Напоминания о сериях",
+            reminderPromptTitle: "Не пропускайте новые серии",
+            reminderPromptBody: "Сообщать, когда выходят новые серии аниме из вашего списка?",
+            reminderPromptBodyAiring: "%{title} сейчас выходит. Сообщать о каждой новой серии?",
+            reminderPromptYes: "Да, сообщать",
+            reminderPromptNo: "Не сейчас",
             remindersOnTitle: "Напоминания включены",
             remindersOnBody: "Мы сообщим, когда выйдут новые серии из вашего избранного.",
             remindersOffTitle: "Напоминания выключены",
@@ -2031,6 +2177,7 @@ export const translations = {
             leaveList: 'Покинуть список',
             confirmLeave: 'Вы уверены, что хотите покинуть этот список?',
         },
+        share: {"list": "Мой список аниме «%{title}» в MyAnimeDex", "anime": "Посмотрите «%{title}» в MyAnimeDex", "arena": "%{name} — чемпион моей Аниме-Арены!", "button": "Поделиться", "more": "…и ещё %{count}"},
         lists: {
             by: 'автор:',
             items: 'элементов',
@@ -2073,8 +2220,20 @@ export const translations = {
             retry: 'Повторить',
         },
         offline: {
-            title: 'Нет подключения к Интернету',
-            message: 'Некоторые функции могут быть недоступны.',
+            title: "Офлайн",
+            savedData: "Показаны сохранённые данные",
+            pending: { one: "1 изменение будет синхронизировано", other: "Изменений к синхронизации: {{count}}" },
+            details: "Ваши списки и открытые аниме работают офлайн. Для поиска, Арены и отправки ссылок нужен интернет.",
+            backOnline: "Снова онлайн",
+            synced: { one: "1 изменение синхронизировано", other: "Синхронизировано изменений: {{count}}" },
+            syncFailed: { one: "Не удалось сохранить 1 изменение", other: "Не удалось сохранить изменений: {{count}}" },
+            needsConnection: "Для этого нужно подключение к интернету.",
+            detailUnavailable: "Это аниме ещё не сохранено для офлайн-доступа. Оно загрузится, когда появится связь.",
+            searchUnavailable: "Для поиска нужен интернет. Ваши списки работают и офлайн.",
+            updateFailed: "Не удалось сохранить изменение. Попробуйте ещё раз.",
+            loadFailed: "Не удалось загрузить. Попробуйте ещё раз.",
+            retry: "Повторить",
+            goBack: "Назад",
         },
         terms: {
             title: 'Условия использования',
@@ -2101,27 +2260,51 @@ export const translations = {
             }
         },
         privacy: {
-            title: 'Политика конфиденциальности',
-            lastUpdated: 'Последнее обновление: 22 декабря 2025 г.',
-            intro: 'Эта Политика конфиденциальности описывает наши правила и процедуры сбора, использования и раскрытия вашей информации при использовании вами Сервиса.',
+            title: "Политика конфиденциальности",
+            lastUpdated: "Последнее обновление: 25 октября 2026 г.",
+            intro: "MyAnimeDex («мы») — приложение для отслеживания аниме. В этой политике объясняется, какие данные мы собираем, когда вы пользуетесь приложением и сайтом MyAnimeDex, зачем мы их собираем, кому передаём и какой выбор есть у вас.",
             sections: {
                 collection: {
-                    title: '1. Сбор и использование ваших личных данных',
-                    content: 'При использовании нашего Сервиса мы можем попросить вас предоставить нам определенную личную информацию, которая может быть использована для связи с вами или вашей идентификации.'
+                    title: "1. Какие данные мы собираем",
+                    content: "• Данные аккаунта: ваш адрес электронной почты, имя пользователя и фото профиля, если вы его добавите. Если вы входите через Google или Apple, мы получаем адрес электронной почты, который они нам передают (Apple может предоставить нам скрытый адрес для пересылки).\n• Ваш контент: ваш список аниме, статусы, прогресс по эпизодам, избранное, оценки, отзывы, пользовательские списки, теги и заметки, результаты Арены, голоса в опросах и ваша обратная связь по рекомендациям. Если вы Premium-пользователь, копии вашего списка хранятся как резервные копии.\n• Данные об использовании: какие экраны и функции вы используете, версия приложения, модель устройства, операционная система и язык. Эти данные связаны со случайным идентификатором, а после входа — с ID вашего аккаунта. Они никогда не включают ваш адрес электронной почты или написанный вами текст.\n• Рекламные данные: при показе рекламы Google AdMob собирает рекламный идентификатор вашего устройства, ваш IP-адрес (используется для определения примерного местоположения) и сведения о том, как вы взаимодействуете с рекламой.\n• Данные о покупках: если вы оформляете подписку Premium, мы получаем статус подписки и историю покупок из App Store или Google Play через RevenueCat. Мы никогда не видим данные вашей платёжной карты.\nПриложением можно пользоваться без аккаунта. Для гостей актуальны только указанные выше данные об использовании и рекламные данные.",
                 },
                 usage: {
-                    title: '2. Использование ваших личных данных',
-                    content: 'Компания может использовать Персональные данные для следующих целей: предоставление и поддержка нашего Сервиса, управление вашей Учетной записью и связь с вами.'
+                    title: "2. Как мы используем ваши данные",
+                    content: "Мы используем ваши данные, чтобы создавать и поддерживать ваш аккаунт, сохранять ваш список и синхронизировать его между вашими устройствами, показывать ваш профиль и отзывы другим пользователям, отправлять включённые вами напоминания об эпизодах, предоставлять функции Premium и резервные копии, понимать, как используется приложение, чтобы исправлять проблемы и улучшать его, а также показывать рекламу в бесплатной версии. Мы не продаём ваши персональные данные.",
                 },
-                security: {
-                    title: '3. Безопасность ваших личных данных',
-                    content: 'Безопасность ваших Персональных данных важна для нас, но помните, что ни один метод передачи через Интернет или метод электронного хранения не является безопасным на 100%.'
+                thirdParty: {
+                    title: "3. Сервисы, с которыми мы работаем",
+                    content: "• Supabase: база данных, вход и хранение файлов.\n• AniList: информация об аниме. Если вы импортируете свой список из AniList, ваше публичное имя пользователя AniList передаётся в AniList.\n• Google AdMob: реклама.\n• RevenueCat: подписки Premium.\n• PostHog (серверы в ЕС): продуктовая аналитика.\n• Google Sign-In и Sign in with Apple: вход.\n• Google Translate: перевод описаний аниме. Передаётся только текст описания.\nКаждый из этих сервисов обрабатывает данные в соответствии со своей политикой конфиденциальности.",
                 },
-                deletion: {
-                    title: "5. Удаление аккаунта",
-                    content: "Вы имеете право потребовать удаления своего аккаунта и связанных с ним данных. Удалить аккаунт можно прямо в приложении: Профиль > Опасная зона. Это действие необратимо."
-                }
-            }
+                ads: {
+                    title: "4. Реклама и отслеживание",
+                    content: "В бесплатной версии показывается реклама Google AdMob. На iPhone и iPad мы запрашиваем ваше разрешение, прежде чем использовать ваш рекламный идентификатор; если вы откажетесь, будет показываться только неперсонализированная реклама. На Android вы можете сбросить или удалить рекламный идентификатор в настройках устройства. Premium-пользователи не видят рекламу.",
+                },
+                device: {
+                    title: "5. Разрешения на вашем устройстве",
+                    content: "• Уведомления: напоминания об эпизодах и о пробном периоде планируются на вашем устройстве и отправляются, только если вы разрешили уведомления.\n• Календарь: мы добавляем время выхода в календарь вашего телефона, только когда вы нажимаете «Добавить в календарь». Мы не читаем и не загружаем события вашего календаря.\n• Камера и фото: используются только для того, чтобы сделать или выбрать фото профиля.\nВы можете отключить эти разрешения в любое время в настройках устройства.",
+                },
+                public: {
+                    title: "6. Что видят другие пользователи",
+                    content: "Ваше имя пользователя, фото профиля, уровень, витрина профиля (например, «Мой топ-10» и карточка статистики, если вы их включили), отзывы, списки, которыми вы делитесь, и ваша активность просмотра в «Пульсе фанатов» видны другим пользователям. Ваш адрес электронной почты, заметки, теги и резервные копии остаются закрытыми.",
+                },
+                retention: {
+                    title: "7. Безопасность, хранение и удаление",
+                    content: "Ваши данные передаются по зашифрованным соединениям и защищены правилами доступа, так что изменить их можете только вы. Мы храним ваши данные, пока существует ваш аккаунт, при этом сохраняются только последние 7 резервных копий. Вы можете удалить аккаунт в любое время в приложении (Профиль > Опасная зона > Удалить аккаунт) или способом, описанным на myanimedex.com/delete-account. При этом ваш аккаунт, список, отзывы, резервные копии и другой контент безвозвратно удаляются из нашей базы данных. Чтобы также удалить файл фото профиля или ваши аналитические данные, напишите нам по электронной почте, и мы их удалим.",
+                },
+                children: {
+                    title: "8. Дети",
+                    content: "MyAnimeDex не предназначен для детей младше 13 лет, и мы сознательно не собираем их персональные данные. Если вы считаете, что ребёнок передал нам персональные данные, свяжитесь с нами, и мы их удалим.",
+                },
+                rights: {
+                    title: "9. Ваши права",
+                    content: "В зависимости от того, где вы живёте (например, согласно GDPR или KVKK), вы можете попросить нас предоставить доступ к вашим данным, исправить, экспортировать или удалить их, а также возразить против того, как мы их обрабатываем. Наши поставщики услуг могут обрабатывать данные за пределами вашей страны, в том числе в ЕС и США.",
+                },
+                contact: {
+                    title: "10. Контакты и изменения",
+                    content: "С вопросами и запросами пишите на support@myanimedex.com. При изменении этой политики мы обновляем дату в начале этой страницы.",
+                },
+            },
         },
         help: {
             title: 'Помощь и поддержка',
@@ -2197,6 +2380,7 @@ export const translations = {
                 broadcastTime: 'Смотрите точное время эфира и обратный отсчёт для каждого аниме. Не пропустите ни одного эпизода!',
                 dayTabs: 'Переключайтесь между днями недели, чтобы увидеть расписание аниме на любой день.',
                 favoritesToggle: 'Фильтруйте расписание, чтобы показать только избранное аниме. Быстро находите то, что вам интересно!',
+                addToList: "Добавьте это аниме в список, чтобы отмечать серии и получать напоминания о новых.",
                 episodeControls: 'Используйте кнопки - и + для отслеживания прогресса эпизодов. Счётчик обновляется мгновенно!',
                 addListButton: 'Нажмите +, чтобы создать новый пользовательский список аниме.',
                 tabFilter: 'Переключайтесь между своими списками и списками, которыми с вами поделились.',
@@ -2204,11 +2388,14 @@ export const translations = {
         }
     },
     de: {
+        recap: {"bannerTitle":"Dein Anime-Jahr %{year}","bannerSub":"Rückblick ansehen & teilen","preparing":"Dein Rückblick wird vorbereitet…","loadError":"Dein Rückblick konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.","tapHint":"Tippen zum Weitermachen","introTitle":"Dein Jahr\nin Anime","introSub":"Lass uns auf die Anime zurückblicken, die dein Jahr geprägt haben.","countTitle":"Dieses Jahr hast du geschaut","watchedLabel":"Anime","busiestMonth":"Dein aktivster Monat war der %{month}.","timeTitle":"Gut investierte Zeit","episodesLabel":"Folgen","hoursLine":"≈ %{hours} Stunden Anime","daysLine":"Das sind etwa %{days} ganze Tage am Stück!","estimateNote":"Geschätzt anhand deiner Liste","genresTitle":"Deine Top-Genres","animeCount":"%{count} Anime","studioTitle":"Dein Studio des Jahres","studioLine":"%{count} deiner Anime kamen von diesem Studio.","firstTitle":"Hier fing alles an","firstSub":"Der erste Anime, den du dieses Jahr hinzugefügt hast.","topRatedTitle":"Deine Bestbewertung","arenaTitle":"Dein Arena-Champion","arenaLine":"%{wins}× gekrönt in %{played} Arena-Kämpfen.","summaryTitle":"Mein Anime-Jahr %{year}","statWatched":"Anime","statEpisodes":"Folgen","statHours":"Stunden","topGenres":"Top-Genres","statStudio":"Studio","statTopRated":"Bestbewertet","statFirst":"Erster des Jahres","share":"Rückblick teilen","shareText":"Mein Anime-Jahr %{year}: %{watched} Anime, %{episodes} Folgen. #MyAnimeDex","tooSmallTitle":"Für deinen Rückblick fehlen noch ein paar Anime","tooSmallBody":"Füge mindestens %{count} Anime, die du %{year} geschaut hast, zu deiner Liste hinzu, um deinen Rückblick freizuschalten.","tooSmallCta":"Anime finden","firstAddedOn":"Hinzugefügt am %{date}","getYours":"Deinen Rückblick gibt’s auf","tileCompleted":"beendet","tileAdded":"hinzugefügt","tileFavorites":"Favoriten"},
         pulse: { title: 'Community-Puls', watching: '{user} hat angefangen {anime} zu schauen', completed: '{user} hat {anime} abgeschlossen' },
         discover: {"title": "Entdecken", "loading": "Dein Geschmack wird analysiert…", "error": "Empfehlungen konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.", "retry": "Erneut versuchen", "tasteTitle": "Dein Geschmack", "tasteBasedOn": "Basierend auf %{count} Anime in deiner Liste", "tasteBasedOnPicks": "Basierend auf deinen Genres", "tasteThemes": "Deine Lieblingsthemen", "editGenres": "Mit Genres verfeinern", "addGenres": "Lieblingsgenres hinzufügen", "pickTitle": "Was schaust du gern?", "pickSubtitle": "Wähle bis zu 5 Genres und wir stellen die Liste für dich zusammen.", "pickSave": "Meine Empfehlungen", "pickApply": "Übernehmen", "pickClear": "Zurücksetzen", "pickHint": "Tipp: Füge Anime zu deiner Liste hinzu, dann werden die Empfehlungen noch besser.", "popularHeader": "Beliebte Titel für den Einstieg", "forYouHeader": "Für dich ausgewählt", "continueTitle": "Geschichte fortsetzen", "continueSub": "Nächste Staffeln von Anime, die du gesehen hast", "sequelTo": "Fortsetzung von %{title}", "comingSoon": "Bald", "match": "%{percent} % Übereinstimmung", "episodes": "%{count} Folgen", "planToWatch": "Will ich sehen", "saved": "Hinzugefügt", "notInterested": "Kein Interesse", "saveError": "Konnte nicht zu deiner Liste hinzugefügt werden. Bitte versuche es erneut.", "hiddenCount": "%{count} ausgeblendet", "restoreHidden": "Wieder anzeigen", "showMore": "Mehr anzeigen", "empty": "Noch keine Empfehlungen. Füge Anime zu deiner Liste hinzu!", "emptyFilter": "Für diesen Filter gibt es nichts. Probiere einen anderen.", "tipTitle": "So funktioniert Entdecken", "tipContent": "Die Empfehlungen lernen aus Anime, die du abgeschlossen hast oder schaust, aus deinen Bewertungen (5★ zählt am meisten, 1–2★ drückt Ähnliches nach unten) und aus deinen Genres. Titel, die Fans deiner Anime empfehlen, stehen ganz oben. „Kein Interesse“ blendet einen Titel aus.", "filters": {"all": "Alle", "airing": "Laufend", "movie": "Filme", "short": "Kurz", "gems": "Geheimtipps", "new": "Neu"}, "reasons": {"because": "Weil dir %{title} gefallen hat", "becauseMore": "Weil dir %{title} und %{count} weitere gefallen haben", "themes": "Deine Themen: %{tags}", "genres": "Passt zu deinem Geschmack für %{genres}", "gem": "Geheimtipp: top bewertet, wenig bekannt", "trending": "Gerade im Trend", "topRated": "Einer der bestbewerteten Anime"}, "formats": {"TV": "TV", "TV_SHORT": "TV-Kurzserie", "MOVIE": "Film", "ONA": "ONA"}, "genres": {"action": "Action", "adventure": "Abenteuer", "comedy": "Komödie", "drama": "Drama", "fantasy": "Fantasy", "romance": "Romantik", "sliceOfLife": "Slice of Life", "sciFi": "Sci-Fi", "mystery": "Mystery", "psychological": "Psychologisch", "thriller": "Thriller", "horror": "Horror", "supernatural": "Übernatürlich", "sports": "Sport", "mecha": "Mecha", "music": "Musik", "mahouShoujo": "Magical Girl", "ecchi": "Ecchi"}},
-        guest: { reason_default: 'Melde dich an, um fortzufahren', reason_favorite: 'Melde dich an, um zu Favoriten hinzuzufügen', reason_list: 'Melde dich an, um zu deiner Liste hinzuzufügen', reason_custom_list: 'Melde dich an, um in deinen Listen zu speichern', reason_review: 'Melde dich an, um eine Bewertung zu schreiben', reason_arena: 'Melde dich an, um dein Arena-Ergebnis zu speichern', reason_profile: 'Melde dich an, um dein Profil zu sehen', reason_lists: 'Melde dich an, um deine Listen zu sehen', reason_recommendations: 'Melde dich an für persönliche Empfehlungen', reason_calendar: "Melde dich an, um die Sendezeiten deiner Favoriten zu sehen und Folgen-Erinnerungen zu erhalten", sign_in: 'Anmelden', favorites_empty: 'Melde dich an, um deine Lieblingsanime zu sammeln.', watching_empty: 'Melde dich an, um deine Episoden zu verfolgen.', save_score: 'Ergebnis speichern', score_saved: 'Ergebnis gespeichert' },
+        ads: { label: "Anzeige", privacyOptions: "Datenschutzoptionen für Werbung" },
+        onboarding: { airingTitle: "Läuft gerade: tippe an, was du schaust", popularTitle: "Beliebt: tippe an, was du gesehen hast", title: "Welche Anime hast du schon gesehen?", subtitle: "Wähle mindestens %{count} aus, damit starten wir deine Liste.", skip: "Überspringen", continue: "Weiter (%{count})", pickMore: "Noch %{count} auswählen", loadError: "Anime konnten nicht geladen werden. Du kannst überspringen und sie später hinzufügen." },
+        guest: { reason_guest_list: "Erstelle ein kostenloses Konto, um deine Liste zu sichern", list_banner: "Sichere deine Liste und nutze sie auf jedem Gerät. Kostenlos anmelden.", list_prompt_title: "Verliere deine Liste nicht", list_prompt_message: "Deine Liste ist nur auf diesem Gerät. Erstelle ein kostenloses Konto, um sie zu sichern und auf jedem Gerät zu nutzen.", list_prompt_signup: "Konto erstellen", list_prompt_later: "Später", reason_default: 'Melde dich an, um fortzufahren', reason_favorite: 'Melde dich an, um zu Favoriten hinzuzufügen', reason_list: 'Melde dich an, um zu deiner Liste hinzuzufügen', reason_custom_list: 'Melde dich an, um in deinen Listen zu speichern', reason_review: 'Melde dich an, um eine Bewertung zu schreiben', reason_arena: 'Melde dich an, um dein Arena-Ergebnis zu speichern', reason_profile: 'Melde dich an, um dein Profil zu sehen', reason_lists: 'Melde dich an, um deine Listen zu sehen', reason_recommendations: 'Melde dich an für persönliche Empfehlungen', reason_calendar: "Melde dich an, um die Sendezeiten deiner Favoriten zu sehen und Folgen-Erinnerungen zu erhalten", sign_in: 'Anmelden', favorites_empty: 'Melde dich an, um deine Lieblingsanime zu sammeln.', watching_empty: 'Melde dich an, um deine Episoden zu verfolgen.', save_score: 'Ergebnis speichern', score_saved: 'Ergebnis gespeichert' },
         watchingTab: { noResults: 'Keine Ergebnisse gefunden', emptyTitle: 'Du schaust gerade nichts', emptyDesc: 'Fang an, einen Anime zu schauen, um hier deinen Fortschritt zu verfolgen.' },
-        arena: { title: 'Anime Arena', choose_category: 'Kategorie wählen', choose_size: 'Größe wählen', start_button: 'Kampf beginnen!', your_winner: 'DEIN GEWINNER!', share: 'Ergebnis teilen', go_home: 'Zur Startseite', game: 'Arena', result: 'Ergebnis', round: 'Runde', match: 'Duell', go_back: 'Zurück', my_champion: '{name} ist mein Champion!', final: 'FINALE', semi_final: 'HALBFINALE', quarter_final: 'VIERTELFINALE', cat_all_time: 'ALLE ZEITEN', cat_movie: 'BESTE FILME', cat_shounen: 'SHOUNEN', cat_action: 'ACTION & KÄMPFE', cat_isekai: 'ISEKAI', cat_romance: 'ROMANTIK', cat_comedy: 'KOMÖDIE', cat_horror: 'HORROR & THRILLER', cat_drama: 'DRAMA & EMOTION', cat_seinen: 'SEINEN & DARK', cat_worst_sequels: 'SCHLECHTESTE FORTSETZUNGEN', cat_waifu: 'WAIFU', cat_husbando: 'HUSBANDO', cat_best_opening: 'BESTES OPENING', cat_best_villain: 'BESTER BÖSEWICHT', cat_strongest: 'STÄRKSTER CHARAKTER', cat_saddest: 'ZUM WEINEN', cat_hidden_gems: 'GEHEIMTIPPS', cat_mascot: 'SÜSSESTES MASKOTTCHEN', cat_sports: 'SPORT', total_played: 'Gesamt gespielt', your_history: 'Deine Ergebnisse', community_winners: 'Community-Favoriten', rate_quiz: 'Quiz bewerten', play_again: 'Nochmal spielen', people_played: '{count} gespielt', no_results_yet: 'Noch keine Ergebnisse. Spiel dein erstes Quiz!', login_to_save: 'Anmelden, um Ergebnisse zu speichern', view_all: 'Alle anzeigen', quizzes: 'Quiz', recent: 'Neueste', top_winner: 'Top Gewinner', hero_tag: '🔥 ULTIMATIVER ANIME-KAMPF', hero_title_1: 'KRÖNE DEINEN', hero_title_2: 'CHAMPION', hero_desc: 'Zwei Legenden treten an. Stimme im Turnier ab und küre den ultimativen Sieger!', categories_count: '20 Kategorien', tournament_mode: 'Turnier-Modus', contenders_badge: '+1.000 Legenden', quit_title: 'Kampf verlassen', quit_confirm: 'Möchtest du den Kampf wirklich verlassen? Dein Fortschritt geht verloren.', quit_button: 'Verlassen', size_quick: 'Schnell', size_classic: 'Klassisch', size_epic: 'Episch', matches_count: '{count} Duelle', from_contenders: 'Aus {count} Kandidaten gewählt', tap_to_pick: 'Tippe auf deinen Favoriten', champion_label: 'CHAMPION', loading_contestants: 'Kandidaten werden geladen...', new_badge: 'NEU', home_banner_sub: 'Wähle in Duellen und küre deinen Champion' },
+        arena: { title: 'Anime Arena', choose_category: 'Kategorie wählen', choose_size: 'Größe wählen', start_button: 'Kampf beginnen!', your_winner: 'DEIN GEWINNER!', share: 'Ergebnis teilen', go_home: 'Zur Startseite', game: 'Arena', result: 'Ergebnis', round: 'Runde', match: 'Duell', go_back: 'Zurück', my_champion: '{name} ist mein Champion!', final: 'FINALE', semi_final: 'HALBFINALE', quarter_final: 'VIERTELFINALE', cat_all_time: 'ALLE ZEITEN', cat_movie: 'BESTE FILME', cat_shounen: 'SHOUNEN', cat_action: 'ACTION & KÄMPFE', cat_isekai: 'ISEKAI', cat_romance: 'ROMANTIK', cat_comedy: 'KOMÖDIE', cat_horror: 'HORROR & THRILLER', cat_drama: 'DRAMA & EMOTION', cat_seinen: 'SEINEN & DARK', cat_worst_sequels: 'SCHLECHTESTE FORTSETZUNGEN', cat_waifu: 'WAIFU', cat_husbando: 'HUSBANDO', cat_best_opening: 'BESTES OPENING', cat_best_villain: 'BESTER BÖSEWICHT', cat_strongest: 'STÄRKSTER CHARAKTER', cat_saddest: 'ZUM WEINEN', cat_hidden_gems: 'GEHEIMTIPPS', cat_mascot: 'SÜSSESTES MASKOTTCHEN', cat_sports: 'SPORT', total_played: 'Gesamt gespielt', your_history: 'Deine Ergebnisse', community_winners: 'Community-Favoriten', rate_quiz: 'Quiz bewerten', play_again: 'Nochmal spielen', people_played: '{count} gespielt', no_results_yet: 'Noch keine Ergebnisse. Spiel dein erstes Quiz!', login_to_save: 'Anmelden, um Ergebnisse zu speichern', view_all: 'Alle anzeigen', quizzes: 'Quiz', recent: 'Neueste', top_winner: 'Top Gewinner', hero_tag: '🔥 ULTIMATIVER ANIME-KAMPF', hero_title_1: 'KRÖNE DEINEN', hero_title_2: 'CHAMPION', hero_desc: 'Zwei Legenden treten an. Stimme im Turnier ab und küre den ultimativen Sieger!', categories_count: '{count} Kategorien', tournament_mode: 'Turnier-Modus', contenders_badge: '+1.000 Legenden', quit_title: 'Kampf verlassen', quit_confirm: 'Möchtest du den Kampf wirklich verlassen? Dein Fortschritt geht verloren.', quit_button: 'Verlassen', size_quick: 'Schnell', size_classic: 'Klassisch', size_epic: 'Episch', matches_count: '{count} Duelle', from_contenders: 'Aus {count} Kandidaten gewählt', tap_to_pick: 'Tippe auf deinen Favoriten', champion_label: 'CHAMPION', loading_contestants: 'Kandidaten werden geladen...', new_badge: 'NEU', home_banner_sub: 'Wähle in Duellen und küre deinen Champion' },
         common: {
             close: "Schließen",
             loading: 'Laden...',
@@ -2438,6 +2625,11 @@ export const translations = {
             showLess: "Weniger bekannte ausblenden",
             inYourList: "In deiner Liste",
             remindersLabel: "Folgen-Erinnerungen",
+            reminderPromptTitle: "Verpasse keine neuen Folgen",
+            reminderPromptBody: "Sollen wir dich benachrichtigen, wenn neue Folgen der Anime auf deiner Liste erscheinen?",
+            reminderPromptBodyAiring: "%{title} läuft gerade. Sollen wir dich bei jeder neuen Folge benachrichtigen?",
+            reminderPromptYes: "Ja, benachrichtigen",
+            reminderPromptNo: "Nicht jetzt",
             remindersOnTitle: "Erinnerungen an",
             remindersOnBody: "Wir benachrichtigen dich, wenn neue Folgen deiner Favoriten erscheinen.",
             remindersOffTitle: "Erinnerungen aus",
@@ -2588,8 +2780,20 @@ export const translations = {
             retry: 'Erneut versuchen',
         },
         offline: {
-            title: 'Keine Internetverbindung',
-            message: 'Einige Funktionen sind möglicherweise nicht verfügbar.',
+            title: "Offline",
+            savedData: "Gespeicherte Daten werden angezeigt",
+            pending: { one: "1 Änderung wird synchronisiert", other: "{{count}} Änderungen werden synchronisiert" },
+            details: "Deine Listen und bereits geöffnete Anime funktionieren offline. Suche, Arena und Teilen brauchen eine Verbindung.",
+            backOnline: "Wieder online",
+            synced: { one: "1 Änderung synchronisiert", other: "{{count}} Änderungen synchronisiert" },
+            syncFailed: { one: "1 Änderung konnte nicht gespeichert werden", other: "{{count}} Änderungen konnten nicht gespeichert werden" },
+            needsConnection: "Dafür ist eine Internetverbindung nötig.",
+            detailUnavailable: "Dieser Anime ist noch nicht offline gespeichert. Er lädt, sobald du wieder online bist.",
+            searchUnavailable: "Die Suche braucht eine Internetverbindung. Deine Listen funktionieren auch offline.",
+            updateFailed: "Deine Änderung konnte nicht gespeichert werden. Bitte versuche es erneut.",
+            loadFailed: "Konnte nicht geladen werden. Bitte versuche es erneut.",
+            retry: "Erneut versuchen",
+            goBack: "Zurück",
         },
         terms: {
             title: 'Nutzungsbedingungen',
@@ -2616,27 +2820,51 @@ export const translations = {
             }
         },
         privacy: {
-            title: 'Datenschutzrichtlinie',
-            lastUpdated: 'Letzte Aktualisierung: 22. Dezember 2025',
-            intro: 'Diese Datenschutzrichtlinie beschreibt unsere Richtlinien und Verfahren zur Erhebung, Nutzung und Offenlegung Ihrer Informationen bei der Nutzung des Dienstes.',
+            title: "Datenschutzerklärung",
+            lastUpdated: "Zuletzt aktualisiert: 25. Oktober 2026",
+            intro: "MyAnimeDex („wir“, „uns“) ist eine App zum Verfolgen von Anime. Diese Erklärung beschreibt, welche Daten wir erheben, wenn du die MyAnimeDex-App und -Website nutzt, warum wir sie erheben, an wen wir sie weitergeben und welche Wahlmöglichkeiten du hast.",
             sections: {
                 collection: {
-                    title: '1. Erhebung und Nutzung Ihrer personenbezogenen Daten',
-                    content: 'Während der Nutzung unseres Dienstes bitten wir Sie möglicherweise, uns bestimmte personenbezogene Daten zur Verfügung zu stellen, die verwendet werden können, um Sie zu kontaktieren oder zu identifizieren.'
+                    title: "1. Welche Daten wir erheben",
+                    content: "• Kontodaten: deine E-Mail-Adresse, dein Benutzername und, falls du eines hinzufügst, dein Profilfoto. Wenn du dich mit Google oder Apple anmeldest, erhalten wir die E-Mail-Adresse, die uns der jeweilige Dienst mitteilt (Apple kann uns eine private Weiterleitungsadresse geben).\n• Deine Inhalte: deine Anime-Liste, Status, Folgenfortschritt, Favoriten, Wertungen, Bewertungen, eigene Listen, Tags und Notizen, Arena-Ergebnisse, Umfragestimmen und dein Feedback zu Empfehlungen. Wenn du Premium-Mitglied bist, werden Kopien deiner Liste als Backups gespeichert.\n• Nutzungsdaten: welche Bildschirme und Funktionen du nutzt, App-Version, Gerätemodell, Betriebssystem und Sprache. Diese Daten sind mit einer zufälligen Kennung und, nachdem du dich angemeldet hast, mit deiner Konto-ID verknüpft. Sie enthalten niemals deine E-Mail-Adresse oder Texte, die du schreibst.\n• Werbedaten: Wenn Werbung angezeigt wird, erhebt Google AdMob die Werbe-ID deines Geräts, deine IP-Adresse (wird für den ungefähren Standort verwendet) und wie du mit Anzeigen interagierst.\n• Kaufdaten: Wenn du Premium abonnierst, erhalten wir über RevenueCat deinen Abostatus und deine Kaufhistorie aus dem App Store oder Google Play. Deine Zahlungskartendaten sehen wir nie.\nDu kannst die App auch ohne Konto nutzen. Für Gäste gelten nur die oben genannten Nutzungs- und Werbedaten.",
                 },
                 usage: {
-                    title: '2. Nutzung Ihrer personenbezogenen Daten',
-                    content: 'Das Unternehmen kann personenbezogene Daten für folgende Zwecke verwenden: Bereitstellung und Aufrechterhaltung unseres Dienstes, Verwaltung Ihres Kontos und Kontaktaufnahme mit Ihnen.'
+                    title: "2. Wie wir deine Daten verwenden",
+                    content: "Wir verwenden deine Daten, um dein Konto zu erstellen und zu betreiben, deine Liste zu speichern und zwischen deinen Geräten zu synchronisieren, dein Profil und deine Bewertungen anderen Nutzern anzuzeigen, die von dir aktivierten Folgen-Erinnerungen zu senden, Premium-Funktionen und Backups bereitzustellen, zu verstehen, wie die App genutzt wird, damit wir Probleme beheben und sie verbessern können, und in der kostenlosen Version Werbung anzuzeigen. Wir verkaufen deine personenbezogenen Daten nicht.",
                 },
-                security: {
-                    title: '3. Sicherheit Ihrer personenbezogenen Daten',
-                    content: 'Die Sicherheit Ihrer personenbezogenen Daten ist uns wichtig, aber denken Sie daran, dass keine Übertragungsmethode über das Internet oder elektronische Speichermethode zu 100% sicher ist.'
+                thirdParty: {
+                    title: "3. Dienste, mit denen wir arbeiten",
+                    content: "• Supabase: Datenbank, Anmeldung und Dateispeicher.\n• AniList: Anime-Informationen. Wenn du deine Liste von AniList importierst, wird dein öffentlicher AniList-Benutzername an AniList gesendet.\n• Google AdMob: Werbung.\n• RevenueCat: Premium-Abos.\n• PostHog (Server in der EU): Produktanalyse.\n• Google Sign-In und Sign in with Apple: Anmeldung.\n• Google Translate: Übersetzung von Anime-Beschreibungen. Es wird nur der Text der Beschreibung gesendet.\nJeder dieser Dienste verarbeitet Daten gemäß seiner eigenen Datenschutzerklärung.",
                 },
-                deletion: {
-                    title: "5. Kontolöschung",
-                    content: "Du hast das Recht, die Löschung deines Kontos und der zugehörigen Daten zu verlangen. Du kannst dein Konto direkt in der App unter Profil > Gefahrenzone löschen. Diese Aktion ist endgültig."
-                }
-            }
+                ads: {
+                    title: "4. Werbung und Tracking",
+                    content: "Die kostenlose Version zeigt Werbung von Google AdMob. Auf iPhone und iPad bitten wir dich um Erlaubnis, bevor deine Werbe-ID verwendet wird; wenn du ablehnst, wird nur nicht personalisierte Werbung angezeigt. Unter Android kannst du deine Werbe-ID in den Geräteeinstellungen zurücksetzen oder löschen. Premium-Mitglieder sehen keine Werbung.",
+                },
+                device: {
+                    title: "5. Berechtigungen auf deinem Gerät",
+                    content: "• Benachrichtigungen: Erinnerungen an Folgen und an die Testphase werden auf deinem Gerät geplant und nur gesendet, wenn du Benachrichtigungen erlaubst.\n• Kalender: Nur wenn du auf „Zum Kalender hinzufügen“ tippst, fügen wir Sendezeiten zum Kalender deines Handys hinzu. Wir lesen deine Kalendertermine nicht und laden sie nicht hoch.\n• Kamera und Fotos: werden nur verwendet, um ein Profilfoto aufzunehmen oder auszuwählen.\nDu kannst diese Berechtigungen jederzeit in deinen Geräteeinstellungen deaktivieren.",
+                },
+                public: {
+                    title: "6. Was andere Nutzer sehen können",
+                    content: "Dein Benutzername, dein Profilfoto, dein Level, dein Profil-Showcase (zum Beispiel deine „Meine Top 10“ und deine Statistikkarte, falls du sie aktivierst), deine Bewertungen, die Listen, die du teilst, und deine Aktivität beim Schauen im Community-Puls sind für andere Nutzer sichtbar. Deine E-Mail-Adresse, Notizen, Tags und Backups sind privat.",
+                },
+                retention: {
+                    title: "7. Sicherheit, Speicherdauer und Löschung",
+                    content: "Deine Daten werden über verschlüsselte Verbindungen übertragen und durch Zugriffsregeln geschützt, sodass nur du sie ändern kannst. Wir speichern deine Daten, solange dein Konto besteht, und es werden nur die letzten 7 Backups aufbewahrt. Du kannst dein Konto jederzeit in der App löschen (Profil > Gefahrenzone > Konto löschen) oder wie unter myanimedex.com/delete-account beschrieben. Dadurch werden dein Konto, deine Liste, deine Bewertungen, deine Backups und deine sonstigen Inhalte dauerhaft aus unserer Datenbank gelöscht. Wenn auch deine Profilfoto-Datei oder deine Analysedaten entfernt werden sollen, schreib uns eine E-Mail, und wir löschen sie.",
+                },
+                children: {
+                    title: "8. Kinder",
+                    content: "MyAnimeDex richtet sich nicht an Kinder unter 13 Jahren, und wir erheben nicht wissentlich personenbezogene Daten von ihnen. Wenn du glaubst, dass ein Kind uns personenbezogene Daten übermittelt hat, kontaktiere uns, und wir löschen sie.",
+                },
+                rights: {
+                    title: "9. Deine Rechte",
+                    content: "Je nachdem, wo du lebst (zum Beispiel nach der GDPR oder dem KVKK), kannst du von uns Zugang zu deinen Daten sowie deren Berichtigung, Export oder Löschung verlangen oder der Art, wie wir sie verarbeiten, widersprechen. Unsere Dienstleister können Daten außerhalb deines Landes verarbeiten, auch in der EU und in den USA.",
+                },
+                contact: {
+                    title: "10. Kontakt und Änderungen",
+                    content: "Bei Fragen oder Anliegen schreib eine E-Mail an support@myanimedex.com. Wenn wir diese Erklärung ändern, aktualisieren wir das Datum oben auf dieser Seite.",
+                },
+            },
         },
         help: {
             title: 'Hilfe & Support',
@@ -2702,6 +2930,7 @@ export const translations = {
             leaveList: 'Liste verlassen',
             confirmLeave: 'Sind Sie sicher, dass Sie diese Liste verlassen möchten?',
         },
+        share: {"list": "Schau dir meine Anime-Liste „%{title}“ auf MyAnimeDex an", "anime": "Schau dir %{title} auf MyAnimeDex an", "arena": "%{name} hat meine Anime-Arena gewonnen!", "button": "Teilen", "more": "…und %{count} weitere"},
         lists: {
             by: 'von',
             items: 'Elemente',
@@ -2747,6 +2976,7 @@ export const translations = {
                 broadcastTime: 'Sehen Sie die genaue Sendezeit und den Live-Countdown für jedes Anime. Verpassen Sie keine Episode!',
                 dayTabs: 'Wechseln Sie zwischen den Tagen, um den Anime-Zeitplan für jeden Tag der Woche zu sehen.',
                 favoritesToggle: 'Filtern Sie den Zeitplan, um nur Ihre Lieblings-Anime anzuzeigen. Finden Sie schnell, was Sie interessiert!',
+                addToList: "Füge diesen Anime deiner Liste hinzu, um Folgen zu verfolgen und an neue Folgen erinnert zu werden.",
                 episodeControls: 'Verwenden Sie die - und + Tasten, um Ihren Episodenfortschritt zu verfolgen. Der Zähler wird sofort aktualisiert!',
                 addListButton: 'Tippen Sie auf +, um eine neue benutzerdefinierte Anime-Liste zu erstellen.',
                 tabFilter: 'Wechseln Sie zwischen Ihren eigenen Listen und mit Ihnen geteilten Listen.',
@@ -2754,11 +2984,14 @@ export const translations = {
         }
     },
     ar: {
+        recap: {"bannerTitle":"عامك %{year} مع الأنمي","bannerSub":"شاهد عامك وشاركه","preparing":"جارٍ تجهيز ملخصك…","loadError":"تعذّر تحميل ملخصك. تحقق من اتصالك وحاول مرة أخرى.","tapHint":"اضغط للمتابعة","introTitle":"عامك\nمع الأنمي","introSub":"لنستعد معًا الأنميات التي صنعت عامك.","countTitle":"هذا العام شاهدت","watchedLabel":"أنمي","busiestMonth":"كان %{month} أكثر أشهرك نشاطًا.","timeTitle":"وقت قضيته بمتعة","episodesLabel":"حلقة","hoursLine":"≈ %{hours} ساعة من الأنمي","daysLine":"هذا يعادل نحو %{days} أيام كاملة بلا توقف!","estimateNote":"تقدير بناءً على قائمتك","genresTitle":"أكثر التصنيفات لديك","animeCount":"%{count} أنمي","studioTitle":"استوديو العام لديك","studioLine":"%{count} من الأنميات التي شاهدتها من إنتاجه.","firstTitle":"من هنا بدأ كل شيء","firstSub":"أول أنمي أضفته هذا العام.","topRatedTitle":"الأعلى تقييمًا لديك","arenaTitle":"بطلك في الساحة","arenaLine":"تُوّج %{wins} مرة في %{played} معارك في الساحة.","summaryTitle":"عامي %{year} مع الأنمي","statWatched":"أنمي","statEpisodes":"حلقات","statHours":"ساعات","topGenres":"أبرز التصنيفات","statStudio":"الاستوديو","statTopRated":"الأعلى تقييمًا","statFirst":"أول أنمي في العام","share":"شارك ملخصي","shareText":"عامي %{year} مع الأنمي: %{watched} أنمي، %{episodes} حلقة. #MyAnimeDex","tooSmallTitle":"يحتاج ملخصك إلى المزيد من الأنمي","tooSmallBody":"أضف إلى قائمتك %{count} أنميات على الأقل شاهدتها في %{year} لفتح ملخصك.","tooSmallCta":"اكتشف الأنمي","firstAddedOn":"أُضيف في %{date}","getYours":"احصل على ملخصك من","tileCompleted":"مكتمل","tileAdded":"مضاف","tileFavorites":"مفضلة"},
         pulse: { title: 'نبض المجتمع', watching: '{user} بدأ مشاهدة {anime}', completed: '{user} أكمل {anime}' },
         discover: {"title": "اكتشف", "loading": "جارٍ تحليل ذوقك…", "error": "تعذّر تحميل التوصيات. تحقّق من اتصالك وحاول مجددًا.", "retry": "حاول مجددًا", "tasteTitle": "ذوقك", "tasteBasedOn": "بناءً على %{count} أنمي في قائمتك", "tasteBasedOnPicks": "بناءً على الأنواع التي اخترتها", "tasteThemes": "مواضيع تحبها", "editGenres": "اضبط حسب الأنواع", "addGenres": "أضف أنواعك المفضلة", "pickTitle": "ماذا تحب أن تشاهد؟", "pickSubtitle": "اختر حتى 5 أنواع وسنجهّز القائمة لك.", "pickSave": "اعرض اقتراحاتي", "pickApply": "تطبيق", "pickClear": "مسح", "pickHint": "نصيحة: أضف أنميات إلى قائمتك لتصبح التوصيات أذكى.", "popularHeader": "اختيارات شائعة للبداية", "forYouHeader": "مختارة لك", "continueTitle": "أكمل القصة", "continueSub": "المواسم التالية لأنميات شاهدتها", "sequelTo": "تكملة لـ %{title}", "comingSoon": "قريبًا", "match": "تطابق %{percent}%", "episodes": "%{count} حلقة", "planToWatch": "سأشاهده", "saved": "تمت الإضافة", "notInterested": "غير مهتم", "saveError": "تعذّرت الإضافة إلى قائمتك. حاول مجددًا.", "hiddenCount": "%{count} مخفي", "restoreHidden": "إظهار مجددًا", "showMore": "عرض المزيد", "empty": "لا توجد توصيات بعد. أضف بعض الأنميات إلى قائمتك!", "emptyFilter": "لا شيء في هذا الفلتر. جرّب فلترًا آخر.", "tipTitle": "كيف يعمل الاكتشاف", "tipContent": "تتعلم التوصيات من الأنميات التي أكملتها أو تشاهدها، ومن مراجعاتك (5★ لها التأثير الأكبر، و1–2★ تُنزل الأعمال المشابهة)، ومن الأنواع التي تختارها. الأعمال التي يوصي بها محبو أنمياتك تأتي في المقدمة. \"غير مهتم\" يخفي العمل.", "filters": {"all": "الكل", "airing": "يُعرض الآن", "movie": "أفلام", "short": "قصيرة", "gems": "جواهر مخفية", "new": "جديد"}, "reasons": {"because": "لأنك أحببت %{title}", "becauseMore": "لأنك أحببت %{title} و%{count} غيره", "themes": "مواضيع تحبها: %{tags}", "genres": "يناسب ذوقك في %{genres}", "gem": "جوهرة مخفية: تقييم عالٍ وشهرة أقل", "trending": "رائج الآن", "topRated": "من أعلى الأنميات تقييمًا"}, "formats": {"TV": "تلفزيوني", "TV_SHORT": "تلفزيوني قصير", "MOVIE": "فيلم", "ONA": "ONA"}, "genres": {"action": "أكشن", "adventure": "مغامرة", "comedy": "كوميديا", "drama": "دراما", "fantasy": "فانتازيا", "romance": "رومانسي", "sliceOfLife": "شريحة من الحياة", "sciFi": "خيال علمي", "mystery": "غموض", "psychological": "نفسي", "thriller": "إثارة", "horror": "رعب", "supernatural": "خارق للطبيعة", "sports": "رياضة", "mecha": "ميكا", "music": "موسيقى", "mahouShoujo": "فتاة سحرية", "ecchi": "إيتشي"}},
-        guest: { reason_default: 'سجّل الدخول للمتابعة', reason_favorite: 'سجّل الدخول للإضافة إلى المفضلة', reason_list: 'سجّل الدخول للإضافة إلى قائمتك', reason_custom_list: 'سجّل الدخول للحفظ في قوائمك', reason_review: 'سجّل الدخول لكتابة مراجعة', reason_arena: 'سجّل الدخول لحفظ نتيجة الساحة', reason_profile: 'سجّل الدخول لعرض ملفك الشخصي', reason_lists: 'سجّل الدخول لعرض قوائمك', reason_recommendations: 'سجّل الدخول للحصول على توصيات مخصصة', reason_calendar: "سجّل الدخول لمتابعة مواعيد عرض مفضلاتك وتلقي تذكيرات الحلقات", sign_in: 'تسجيل الدخول', favorites_empty: 'سجّل الدخول لجمع الأنمي المفضل لديك في مكان واحد.', watching_empty: 'سجّل الدخول لتتبع الحلقات التي تشاهدها.', save_score: 'حفظ النتيجة', score_saved: 'تم حفظ النتيجة' },
+        ads: { label: "إعلان", privacyOptions: "خيارات خصوصية الإعلانات" },
+        onboarding: { airingTitle: "يُعرض الآن: اضغط على ما تشاهده", popularTitle: "الأكثر شعبية: اضغط على ما شاهدته", title: "ما الأنمي الذي شاهدته؟", subtitle: "اختر %{count} على الأقل لنبدأ بها قائمتك.", skip: "تخطٍّ", continue: "متابعة (%{count})", pickMore: "اختر %{count} أخرى", loadError: "تعذّر تحميل الأنمي. يمكنك التخطي وإضافتها لاحقًا." },
+        guest: { reason_guest_list: "أنشئ حسابًا مجانيًا لتحافظ على قائمتك", list_banner: "احفظ نسخة من قائمتك واستخدمها على أي جهاز. سجّل الدخول مجانًا.", list_prompt_title: "لا تفقد قائمتك", list_prompt_message: "قائمتك موجودة على هذا الجهاز فقط. أنشئ حسابًا مجانيًا لحفظها واستخدامها على أي جهاز.", list_prompt_signup: "إنشاء حساب", list_prompt_later: "لاحقًا", reason_default: 'سجّل الدخول للمتابعة', reason_favorite: 'سجّل الدخول للإضافة إلى المفضلة', reason_list: 'سجّل الدخول للإضافة إلى قائمتك', reason_custom_list: 'سجّل الدخول للحفظ في قوائمك', reason_review: 'سجّل الدخول لكتابة مراجعة', reason_arena: 'سجّل الدخول لحفظ نتيجة الساحة', reason_profile: 'سجّل الدخول لعرض ملفك الشخصي', reason_lists: 'سجّل الدخول لعرض قوائمك', reason_recommendations: 'سجّل الدخول للحصول على توصيات مخصصة', reason_calendar: "سجّل الدخول لمتابعة مواعيد عرض مفضلاتك وتلقي تذكيرات الحلقات", sign_in: 'تسجيل الدخول', favorites_empty: 'سجّل الدخول لجمع الأنمي المفضل لديك في مكان واحد.', watching_empty: 'سجّل الدخول لتتبع الحلقات التي تشاهدها.', save_score: 'حفظ النتيجة', score_saved: 'تم حفظ النتيجة' },
         watchingTab: { noResults: 'لم يتم العثور على نتائج', emptyTitle: 'لا تشاهد أي شيء حالياً', emptyDesc: 'ابدأ بمشاهدة أنمي لتتابع تقدمك هنا.' },
-        arena: { title: 'حلبة الأنمي', choose_category: 'اختر الفئة', choose_size: 'اختر الحجم', start_button: 'ابدأ المعركة!', your_winner: 'الفائز الخاص بك!', share: 'مشاركة النتيجة', go_home: 'الرئيسية', game: 'حلبة', result: 'النتيجة', round: 'الجولة', match: 'مباراة', go_back: 'رجوع', my_champion: '{name} هو بطلي!', final: 'النهائي الكبير', semi_final: 'نصف النهائي', quarter_final: 'ربع النهائي', cat_all_time: 'كل الأوقات', cat_movie: 'أفضل الأفلام', cat_shounen: 'شونين', cat_action: 'أكشن وقتال', cat_isekai: 'إيسيكاي', cat_romance: 'رومانسية', cat_comedy: 'كوميديا', cat_horror: 'رعب وإثارة', cat_drama: 'دراما وعواطف', cat_seinen: 'سينين', cat_worst_sequels: 'أسوأ التكملات', cat_waifu: 'وايفو', cat_husbando: 'هوسباندو', cat_best_opening: 'أفضل شارة بداية', cat_best_villain: 'أفضل شرير', cat_strongest: 'أقوى شخصية', cat_saddest: 'الأكثر إبكاءً', cat_hidden_gems: 'جواهر مخفية', cat_mascot: 'أظرف تميمة', cat_sports: 'رياضة', total_played: 'مجموع اللعب', your_history: 'نتائجك', community_winners: 'المفضلة لدى المجتمع', rate_quiz: 'قيّم هذا الاختبار', play_again: 'العب مرة أخرى', people_played: '{count} لعبوا', no_results_yet: 'لا توجد نتائج بعد. العب أول اختبار!', login_to_save: 'سجّل الدخول لحفظ النتائج', view_all: 'عرض الكل', quizzes: 'اختبارات', recent: 'الأخيرة', top_winner: 'أكثر فوزاً', hero_tag: '🔥 معركة الأنمي الكبرى', hero_title_1: 'توج', hero_title_2: 'بطلك', hero_desc: 'أسطورتان في مواجهة حاسمة. صوّت في الأدوار الإقصائية وتوّج البطل الحقيقي!', categories_count: '20 فئة', tournament_mode: 'نظام الإقصاء', contenders_badge: '+1,000 متنافس', quit_title: 'الخروج من المعركة', quit_confirm: 'هل أنت متأكد أنك تريد الخروج؟ سيتم فقدان تقدمك في المعركة.', quit_button: 'خروج', size_quick: 'سريع', size_classic: 'كلاسيكي', size_epic: 'ملحمي', matches_count: '{count} مباراة', from_contenders: 'اختير من بين {count} متنافس', tap_to_pick: 'اضغط على المفضل لديك', champion_label: 'البطل', loading_contestants: 'جارٍ تحميل المتنافسين...', new_badge: 'جديد', home_banner_sub: 'اختر في المواجهات وتوّج بطلك' },
+        arena: { title: 'حلبة الأنمي', choose_category: 'اختر الفئة', choose_size: 'اختر الحجم', start_button: 'ابدأ المعركة!', your_winner: 'الفائز الخاص بك!', share: 'مشاركة النتيجة', go_home: 'الرئيسية', game: 'حلبة', result: 'النتيجة', round: 'الجولة', match: 'مباراة', go_back: 'رجوع', my_champion: '{name} هو بطلي!', final: 'النهائي الكبير', semi_final: 'نصف النهائي', quarter_final: 'ربع النهائي', cat_all_time: 'كل الأوقات', cat_movie: 'أفضل الأفلام', cat_shounen: 'شونين', cat_action: 'أكشن وقتال', cat_isekai: 'إيسيكاي', cat_romance: 'رومانسية', cat_comedy: 'كوميديا', cat_horror: 'رعب وإثارة', cat_drama: 'دراما وعواطف', cat_seinen: 'سينين', cat_worst_sequels: 'أسوأ التكملات', cat_waifu: 'وايفو', cat_husbando: 'هوسباندو', cat_best_opening: 'أفضل شارة بداية', cat_best_villain: 'أفضل شرير', cat_strongest: 'أقوى شخصية', cat_saddest: 'الأكثر إبكاءً', cat_hidden_gems: 'جواهر مخفية', cat_mascot: 'أظرف تميمة', cat_sports: 'رياضة', total_played: 'مجموع اللعب', your_history: 'نتائجك', community_winners: 'المفضلة لدى المجتمع', rate_quiz: 'قيّم هذا الاختبار', play_again: 'العب مرة أخرى', people_played: '{count} لعبوا', no_results_yet: 'لا توجد نتائج بعد. العب أول اختبار!', login_to_save: 'سجّل الدخول لحفظ النتائج', view_all: 'عرض الكل', quizzes: 'اختبارات', recent: 'الأخيرة', top_winner: 'أكثر فوزاً', hero_tag: '🔥 معركة الأنمي الكبرى', hero_title_1: 'توج', hero_title_2: 'بطلك', hero_desc: 'أسطورتان في مواجهة حاسمة. صوّت في الأدوار الإقصائية وتوّج البطل الحقيقي!', categories_count: '{count} فئة', tournament_mode: 'نظام الإقصاء', contenders_badge: '+1,000 متنافس', quit_title: 'الخروج من المعركة', quit_confirm: 'هل أنت متأكد أنك تريد الخروج؟ سيتم فقدان تقدمك في المعركة.', quit_button: 'خروج', size_quick: 'سريع', size_classic: 'كلاسيكي', size_epic: 'ملحمي', matches_count: '{count} مباراة', from_contenders: 'اختير من بين {count} متنافس', tap_to_pick: 'اضغط على المفضل لديك', champion_label: 'البطل', loading_contestants: 'جارٍ تحميل المتنافسين...', new_badge: 'جديد', home_banner_sub: 'اختر في المواجهات وتوّج بطلك' },
         common: {
             close: "إغلاق",
             loading: 'جار التحميل...',
@@ -2988,6 +3221,11 @@ export const translations = {
             showLess: "إخفاء الأقل شهرة",
             inYourList: "في قائمتك",
             remindersLabel: "تذكيرات الحلقات",
+            reminderPromptTitle: "لا تفوّت الحلقات الجديدة",
+            reminderPromptBody: "هل تريد إشعارًا عند صدور حلقات جديدة من الأنمي في قائمتك؟",
+            reminderPromptBodyAiring: "%{title} يُعرض الآن. هل تريد إشعارًا عند صدور كل حلقة جديدة؟",
+            reminderPromptYes: "نعم، أبلغني",
+            reminderPromptNo: "ليس الآن",
             remindersOnTitle: "التذكيرات مفعّلة",
             remindersOnBody: "سنخبرك عند عرض حلقات جديدة من مفضلاتك.",
             remindersOffTitle: "التذكيرات متوقفة",
@@ -3138,8 +3376,20 @@ export const translations = {
             retry: 'إعادة المحاولة',
         },
         offline: {
-            title: 'لا يوجد اتصال بالإنترنت',
-            message: 'قد تكون بعض الميزات غير متوفرة.',
+            title: "غير متصل",
+            savedData: "يتم عرض البيانات المحفوظة",
+            pending: { one: "ستتم مزامنة تغيير واحد", other: "ستتم مزامنة {{count}} تغييرات" },
+            details: "تعمل قوائمك والأنمي الذي فتحته دون اتصال. يحتاج البحث والساحة والمشاركة إلى اتصال.",
+            backOnline: "عاد الاتصال",
+            synced: { one: "تمت مزامنة تغيير واحد", other: "تمت مزامنة {{count}} تغييرات" },
+            syncFailed: { one: "تعذّر حفظ تغيير واحد", other: "تعذّر حفظ {{count}} تغييرات" },
+            needsConnection: "يتطلب هذا اتصالاً بالإنترنت.",
+            detailUnavailable: "لم يُحفظ هذا الأنمي للاستخدام دون اتصال بعد. سيتم تحميله عند عودة الاتصال.",
+            searchUnavailable: "يتطلب البحث اتصالاً بالإنترنت. قوائمك تعمل دون اتصال.",
+            updateFailed: "تعذّر حفظ التغيير. يرجى المحاولة مرة أخرى.",
+            loadFailed: "تعذّر التحميل. يرجى المحاولة مرة أخرى.",
+            retry: "إعادة المحاولة",
+            goBack: "رجوع",
         },
         terms: {
             title: 'شروط الخدمة',
@@ -3166,27 +3416,51 @@ export const translations = {
             }
         },
         privacy: {
-            title: 'سياسة الخصوصية',
-            lastUpdated: 'آخر تحديث: 22 ديسمبر 2025',
-            intro: 'تصف سياسة الخصوصية هذه سياساتنا وإجراءاتنا المتعلقة بجمع واستخدام والإفصاح عن معلوماتك عند استخدام الخدمة.',
+            title: "سياسة الخصوصية",
+            lastUpdated: "آخر تحديث: 25 أكتوبر 2026",
+            intro: "MyAnimeDex («نحن») تطبيق لتتبّع الأنمي. توضّح هذه السياسة البيانات التي نجمعها عند استخدامك تطبيق MyAnimeDex وموقعه الإلكتروني، وسبب جمعها، والجهات التي نشاركها معها، والخيارات المتاحة لك.",
             sections: {
                 collection: {
-                    title: '1. جمع واستخدام بياناتك الشخصية',
-                    content: 'أثناء استخدام خدمتنا، قد نطلب منك تزويدنا ببعض المعلومات الشخصية التي يمكن استخدامها للاتصال بك أو تحديد هويتك.'
+                    title: "1. البيانات التي نجمعها",
+                    content: "• بيانات الحساب: بريدك الإلكتروني واسم المستخدم الخاص بك، وصورة ملفك الشخصي إذا أضفتها. إذا سجّلت الدخول باستخدام Google أو Apple، نتلقى عنوان البريد الإلكتروني الذي تشاركه معنا هذه الخدمة (قد تمنحنا Apple عنوان ترحيل خاصًا).\n• محتواك: قائمة الأنمي الخاصة بك، والحالات، وتقدّم الحلقات، والمفضلة، والتقييمات، والمراجعات، والقوائم المخصّصة، والوسوم والملاحظات، ونتائج الحلبة، وأصوات الاستطلاعات، وآراؤك حول التوصيات. إذا كنت عضو بريميوم، تُحفظ نسخ من قائمتك كنسخ احتياطية.\n• بيانات الاستخدام: الشاشات والميزات التي تستخدمها، وإصدار التطبيق، وطراز الجهاز، ونظام التشغيل، واللغة. ترتبط هذه البيانات بمعرّف عشوائي، وبعد تسجيل دخولك بمعرّف حسابك. ولا تتضمن أبدًا بريدك الإلكتروني أو النصوص التي تكتبها.\n• بيانات الإعلانات: عند عرض الإعلانات، يجمع Google AdMob معرّف الإعلانات الخاص بجهازك، وعنوان IP الخاص بك (يُستخدم لتحديد الموقع التقريبي)، وكيفية تفاعلك مع الإعلانات.\n• بيانات الشراء: إذا اشتركت في بريميوم، نتلقى حالة اشتراكك وسجل مشترياتك من App Store أو Google Play عبر RevenueCat. ولا نطّلع أبدًا على بيانات بطاقة الدفع الخاصة بك.\nيمكنك تصفّح التطبيق دون حساب. وبالنسبة إلى الضيوف، لا تنطبق إلا بيانات الاستخدام والإعلانات المذكورة أعلاه.",
                 },
                 usage: {
-                    title: '2. استخدام بياناتك الشخصية',
-                    content: 'قد تستخدم الشركة البيانات الشخصية للأغراض التالية: توفير وصيانة خدمتنا، وإدارة حسابك، والاتصال بك.'
+                    title: "2. كيف نستخدم بياناتك",
+                    content: "نستخدم بياناتك لإنشاء حسابك وتشغيله، وحفظ قائمتك ومزامنتها بين أجهزتك، وعرض ملفك الشخصي ومراجعاتك للمستخدمين الآخرين، وإرسال تذكيرات الحلقات التي تفعّلها، وتوفير ميزات بريميوم والنسخ الاحتياطية، وفهم كيفية استخدام التطبيق حتى نتمكن من إصلاح المشكلات وتحسينه، وعرض الإعلانات في النسخة المجانية. نحن لا نبيع بياناتك الشخصية.",
                 },
-                security: {
-                    title: '3. أمن بياناتك الشخصية',
-                    content: 'أمن بياناتك الشخصية مهم بالنسبة لنا، ولكن تذكر أنه لا توجد طريقة نقل عبر الإنترنت أو طريقة تخزين إلكتروني آمنة بنسبة 100%.'
+                thirdParty: {
+                    title: "3. الخدمات التي نعمل معها",
+                    content: "• Supabase: قاعدة البيانات وتسجيل الدخول وتخزين الملفات.\n• AniList: معلومات الأنمي. إذا استوردت قائمتك من AniList، يُرسَل اسم المستخدم العام الخاص بك على AniList إلى AniList.\n• Google AdMob: الإعلانات.\n• RevenueCat: اشتراكات بريميوم.\n• PostHog (خوادم في الاتحاد الأوروبي): تحليلات المنتج.\n• Google Sign-In وSign in with Apple: تسجيل الدخول.\n• Google Translate: ترجمة ملخصات الأنمي. ويُرسَل نص الملخص فقط.\nتتعامل كل خدمة من هذه الخدمات مع البيانات وفق سياسة الخصوصية الخاصة بها.",
                 },
-                deletion: {
-                    title: "5. حذف الحساب",
-                    content: "يحق لك طلب حذف حسابك والبيانات المرتبطة به. يمكنك حذف حسابك مباشرة داخل التطبيق من الملف الشخصي > منطقة الخطر. هذا الإجراء نهائي."
-                }
-            }
+                ads: {
+                    title: "4. الإعلانات والتتبّع",
+                    content: "تعرض النسخة المجانية إعلانات من Google AdMob. على iPhone وiPad نطلب إذنك قبل استخدام معرّف الإعلانات الخاص بك؛ وإذا رفضت، تُعرض الإعلانات غير المخصّصة فقط. على Android يمكنك إعادة تعيين معرّف الإعلانات أو حذفه من إعدادات جهازك. لا يرى أعضاء بريميوم أي إعلانات.",
+                },
+                device: {
+                    title: "5. الأذونات على جهازك",
+                    content: "• الإشعارات: تُجدوَل تذكيرات الحلقات والفترة التجريبية على جهازك، ولا تُرسَل إلا إذا سمحت بالإشعارات.\n• التقويم: لا نضيف مواعيد العرض إلى تقويم هاتفك إلا عندما تنقر على «أضف إلى التقويم». ولا نقرأ أحداث تقويمك ولا نرفعها.\n• الكاميرا والصور: تُستخدم فقط لالتقاط صورة الملف الشخصي أو اختيارها.\nيمكنك إيقاف هذه الأذونات في أي وقت من إعدادات جهازك.",
+                },
+                public: {
+                    title: "6. ما يمكن للمستخدمين الآخرين رؤيته",
+                    content: "اسم المستخدم الخاص بك، وصورة ملفك الشخصي، ومستواك، وواجهة عرض ملفك الشخصي (مثل «أفضل 10 لديّ» وبطاقة الإحصائيات، إذا فعّلتها)، ومراجعاتك، والقوائم التي تشاركها، ونشاط مشاهدتك في «نبض المجتمع»، كلها مرئية للمستخدمين الآخرين. أما بريدك الإلكتروني وملاحظاتك ووسومك ونسخك الاحتياطية فهي خاصة.",
+                },
+                retention: {
+                    title: "7. الأمان والاحتفاظ بالبيانات وحذفها",
+                    content: "تُرسَل بياناتك عبر اتصالات مشفّرة، وهي محمية بقواعد وصول بحيث لا يستطيع أحد غيرك تعديلها. نحتفظ ببياناتك ما دام حسابك موجودًا، ولا يُحتفظ إلا بآخر 7 نسخ احتياطية. يمكنك حذف حسابك في أي وقت من داخل التطبيق (حسابي > منطقة الخطر > حذف الحساب) أو بالطريقة الموضّحة في myanimedex.com/delete-account. يؤدي ذلك إلى حذف حسابك وقائمتك ومراجعاتك ونسخك الاحتياطية وسائر محتواك من قاعدة بياناتنا نهائيًا. ولإزالة ملف صورة ملفك الشخصي أو بيانات التحليلات الخاصة بك أيضًا، راسلنا عبر البريد الإلكتروني وسنحذفها.",
+                },
+                children: {
+                    title: "8. الأطفال",
+                    content: "MyAnimeDex غير موجّه للأطفال دون سن 13 عامًا، ولا نجمع بياناتهم الشخصية عن علم. إذا كنت تعتقد أن طفلًا قدّم لنا بيانات شخصية، فتواصل معنا وسنحذفها.",
+                },
+                rights: {
+                    title: "9. حقوقك",
+                    content: "بحسب مكان إقامتك (على سبيل المثال بموجب GDPR أو KVKK)، يمكنك أن تطلب منا الوصول إلى بياناتك أو تصحيحها أو تصديرها أو حذفها، أو الاعتراض على طريقة معالجتنا لها. قد يعالج مزوّدو الخدمات لدينا البيانات خارج بلدك، بما في ذلك في الاتحاد الأوروبي والولايات المتحدة.",
+                },
+                contact: {
+                    title: "10. التواصل والتغييرات",
+                    content: "للأسئلة أو الطلبات، راسلنا على support@myanimedex.com. عند تغيير هذه السياسة، نحدّث التاريخ في أعلى هذه الصفحة.",
+                },
+            },
         },
         help: {
             title: 'المساعدة والدعم',
@@ -3252,6 +3526,7 @@ export const translations = {
             leaveList: 'مغادرة القائمة',
             confirmLeave: 'هل أنت متأكد أنك تريد مغادرة هذه القائمة؟',
         },
+        share: {"list": "شاهد قائمة الأنمي الخاصة بي “%{title}” على MyAnimeDex", "anime": "شاهد %{title} على MyAnimeDex", "arena": "%{name} فاز ببطولة ساحة الأنمي الخاصة بي!", "button": "مشاركة", "more": "…و%{count} أخرى"},
         lists: {
             by: 'بواسطة',
             items: 'عنصر',
@@ -3297,6 +3572,7 @@ export const translations = {
                 broadcastTime: 'شاهد وقت البث الدقيق والعد التنازلي المباشر لكل أنمي. لا تفوّت أي حلقة!',
                 dayTabs: 'تبديل بين الأيام لرؤية جدول الأنمي لأي يوم من أيام الأسبوع.',
                 favoritesToggle: 'قم بتصفية الجدول لعرض الأنمي المفضل لديك فقط. اعثر بسرعة على ما يهمك!',
+                addToList: "أضف هذا الأنمي إلى قائمتك لتتابع الحلقات وتتلقى تذكيرات بالحلقات الجديدة.",
                 episodeControls: 'استخدم زري - و + لتتبع تقدم الحلقات. يتم تحديث العداد فورًا!',
                 addListButton: 'اضغط على + لإنشاء قائمة أنمي مخصصة جديدة.',
                 tabFilter: 'التبديل بين قوائمك والقوائم المشاركة معك.',
@@ -3304,11 +3580,14 @@ export const translations = {
         }
     },
     es: {
+        recap: {"bannerTitle":"Tu %{year} en anime","bannerSub":"Mira tu año y compártelo","preparing":"Preparando tu resumen…","loadError":"No se pudo cargar tu resumen. Revisa tu conexión e inténtalo de nuevo.","tapHint":"Toca para continuar","introTitle":"Tu año\nen anime","introSub":"Repasemos los animes que marcaron tu año.","countTitle":"Este año viste","watchedLabel":"animes","busiestMonth":"%{month} fue tu mes más activo.","timeTitle":"Tiempo bien invertido","episodesLabel":"episodios","hoursLine":"≈ %{hours} horas de anime","daysLine":"¡Eso son unos %{days} días seguidos!","estimateNote":"Estimado a partir de tu lista","genresTitle":"Tus géneros favoritos","animeCount":"%{count} animes","studioTitle":"Tu estudio del año","studioLine":"%{count} de los animes que viste son suyos.","firstTitle":"Donde todo empezó","firstSub":"El primer anime que añadiste este año.","topRatedTitle":"Tu mejor valorado","arenaTitle":"Tu campeón de la Arena","arenaLine":"Coronado %{wins}× en %{played} batallas de la Arena.","summaryTitle":"Mi %{year} en anime","statWatched":"Animes","statEpisodes":"Episodios","statHours":"Horas","topGenres":"Géneros top","statStudio":"Estudio","statTopRated":"Mejor valorado","statFirst":"Primero del año","share":"Compartir mi resumen","shareText":"Mi %{year} en anime: %{watched} animes, %{episodes} episodios. #MyAnimeDex","tooSmallTitle":"A tu resumen le faltan algunos animes","tooSmallBody":"Añade a tu lista al menos %{count} animes que viste en %{year} para desbloquear tu resumen.","tooSmallCta":"Buscar anime","firstAddedOn":"Añadido el %{date}","getYours":"Consigue el tuyo en","tileCompleted":"completados","tileAdded":"añadidos","tileFavorites":"favoritos"},
         pulse: { title: 'Comunidad', watching: '{user} empezó a ver {anime}', completed: '{user} completó {anime}' },
         discover: {"title": "Descubrir", "loading": "Analizando tus gustos…", "error": "No se pudieron cargar las recomendaciones. Revisa tu conexión e inténtalo de nuevo.", "retry": "Reintentar", "tasteTitle": "Tus gustos", "tasteBasedOn": "Basado en %{count} anime de tu lista", "tasteBasedOnPicks": "Basado en los géneros que elegiste", "tasteThemes": "Temas que disfrutas", "editGenres": "Ajustar con géneros", "addGenres": "Añadir géneros favoritos", "pickTitle": "¿Qué te gusta ver?", "pickSubtitle": "Elige hasta 5 géneros y prepararemos la lista para ti.", "pickSave": "Ver mis recomendaciones", "pickApply": "Aplicar", "pickClear": "Borrar", "pickHint": "Consejo: añade anime a tu lista y las recomendaciones serán aún mejores.", "popularHeader": "Populares para empezar", "forYouHeader": "Elegidos para ti", "continueTitle": "Continúa la historia", "continueSub": "Siguientes temporadas de anime que viste", "sequelTo": "Secuela de %{title}", "comingSoon": "Pronto", "match": "%{percent}% afinidad", "episodes": "%{count} ep.", "planToWatch": "Ver después", "saved": "Añadido", "notInterested": "No me interesa", "saveError": "No se pudo añadir a tu lista. Inténtalo de nuevo.", "hiddenCount": "%{count} ocultos", "restoreHidden": "Mostrar de nuevo", "showMore": "Ver más", "empty": "Aún no hay recomendaciones. ¡Añade anime a tu lista!", "emptyFilter": "No hay nada con este filtro. Prueba otro.", "tipTitle": "Cómo funciona Descubrir", "tipContent": "Las recomendaciones aprenden de los anime que completas o ves, de tus reseñas (5★ cuenta más, 1–2★ baja los parecidos) y de los géneros que eliges. Lo que recomiendan los fans de tus anime aparece primero. \"No me interesa\" oculta un título.", "filters": {"all": "Todos", "airing": "En emisión", "movie": "Películas", "short": "Cortos", "gems": "Joyas ocultas", "new": "Nuevos"}, "reasons": {"because": "Porque te gustó %{title}", "becauseMore": "Porque te gustó %{title} y %{count} más", "themes": "Temas que disfrutas: %{tags}", "genres": "Encaja con tu gusto por %{genres}", "gem": "Joya oculta: muy valorada, poco conocida", "trending": "En tendencia ahora", "topRated": "Uno de los anime mejor valorados"}, "formats": {"TV": "TV", "TV_SHORT": "TV corta", "MOVIE": "Película", "ONA": "ONA"}, "genres": {"action": "Acción", "adventure": "Aventura", "comedy": "Comedia", "drama": "Drama", "fantasy": "Fantasía", "romance": "Romance", "sliceOfLife": "Recuentos de la vida", "sciFi": "Ciencia ficción", "mystery": "Misterio", "psychological": "Psicológico", "thriller": "Suspenso", "horror": "Terror", "supernatural": "Sobrenatural", "sports": "Deportes", "mecha": "Mecha", "music": "Música", "mahouShoujo": "Chica mágica", "ecchi": "Ecchi"}},
-        guest: { reason_default: 'Inicia sesión para continuar', reason_favorite: 'Inicia sesión para añadir a favoritos', reason_list: 'Inicia sesión para añadir a tu lista', reason_custom_list: 'Inicia sesión para guardar en tus listas', reason_review: 'Inicia sesión para escribir una reseña', reason_arena: 'Inicia sesión para guardar tu resultado de la Arena', reason_profile: 'Inicia sesión para ver tu perfil', reason_lists: 'Inicia sesión para ver tus listas', reason_recommendations: 'Inicia sesión para recibir recomendaciones personales', reason_calendar: "Inicia sesión para seguir los horarios de tus favoritos y recibir recordatorios de episodios", sign_in: 'Iniciar sesión', favorites_empty: 'Inicia sesión para reunir tus animes favoritos.', watching_empty: 'Inicia sesión para seguir los episodios que ves.', save_score: 'Guardar resultado', score_saved: 'Resultado guardado' },
+        ads: { label: "Anuncio", privacyOptions: "Opciones de privacidad de anuncios" },
+        onboarding: { airingTitle: "En emisión: toca lo que estás viendo", popularTitle: "Popular: toca lo que ya has visto", title: "¿Qué animes has visto?", subtitle: "Elige al menos %{count} y empezaremos tu lista con ellos.", skip: "Omitir", continue: "Continuar (%{count})", pickMore: "Elige %{count} más", loadError: "No se pudieron cargar los animes. Puedes omitir y añadirlos después." },
+        guest: { reason_guest_list: "Crea una cuenta gratis para guardar tu lista", list_banner: "Guarda tu lista y úsala en cualquier dispositivo. Inicia sesión gratis.", list_prompt_title: "No pierdas tu lista", list_prompt_message: "Tu lista solo está en este dispositivo. Crea una cuenta gratis para respaldarla y usarla en cualquier dispositivo.", list_prompt_signup: "Crear cuenta", list_prompt_later: "Más tarde", reason_default: 'Inicia sesión para continuar', reason_favorite: 'Inicia sesión para añadir a favoritos', reason_list: 'Inicia sesión para añadir a tu lista', reason_custom_list: 'Inicia sesión para guardar en tus listas', reason_review: 'Inicia sesión para escribir una reseña', reason_arena: 'Inicia sesión para guardar tu resultado de la Arena', reason_profile: 'Inicia sesión para ver tu perfil', reason_lists: 'Inicia sesión para ver tus listas', reason_recommendations: 'Inicia sesión para recibir recomendaciones personales', reason_calendar: "Inicia sesión para seguir los horarios de tus favoritos y recibir recordatorios de episodios", sign_in: 'Iniciar sesión', favorites_empty: 'Inicia sesión para reunir tus animes favoritos.', watching_empty: 'Inicia sesión para seguir los episodios que ves.', save_score: 'Guardar resultado', score_saved: 'Resultado guardado' },
         watchingTab: { noResults: 'No se encontraron resultados', emptyTitle: 'No estás viendo nada', emptyDesc: 'Empieza a ver un anime para seguir tu progreso aquí.' },
-        arena: { title: 'Anime Arena', choose_category: 'Elegir Categoría', choose_size: 'Elegir Tamaño', start_button: '¡Comenzar Batalla!', your_winner: '¡TU GANADOR!', share: 'Compartir Resultado', go_home: 'Inicio', game: 'Arena', result: 'Resultado', round: 'Ronda', match: 'Duelo', go_back: 'Volver', my_champion: '¡{name} es mi campeón!', final: 'GRAN FINAL', semi_final: 'SEMIFINAL', quarter_final: 'CUARTOS DE FINAL', cat_all_time: 'TODOS LOS TIEMPOS', cat_movie: 'MEJORES PELÍCULAS', cat_shounen: 'SHOUNEN', cat_action: 'ACCIÓN Y PELEAS', cat_isekai: 'ISEKAI', cat_romance: 'ROMANCE', cat_comedy: 'COMEDIA', cat_horror: 'TERROR Y SUSPENSO', cat_drama: 'DRAMA', cat_seinen: 'SEINEN Y OSCURO', cat_worst_sequels: 'PEORES SECUELAS', cat_waifu: 'WAIFU', cat_husbando: 'HUSBANDO', cat_best_opening: 'MEJOR OPENING', cat_best_villain: 'MEJOR VILLANO', cat_strongest: 'PERSONAJE MÁS FUERTE', cat_saddest: 'ME HIZO LLORAR', cat_hidden_gems: 'JOYAS OCULTAS', cat_mascot: 'MASCOTA MÁS TIERNA', cat_sports: 'DEPORTES', total_played: 'Total jugado', your_history: 'Tus resultados', community_winners: 'Favoritos de la comunidad', rate_quiz: 'Califica este quiz', play_again: 'Jugar de nuevo', people_played: '{count} jugaron', no_results_yet: 'Sin resultados aún. ¡Juega tu primer quiz!', login_to_save: 'Inicia sesión para guardar resultados', view_all: 'Ver todo', quizzes: 'quizzes', recent: 'Recientes', top_winner: 'Más ganador', hero_tag: '🔥 DUELO DEFINITIVO DE ANIME', hero_title_1: 'CORONA A TU', hero_title_2: 'CAMPEÓN', hero_desc: 'Dos leyendas se enfrentan. ¡Vota en el torneo y corona al anime definitivo!', categories_count: '20 Categorías', tournament_mode: 'Modo Torneo', contenders_badge: '+1.000 Rivales', quit_title: 'Salir de la Batalla', quit_confirm: '¿Estás seguro de que deseas salir? Se perderá tu progreso.', quit_button: 'Salir', size_quick: 'Rápido', size_classic: 'Clásico', size_epic: 'Épico', matches_count: '{count} duelos', from_contenders: 'Elegido entre {count} rivales', tap_to_pick: 'Toca tu favorito', champion_label: 'CAMPEÓN', loading_contestants: 'Cargando rivales...', new_badge: 'NUEVO', home_banner_sub: 'Elige en duelos y corona a tu campeón' },
+        arena: { title: 'Anime Arena', choose_category: 'Elegir Categoría', choose_size: 'Elegir Tamaño', start_button: '¡Comenzar Batalla!', your_winner: '¡TU GANADOR!', share: 'Compartir Resultado', go_home: 'Inicio', game: 'Arena', result: 'Resultado', round: 'Ronda', match: 'Duelo', go_back: 'Volver', my_champion: '¡{name} es mi campeón!', final: 'GRAN FINAL', semi_final: 'SEMIFINAL', quarter_final: 'CUARTOS DE FINAL', cat_all_time: 'TODOS LOS TIEMPOS', cat_movie: 'MEJORES PELÍCULAS', cat_shounen: 'SHOUNEN', cat_action: 'ACCIÓN Y PELEAS', cat_isekai: 'ISEKAI', cat_romance: 'ROMANCE', cat_comedy: 'COMEDIA', cat_horror: 'TERROR Y SUSPENSO', cat_drama: 'DRAMA', cat_seinen: 'SEINEN Y OSCURO', cat_worst_sequels: 'PEORES SECUELAS', cat_waifu: 'WAIFU', cat_husbando: 'HUSBANDO', cat_best_opening: 'MEJOR OPENING', cat_best_villain: 'MEJOR VILLANO', cat_strongest: 'PERSONAJE MÁS FUERTE', cat_saddest: 'ME HIZO LLORAR', cat_hidden_gems: 'JOYAS OCULTAS', cat_mascot: 'MASCOTA MÁS TIERNA', cat_sports: 'DEPORTES', total_played: 'Total jugado', your_history: 'Tus resultados', community_winners: 'Favoritos de la comunidad', rate_quiz: 'Califica este quiz', play_again: 'Jugar de nuevo', people_played: '{count} jugaron', no_results_yet: 'Sin resultados aún. ¡Juega tu primer quiz!', login_to_save: 'Inicia sesión para guardar resultados', view_all: 'Ver todo', quizzes: 'quizzes', recent: 'Recientes', top_winner: 'Más ganador', hero_tag: '🔥 DUELO DEFINITIVO DE ANIME', hero_title_1: 'CORONA A TU', hero_title_2: 'CAMPEÓN', hero_desc: 'Dos leyendas se enfrentan. ¡Vota en el torneo y corona al anime definitivo!', categories_count: '{count} Categorías', tournament_mode: 'Modo Torneo', contenders_badge: '+1.000 Rivales', quit_title: 'Salir de la Batalla', quit_confirm: '¿Estás seguro de que deseas salir? Se perderá tu progreso.', quit_button: 'Salir', size_quick: 'Rápido', size_classic: 'Clásico', size_epic: 'Épico', matches_count: '{count} duelos', from_contenders: 'Elegido entre {count} rivales', tap_to_pick: 'Toca tu favorito', champion_label: 'CAMPEÓN', loading_contestants: 'Cargando rivales...', new_badge: 'NUEVO', home_banner_sub: 'Elige en duelos y corona a tu campeón' },
         common: {
             close: "Cerrar",
             loading: 'Cargando...',
@@ -3538,6 +3817,11 @@ export const translations = {
             showLess: "Ocultar los menos populares",
             inYourList: "En tu lista",
             remindersLabel: "Recordatorios de episodios",
+            reminderPromptTitle: "No te pierdas los nuevos episodios",
+            reminderPromptBody: "¿Quieres una notificación cuando salgan nuevos episodios de los animes de tu lista?",
+            reminderPromptBodyAiring: "%{title} está en emisión. ¿Quieres una notificación con cada nuevo episodio?",
+            reminderPromptYes: "Sí, avísame",
+            reminderPromptNo: "Ahora no",
             remindersOnTitle: "Recordatorios activados",
             remindersOnBody: "Te avisaremos cuando se emitan nuevos episodios de tus favoritos.",
             remindersOffTitle: "Recordatorios desactivados",
@@ -3688,8 +3972,20 @@ export const translations = {
             retry: 'Reintentar',
         },
         offline: {
-            title: 'Sin Conexión a Internet',
-            message: 'Algunas funciones pueden no estar disponibles.',
+            title: "Sin conexión",
+            savedData: "Mostrando datos guardados",
+            pending: { one: "1 cambio se sincronizará", other: "{{count}} cambios se sincronizarán" },
+            details: "Tus listas y los anime que ya abriste funcionan sin conexión. La búsqueda, la Arena y compartir necesitan conexión.",
+            backOnline: "Conexión restablecida",
+            synced: { one: "1 cambio sincronizado", other: "{{count}} cambios sincronizados" },
+            syncFailed: { one: "No se pudo guardar 1 cambio", other: "No se pudieron guardar {{count}} cambios" },
+            needsConnection: "Esto necesita conexión a internet.",
+            detailUnavailable: "Este anime aún no está guardado para usar sin conexión. Se cargará cuando vuelvas a estar en línea.",
+            searchUnavailable: "La búsqueda necesita conexión a internet. Tus listas funcionan sin conexión.",
+            updateFailed: "No se pudo guardar tu cambio. Inténtalo de nuevo.",
+            loadFailed: "No se pudo cargar. Inténtalo de nuevo.",
+            retry: "Reintentar",
+            goBack: "Volver",
         },
         terms: {
             title: 'Términos de Servicio',
@@ -3716,27 +4012,51 @@ export const translations = {
             }
         },
         privacy: {
-            title: 'Política de Privacidad',
-            lastUpdated: "Última actualización: 22 de diciembre de 2025",
-            intro: "Esta Política de Privacidad describe nuestras políticas y procedimientos sobre la recopilación, el uso y la divulgación de tu información cuando usas el Servicio.",
+            title: "Política de privacidad",
+            lastUpdated: "Última actualización: 25 de octubre de 2026",
+            intro: "MyAnimeDex (\"nosotros\") es una app para hacer seguimiento de anime. Esta política explica qué datos recopilamos cuando usas la app y el sitio web de MyAnimeDex, por qué los recopilamos, con quién los compartimos y qué opciones tienes.",
             sections: {
                 collection: {
-                    title: "1. Recopilación y uso de tus datos personales",
-                    content: "Al usar nuestro Servicio, podemos pedirte que nos proporciones cierta información de identificación personal que puede usarse para contactarte o identificarte."
+                    title: "1. Datos que recopilamos",
+                    content: "• Datos de la cuenta: tu dirección de correo electrónico, tu nombre de usuario y, si la añades, tu foto de perfil. Si inicias sesión con Google o Apple, recibimos la dirección de correo electrónico que nos comparten (Apple puede darnos una dirección de reenvío privada).\n• Tu contenido: tu lista de anime, estados, progreso de episodios, favoritos, puntuaciones, reseñas, listas personalizadas, etiquetas y notas, resultados de la Arena, votos en encuestas y las valoraciones que das sobre las recomendaciones. Si eres miembro Premium, se guardan copias de tu lista como copias de seguridad.\n• Datos de uso: qué pantallas y funciones usas, la versión de la app, el modelo del dispositivo, el sistema operativo y el idioma. Estos datos se vinculan a un identificador aleatorio y, después de que inicias sesión, al ID de tu cuenta. Nunca incluyen tu dirección de correo electrónico ni los textos que escribes.\n• Datos publicitarios: cuando se muestran anuncios, Google AdMob recopila el identificador publicitario de tu dispositivo, tu dirección IP (usada para determinar una ubicación aproximada) y cómo interactúas con los anuncios.\n• Datos de compra: si te suscribes a Premium, recibimos el estado de tu suscripción y tu historial de compras del App Store o Google Play a través de RevenueCat. Nunca vemos los datos de tu tarjeta de pago.\nPuedes explorar la app sin una cuenta. En el caso de los invitados, solo se aplican los datos de uso y publicitarios descritos arriba.",
                 },
                 usage: {
-                    title: "2. Uso de tus datos personales",
-                    content: "La Compañía puede usar los Datos Personales para los siguientes fines: proporcionar y mantener nuestro Servicio, gestionar tu Cuenta y contactarte."
+                    title: "2. Cómo usamos tus datos",
+                    content: "Usamos tus datos para crear y gestionar tu cuenta, guardar tu lista y sincronizarla entre tus dispositivos, mostrar tu perfil y tus reseñas a otros usuarios, enviarte los recordatorios de episodios que actives, ofrecer las funciones Premium y las copias de seguridad, entender cómo se usa la app para poder corregir problemas y mejorarla, y mostrar anuncios en la versión gratuita. No vendemos tus datos personales.",
                 },
-                security: {
-                    title: "3. Seguridad de tus datos personales",
-                    content: "La seguridad de tus Datos Personales es importante para nosotros, pero recuerda que ningún método de transmisión por Internet ni de almacenamiento electrónico es 100% seguro."
+                thirdParty: {
+                    title: "3. Servicios con los que trabajamos",
+                    content: "• Supabase: base de datos, inicio de sesión y almacenamiento de archivos.\n• AniList: información de anime. Si importas tu lista desde AniList, tu nombre de usuario público de AniList se envía a AniList.\n• Google AdMob: anuncios.\n• RevenueCat: suscripciones Premium.\n• PostHog (servidores en la UE): analítica de producto.\n• Google Sign-In y Sign in with Apple: inicio de sesión.\n• Google Translate: traducción de sinopsis de anime. Solo se envía el texto de la sinopsis.\nCada uno de estos servicios trata los datos según su propia política de privacidad.",
                 },
-                deletion: {
-                    title: "5. Eliminación de la cuenta",
-                    content: "Tienes derecho a solicitar la eliminación de tu cuenta y de los datos asociados. Puedes eliminar tu cuenta directamente en la app desde Perfil > Zona de peligro. Esta acción es permanente."
-                }
-            }
+                ads: {
+                    title: "4. Anuncios y seguimiento",
+                    content: "La versión gratuita muestra anuncios de Google AdMob. En iPhone y iPad te pedimos permiso antes de usar tu identificador publicitario; si lo rechazas, solo se muestran anuncios no personalizados. En Android puedes restablecer o eliminar tu ID de publicidad en los ajustes de tu dispositivo. Los miembros Premium no ven anuncios.",
+                },
+                device: {
+                    title: "5. Permisos en tu dispositivo",
+                    content: "• Notificaciones: los recordatorios de episodios y de la prueba gratis se programan en tu dispositivo y solo se envían si permites las notificaciones.\n• Calendario: solo cuando tocas \"Añadir al calendario\" añadimos los horarios de emisión al calendario de tu teléfono. No leemos ni subimos los eventos de tu calendario.\n• Cámara y fotos: solo se usan para hacer o elegir una foto de perfil.\nPuedes desactivar estos permisos en cualquier momento en los ajustes de tu dispositivo.",
+                },
+                public: {
+                    title: "6. Qué pueden ver otros usuarios",
+                    content: "Tu nombre de usuario, tu foto de perfil, tu nivel, la vitrina de tu perfil (como tu Top 10 y tu tarjeta de estadísticas, si la activas), tus reseñas, las listas que compartes y tu actividad de visionado en la sección Comunidad son visibles para otros usuarios. Tu dirección de correo electrónico, tus notas, tus etiquetas y tus copias de seguridad son privados.",
+                },
+                retention: {
+                    title: "7. Seguridad, conservación y eliminación",
+                    content: "Tus datos se envían mediante conexiones cifradas y están protegidos por reglas de acceso para que solo tú puedas modificarlos. Conservamos tus datos mientras exista tu cuenta, y solo se guardan las últimas 7 copias de seguridad. Puedes eliminar tu cuenta en cualquier momento desde la app (Perfil > Zona de Peligro > Eliminar Cuenta) o como se explica en myanimedex.com/delete-account. Esto elimina de forma permanente de nuestra base de datos tu cuenta, tu lista, tus reseñas, tus copias de seguridad y el resto de tu contenido. Para eliminar también el archivo de tu foto de perfil o tus datos de analítica, escríbenos un correo electrónico y los eliminaremos.",
+                },
+                children: {
+                    title: "8. Menores",
+                    content: "MyAnimeDex no está dirigida a menores de 13 años y no recopilamos sus datos personales a sabiendas. Si crees que un menor nos ha proporcionado datos personales, contáctanos y los eliminaremos.",
+                },
+                rights: {
+                    title: "9. Tus derechos",
+                    content: "Según dónde vivas (por ejemplo, en virtud del GDPR o la KVKK), puedes pedirnos acceder a tus datos, corregirlos, exportarlos o eliminarlos, u oponerte a la forma en que los tratamos. Nuestros proveedores de servicios pueden tratar datos fuera de tu país, incluso en la UE y en Estados Unidos.",
+                },
+                contact: {
+                    title: "10. Contacto y cambios",
+                    content: "Si tienes preguntas o solicitudes, escribe a support@myanimedex.com. Cuando cambiemos esta política, actualizaremos la fecha que aparece al principio de esta página.",
+                },
+            },
         },
         help: {
             title: 'Ayuda y Soporte',
@@ -3802,6 +4122,7 @@ export const translations = {
             leaveList: 'Abandonar Lista',
             confirmLeave: '¿Estás seguro de que quieres abandonar esta lista?',
         },
+        share: {"list": "Mira mi lista de anime “%{title}” en MyAnimeDex", "anime": "Mira %{title} en MyAnimeDex", "arena": "¡%{name} ganó mi Arena Anime!", "button": "Compartir", "more": "…y %{count} más"},
         lists: {
             by: 'por',
             items: 'elementos',
@@ -3847,6 +4168,7 @@ export const translations = {
                 broadcastTime: 'Consulta la hora exacta de emisión y la cuenta regresiva en vivo de cada anime. ¡No te pierdas ningún episodio!',
                 dayTabs: 'Cambia entre días para ver el horario de anime de cualquier día de la semana.',
                 favoritesToggle: 'Filtra el horario para mostrar solo tus anime favoritos. ¡Encuentra rápidamente lo que te interesa!',
+                addToList: "Añade este anime a tu lista para seguir los episodios y recibir avisos de nuevos episodios.",
                 episodeControls: 'Usa los botones - y + para seguir el progreso de los episodios. ¡El conteo se actualiza al instante!',
                 addListButton: 'Toca + para crear una nueva lista de anime personalizada.',
                 tabFilter: 'Cambia entre tus propias listas y las listas compartidas contigo.',
@@ -3854,11 +4176,14 @@ export const translations = {
         }
     },
     pt: {
+        recap: {"bannerTitle":"Seu %{year} em anime","bannerSub":"Veja seu ano e compartilhe","preparing":"Preparando sua retrospectiva…","loadError":"Não foi possível carregar sua retrospectiva. Verifique sua conexão e tente novamente.","tapHint":"Toque para continuar","introTitle":"Seu ano\nem anime","introSub":"Vamos relembrar os animes que marcaram o seu ano.","countTitle":"Este ano você assistiu","watchedLabel":"animes","busiestMonth":"%{month} foi seu mês mais ativo.","timeTitle":"Tempo bem gasto","episodesLabel":"episódios","hoursLine":"≈ %{hours} horas de anime","daysLine":"Isso dá uns %{days} dias inteiros sem parar!","estimateNote":"Estimativa com base na sua lista","genresTitle":"Seus gêneros favoritos","animeCount":"%{count} animes","studioTitle":"Seu estúdio do ano","studioLine":"%{count} dos animes que você assistiu são deles.","firstTitle":"Onde tudo começou","firstSub":"O primeiro anime que você adicionou este ano.","topRatedTitle":"Sua maior nota","arenaTitle":"Seu campeão da Arena","arenaLine":"Coroado %{wins}× em %{played} batalhas da Arena.","summaryTitle":"Meu %{year} em anime","statWatched":"Animes","statEpisodes":"Episódios","statHours":"Horas","topGenres":"Gêneros top","statStudio":"Estúdio","statTopRated":"Maior nota","statFirst":"Primeiro do ano","share":"Compartilhar retrospectiva","shareText":"Meu %{year} em anime: %{watched} animes, %{episodes} episódios. #MyAnimeDex","tooSmallTitle":"Sua retrospectiva precisa de mais alguns animes","tooSmallBody":"Adicione à sua lista pelo menos %{count} animes que você assistiu em %{year} para liberar sua retrospectiva.","tooSmallCta":"Encontrar animes","firstAddedOn":"Adicionado em %{date}","getYours":"Pegue o seu em","tileCompleted":"concluídos","tileAdded":"adicionados","tileFavorites":"favoritos"},
         pulse: { title: 'Comunidade', watching: '{user} começou a assistir {anime}', completed: '{user} completou {anime}' },
         discover: {"title": "Descobrir", "loading": "Analisando seu gosto…", "error": "Não foi possível carregar as recomendações. Verifique sua conexão e tente novamente.", "retry": "Tentar novamente", "tasteTitle": "Seu gosto", "tasteBasedOn": "Com base em %{count} animes da sua lista", "tasteBasedOnPicks": "Com base nos gêneros que você escolheu", "tasteThemes": "Temas que você curte", "editGenres": "Ajustar por gêneros", "addGenres": "Adicionar gêneros favoritos", "pickTitle": "O que você gosta de assistir?", "pickSubtitle": "Escolha até 5 gêneros e montamos a lista para você.", "pickSave": "Ver minhas sugestões", "pickApply": "Aplicar", "pickClear": "Limpar", "pickHint": "Dica: adicione animes à sua lista e as recomendações ficam ainda melhores.", "popularHeader": "Populares para começar", "forYouHeader": "Escolhidos para você", "continueTitle": "Continue a história", "continueSub": "Próximas temporadas de animes que você assistiu", "sequelTo": "Continuação de %{title}", "comingSoon": "Em breve", "match": "%{percent}% de afinidade", "episodes": "%{count} ep.", "planToWatch": "Quero assistir", "saved": "Adicionado", "notInterested": "Não tenho interesse", "saveError": "Não foi possível adicionar à sua lista. Tente novamente.", "hiddenCount": "%{count} ocultos", "restoreHidden": "Mostrar de novo", "showMore": "Ver mais", "empty": "Ainda não há recomendações. Adicione animes à sua lista!", "emptyFilter": "Nada neste filtro. Tente outro.", "tipTitle": "Como o Descobrir funciona", "tipContent": "As recomendações aprendem com os animes que você concluiu ou está assistindo, com suas avaliações (5★ pesa mais, 1–2★ rebaixa os parecidos) e com os gêneros que você escolhe. O que os fãs dos seus animes recomendam aparece primeiro. \"Não tenho interesse\" oculta um título.", "filters": {"all": "Todos", "airing": "Em exibição", "movie": "Filmes", "short": "Curtos", "gems": "Joias escondidas", "new": "Novos"}, "reasons": {"because": "Porque você gostou de %{title}", "becauseMore": "Porque você gostou de %{title} e mais %{count}", "themes": "Temas que você curte: %{tags}", "genres": "Combina com seu gosto por %{genres}", "gem": "Joia escondida: bem avaliado, pouco conhecido", "trending": "Em alta agora", "topRated": "Um dos animes mais bem avaliados"}, "formats": {"TV": "TV", "TV_SHORT": "TV curta", "MOVIE": "Filme", "ONA": "ONA"}, "genres": {"action": "Ação", "adventure": "Aventura", "comedy": "Comédia", "drama": "Drama", "fantasy": "Fantasia", "romance": "Romance", "sliceOfLife": "Slice of Life", "sciFi": "Ficção científica", "mystery": "Mistério", "psychological": "Psicológico", "thriller": "Suspense", "horror": "Terror", "supernatural": "Sobrenatural", "sports": "Esportes", "mecha": "Mecha", "music": "Música", "mahouShoujo": "Garota mágica", "ecchi": "Ecchi"}},
-        guest: { reason_default: 'Entre para continuar', reason_favorite: 'Entre para adicionar aos favoritos', reason_list: 'Entre para adicionar à sua lista', reason_custom_list: 'Entre para salvar nas suas listas', reason_review: 'Entre para escrever uma avaliação', reason_arena: 'Entre para salvar seu resultado da Arena', reason_profile: 'Entre para ver seu perfil', reason_lists: 'Entre para ver suas listas', reason_recommendations: 'Entre para receber recomendações pessoais', reason_calendar: "Entre para acompanhar os horários dos seus favoritos e receber lembretes de episódios", sign_in: 'Entrar', favorites_empty: 'Entre para reunir seus animes favoritos.', watching_empty: 'Entre para acompanhar os episódios que você assiste.', save_score: 'Salvar resultado', score_saved: 'Resultado salvo' },
+        ads: { label: "Anúncio", privacyOptions: "Opções de privacidade de anúncios" },
+        onboarding: { airingTitle: "Em exibição: toque no que você está assistindo", popularTitle: "Populares: toque no que você já assistiu", title: "Quais animes você já assistiu?", subtitle: "Escolha pelo menos %{count} e começamos sua lista com eles.", skip: "Pular", continue: "Continuar (%{count})", pickMore: "Escolha mais %{count}", loadError: "Não foi possível carregar os animes. Você pode pular e adicioná-los depois." },
+        guest: { reason_guest_list: "Crie uma conta grátis para manter sua lista segura", list_banner: "Faça backup da sua lista e use em qualquer dispositivo. Entre de graça.", list_prompt_title: "Não perca sua lista", list_prompt_message: "Sua lista está só neste dispositivo. Crie uma conta grátis para fazer backup e usá-la em qualquer dispositivo.", list_prompt_signup: "Criar conta", list_prompt_later: "Depois", reason_default: 'Entre para continuar', reason_favorite: 'Entre para adicionar aos favoritos', reason_list: 'Entre para adicionar à sua lista', reason_custom_list: 'Entre para salvar nas suas listas', reason_review: 'Entre para escrever uma avaliação', reason_arena: 'Entre para salvar seu resultado da Arena', reason_profile: 'Entre para ver seu perfil', reason_lists: 'Entre para ver suas listas', reason_recommendations: 'Entre para receber recomendações pessoais', reason_calendar: "Entre para acompanhar os horários dos seus favoritos e receber lembretes de episódios", sign_in: 'Entrar', favorites_empty: 'Entre para reunir seus animes favoritos.', watching_empty: 'Entre para acompanhar os episódios que você assiste.', save_score: 'Salvar resultado', score_saved: 'Resultado salvo' },
         watchingTab: { noResults: 'Nenhum resultado encontrado', emptyTitle: 'Nada sendo assistido', emptyDesc: 'Comece a assistir um anime para acompanhar seu progresso aqui.' },
-        arena: { title: 'Anime Arena', choose_category: 'Escolher Categoria', choose_size: 'Escolher Tamanho', start_button: 'Iniciar Batalha!', your_winner: 'SEU VENCEDOR!', share: 'Compartilhar Resultado', go_home: 'Início', game: 'Arena', result: 'Resultado', round: 'Rodada', match: 'Duelo', go_back: 'Voltar', my_champion: '{name} é o meu campeão!', final: 'GRANDE FINAL', semi_final: 'SEMIFINAL', quarter_final: 'QUARTAS DE FINAL', cat_all_time: 'TODOS OS TEMPOS', cat_movie: 'MELHORES FILMES', cat_shounen: 'SHOUNEN', cat_action: 'AÇÃO E LUTAS', cat_isekai: 'ISEKAI', cat_romance: 'ROMANCE', cat_comedy: 'COMÉDIA', cat_horror: 'TERROR E SUSPENSE', cat_drama: 'DRAMA', cat_seinen: 'SEINEN E DARK', cat_worst_sequels: 'PIORES SEQUÊNCIAS', cat_waifu: 'WAIFU', cat_husbando: 'HUSBANDO', cat_best_opening: 'MELHOR ABERTURA', cat_best_villain: 'MELHOR VILÃO', cat_strongest: 'PERSONAGEM MAIS FORTE', cat_saddest: 'ME FEZ CHORAR', cat_hidden_gems: 'JOIAS ESCONDIDAS', cat_mascot: 'MASCOTE MAIS FOFO', cat_sports: 'ESPORTES', total_played: 'Total jogado', your_history: 'Seus resultados', community_winners: 'Favoritos da comunidade', rate_quiz: 'Avalie este quiz', play_again: 'Jogar novamente', people_played: '{count} jogaram', no_results_yet: 'Sem resultados ainda. Jogue seu primeiro quiz!', login_to_save: 'Entre para salvar resultados', view_all: 'Ver tudo', quizzes: 'quizzes', recent: 'Recentes', top_winner: 'Mais vencedor', hero_tag: '🔥 DUELO DEFINITIVO DE ANIME', hero_title_1: 'COROE SEU', hero_title_2: 'CAMPEÃO', hero_desc: 'Duas lendas entram na arena. Vote no torneio e eleja o maior de todos!', categories_count: '20 Categorias', tournament_mode: 'Modo Torneio', contenders_badge: '+1.000 Rivais', quit_title: 'Sair da Batalha', quit_confirm: 'Tem certeza de que deseja sair? Seu progresso será perdido.', quit_button: 'Sair', size_quick: 'Rápido', size_classic: 'Clássico', size_epic: 'Épico', matches_count: '{count} duelos', from_contenders: 'Escolhido entre {count} rivais', tap_to_pick: 'Toque no seu favorito', champion_label: 'CAMPEÃO', loading_contestants: 'Carregando rivais...', new_badge: 'NOVO', home_banner_sub: 'Escolha nos duelos e coroe seu campeão' },
+        arena: { title: 'Anime Arena', choose_category: 'Escolher Categoria', choose_size: 'Escolher Tamanho', start_button: 'Iniciar Batalha!', your_winner: 'SEU VENCEDOR!', share: 'Compartilhar Resultado', go_home: 'Início', game: 'Arena', result: 'Resultado', round: 'Rodada', match: 'Duelo', go_back: 'Voltar', my_champion: '{name} é o meu campeão!', final: 'GRANDE FINAL', semi_final: 'SEMIFINAL', quarter_final: 'QUARTAS DE FINAL', cat_all_time: 'TODOS OS TEMPOS', cat_movie: 'MELHORES FILMES', cat_shounen: 'SHOUNEN', cat_action: 'AÇÃO E LUTAS', cat_isekai: 'ISEKAI', cat_romance: 'ROMANCE', cat_comedy: 'COMÉDIA', cat_horror: 'TERROR E SUSPENSE', cat_drama: 'DRAMA', cat_seinen: 'SEINEN E DARK', cat_worst_sequels: 'PIORES SEQUÊNCIAS', cat_waifu: 'WAIFU', cat_husbando: 'HUSBANDO', cat_best_opening: 'MELHOR ABERTURA', cat_best_villain: 'MELHOR VILÃO', cat_strongest: 'PERSONAGEM MAIS FORTE', cat_saddest: 'ME FEZ CHORAR', cat_hidden_gems: 'JOIAS ESCONDIDAS', cat_mascot: 'MASCOTE MAIS FOFO', cat_sports: 'ESPORTES', total_played: 'Total jogado', your_history: 'Seus resultados', community_winners: 'Favoritos da comunidade', rate_quiz: 'Avalie este quiz', play_again: 'Jogar novamente', people_played: '{count} jogaram', no_results_yet: 'Sem resultados ainda. Jogue seu primeiro quiz!', login_to_save: 'Entre para salvar resultados', view_all: 'Ver tudo', quizzes: 'quizzes', recent: 'Recentes', top_winner: 'Mais vencedor', hero_tag: '🔥 DUELO DEFINITIVO DE ANIME', hero_title_1: 'COROE SEU', hero_title_2: 'CAMPEÃO', hero_desc: 'Duas lendas entram na arena. Vote no torneio e eleja o maior de todos!', categories_count: '{count} Categorias', tournament_mode: 'Modo Torneio', contenders_badge: '+1.000 Rivais', quit_title: 'Sair da Batalha', quit_confirm: 'Tem certeza de que deseja sair? Seu progresso será perdido.', quit_button: 'Sair', size_quick: 'Rápido', size_classic: 'Clássico', size_epic: 'Épico', matches_count: '{count} duelos', from_contenders: 'Escolhido entre {count} rivais', tap_to_pick: 'Toque no seu favorito', champion_label: 'CAMPEÃO', loading_contestants: 'Carregando rivais...', new_badge: 'NOVO', home_banner_sub: 'Escolha nos duelos e coroe seu campeão' },
         common: {
             close: "Fechar",
             loading: 'Carregando...',
@@ -4088,6 +4413,11 @@ export const translations = {
             showLess: "Ocultar os menos populares",
             inYourList: "Na sua lista",
             remindersLabel: "Lembretes de episódios",
+            reminderPromptTitle: "Não perca os novos episódios",
+            reminderPromptBody: "Quer uma notificação quando saírem novos episódios dos animes da sua lista?",
+            reminderPromptBodyAiring: "%{title} está em exibição. Quer uma notificação a cada novo episódio?",
+            reminderPromptYes: "Sim, me avise",
+            reminderPromptNo: "Agora não",
             remindersOnTitle: "Lembretes ativados",
             remindersOnBody: "Avisaremos quando novos episódios dos seus favoritos forem ao ar.",
             remindersOffTitle: "Lembretes desativados",
@@ -4238,8 +4568,20 @@ export const translations = {
             retry: 'Tentar novamente',
         },
         offline: {
-            title: 'Sem Conexão com a Internet',
-            message: 'Alguns recursos podem não estar disponíveis.',
+            title: "Offline",
+            savedData: "Mostrando dados salvos",
+            pending: { one: "1 alteração será sincronizada", other: "{{count}} alterações serão sincronizadas" },
+            details: "Suas listas e os animes que você já abriu funcionam offline. Busca, Arena e compartilhamento precisam de conexão.",
+            backOnline: "Online novamente",
+            synced: { one: "1 alteração sincronizada", other: "{{count}} alterações sincronizadas" },
+            syncFailed: { one: "Não foi possível salvar 1 alteração", other: "Não foi possível salvar {{count}} alterações" },
+            needsConnection: "Isso precisa de conexão com a internet.",
+            detailUnavailable: "Este anime ainda não foi salvo para uso offline. Ele vai carregar quando você voltar a ficar online.",
+            searchUnavailable: "A busca precisa de conexão com a internet. Suas listas funcionam offline.",
+            updateFailed: "Não foi possível salvar sua alteração. Tente novamente.",
+            loadFailed: "Não foi possível carregar. Tente novamente.",
+            retry: "Tentar novamente",
+            goBack: "Voltar",
         },
         terms: {
             title: 'Termos de Serviço',
@@ -4266,27 +4608,51 @@ export const translations = {
             }
         },
         privacy: {
-            title: 'Política de Privacidade',
-            lastUpdated: "Última atualização: 22 de dezembro de 2025",
-            intro: "Esta Política de Privacidade descreve nossas políticas e procedimentos sobre a coleta, o uso e a divulgação das suas informações quando você usa o Serviço.",
+            title: "Política de Privacidade",
+            lastUpdated: "Última atualização: 25 de outubro de 2026",
+            intro: "O MyAnimeDex (\"nós\") é um app para acompanhar animes. Esta política explica quais dados coletamos quando você usa o app e o site do MyAnimeDex, por que os coletamos, com quem os compartilhamos e quais escolhas você tem.",
             sections: {
                 collection: {
-                    title: "1. Coleta e uso dos seus dados pessoais",
-                    content: "Ao usar nosso Serviço, podemos pedir que você nos forneça certas informações de identificação pessoal que podem ser usadas para contatar ou identificar você."
+                    title: "1. Dados que coletamos",
+                    content: "• Dados da conta: seu endereço de e-mail, seu nome de usuário e, se você adicionar, sua foto de perfil. Se você entrar com o Google ou a Apple, recebemos o endereço de e-mail que eles compartilham conosco (a Apple pode nos fornecer um endereço de retransmissão privado).\n• Seu conteúdo: sua lista de animes, status, progresso de episódios, favoritos, pontuações, avaliações, listas personalizadas, tags e notas, resultados da Arena, votos em enquetes e o feedback que você dá sobre as recomendações. Se você for membro Premium, cópias da sua lista são mantidas como backups.\n• Dados de uso: quais telas e recursos você usa, a versão do app, o modelo do dispositivo, o sistema operacional e o idioma. Esses dados são vinculados a um identificador aleatório e, depois que você entra, ao ID da sua conta. Eles nunca incluem seu endereço de e-mail nem os textos que você escreve.\n• Dados de publicidade: quando anúncios são exibidos, o Google AdMob coleta o identificador de publicidade do seu dispositivo, seu endereço IP (usado para estimar sua localização aproximada) e como você interage com os anúncios.\n• Dados de compra: se você assinar o Premium, recebemos o status da sua assinatura e seu histórico de compras da App Store ou do Google Play por meio do RevenueCat. Nunca vemos os dados do seu cartão de pagamento.\nVocê pode navegar pelo app sem uma conta. Para visitantes, valem apenas os dados de uso e de publicidade descritos acima.",
                 },
                 usage: {
-                    title: "2. Uso dos seus dados pessoais",
-                    content: "A Empresa pode usar os Dados Pessoais para os seguintes fins: fornecer e manter nosso Serviço, gerenciar sua Conta e entrar em contato com você."
+                    title: "2. Como usamos seus dados",
+                    content: "Usamos seus dados para criar e manter sua conta, salvar sua lista e sincronizá-la entre seus dispositivos, mostrar seu perfil e suas avaliações a outros usuários, enviar os lembretes de episódios que você ativar, oferecer os recursos Premium e os backups, entender como o app é usado para podermos corrigir problemas e melhorá-lo e exibir anúncios na versão gratuita. Não vendemos seus dados pessoais.",
                 },
-                security: {
-                    title: "3. Segurança dos seus dados pessoais",
-                    content: "A segurança dos seus Dados Pessoais é importante para nós, mas lembre-se de que nenhum método de transmissão pela Internet ou de armazenamento eletrônico é 100% seguro."
+                thirdParty: {
+                    title: "3. Serviços com os quais trabalhamos",
+                    content: "• Supabase: banco de dados, login e armazenamento de arquivos.\n• AniList: informações sobre animes. Se você importar sua lista do AniList, seu nome de usuário público do AniList é enviado ao AniList.\n• Google AdMob: anúncios.\n• RevenueCat: assinaturas Premium.\n• PostHog (servidores na UE): análise de produto.\n• Google Sign-In e Sign in with Apple: login.\n• Google Translate: tradução de sinopses de animes. Apenas o texto da sinopse é enviado.\nCada um desses serviços trata os dados de acordo com sua própria política de privacidade.",
                 },
-                deletion: {
-                    title: "5. Exclusão da conta",
-                    content: "Você tem o direito de solicitar a exclusão da sua conta e dos dados associados. Você pode excluir sua conta diretamente no app em Perfil > Zona de perigo. Esta ação é permanente."
-                }
-            }
+                ads: {
+                    title: "4. Anúncios e rastreamento",
+                    content: "A versão gratuita exibe anúncios do Google AdMob. No iPhone e no iPad, pedimos sua permissão antes de usar seu identificador de publicidade; se você recusar, apenas anúncios não personalizados são exibidos. No Android, você pode redefinir ou excluir seu ID de publicidade nas configurações do dispositivo. Membros Premium não veem anúncios.",
+                },
+                device: {
+                    title: "5. Permissões no seu dispositivo",
+                    content: "• Notificações: os lembretes de episódios e do teste grátis são agendados no seu dispositivo e só são enviados se você permitir notificações.\n• Calendário: só adicionamos os horários de exibição ao calendário do seu celular quando você toca em \"Adicionar ao calendário\". Não lemos nem enviamos os eventos do seu calendário.\n• Câmera e fotos: usadas apenas para tirar ou escolher uma foto de perfil.\nVocê pode desativar essas permissões a qualquer momento nas configurações do seu dispositivo.",
+                },
+                public: {
+                    title: "6. O que outros usuários podem ver",
+                    content: "Seu nome de usuário, sua foto de perfil, seu nível, a vitrine do seu perfil (como seu Top 10 e seu cartão de estatísticas, se você ativar), suas avaliações, as listas que você compartilha e sua atividade de exibição na seção Comunidade ficam visíveis para outros usuários. Seu endereço de e-mail, suas notas, suas tags e seus backups são privados.",
+                },
+                retention: {
+                    title: "7. Segurança, retenção e exclusão",
+                    content: "Seus dados são enviados por conexões criptografadas e protegidos por regras de acesso para que só você possa alterá-los. Mantemos seus dados enquanto sua conta existir, e apenas os 7 backups mais recentes são guardados. Você pode excluir sua conta a qualquer momento no app (Perfil > Zona de Perigo > Excluir Conta) ou conforme explicado em myanimedex.com/delete-account. Isso exclui permanentemente do nosso banco de dados sua conta, sua lista, suas avaliações, seus backups e seus outros conteúdos. Para remover também o arquivo da sua foto de perfil ou seus dados de análise, envie um e-mail para nós e nós os excluiremos.",
+                },
+                children: {
+                    title: "8. Crianças",
+                    content: "O MyAnimeDex não é direcionado a crianças menores de 13 anos, e não coletamos intencionalmente dados pessoais delas. Se você acredita que uma criança nos forneceu dados pessoais, entre em contato conosco e nós os excluiremos.",
+                },
+                rights: {
+                    title: "9. Seus direitos",
+                    content: "Dependendo de onde você mora (por exemplo, nos termos do GDPR ou da KVKK), você pode nos pedir para acessar, corrigir, exportar ou excluir seus dados, ou se opor à forma como os tratamos. Nossos prestadores de serviços podem tratar dados fora do seu país, inclusive na UE e nos Estados Unidos.",
+                },
+                contact: {
+                    title: "10. Contato e alterações",
+                    content: "Para dúvidas ou solicitações, envie um e-mail para support@myanimedex.com. Quando alterarmos esta política, atualizaremos a data no topo desta página.",
+                },
+            },
         },
         help: {
             title: 'Ajuda e Suporte',
@@ -4352,6 +4718,7 @@ export const translations = {
             leaveList: 'Sair da Lista',
             confirmLeave: 'Tem certeza de que deseja sair desta lista?',
         },
+        share: {"list": "Confira minha lista de animes “%{title}” no MyAnimeDex", "anime": "Confira %{title} no MyAnimeDex", "arena": "%{name} venceu minha Arena Anime!", "button": "Compartilhar", "more": "…e mais %{count}"},
         lists: {
             by: 'por',
             items: 'itens',
@@ -4397,6 +4764,7 @@ export const translations = {
                 broadcastTime: 'Veja o horário exato de transmissão e a contagem regressiva ao vivo de cada anime. Não perca nenhum episódio!',
                 dayTabs: 'Alterne entre os dias para ver a programação de anime de qualquer dia da semana.',
                 favoritesToggle: 'Filtre a programação para mostrar apenas seus animes favoritos. Encontre rapidamente o que te interessa!',
+                addToList: "Adicione este anime à sua lista para acompanhar os episódios e receber lembretes de novos.",
                 episodeControls: 'Use os botões - e + para acompanhar o progresso dos episódios. A contagem atualiza instantaneamente!',
                 addListButton: 'Toque em + para criar uma nova lista de anime personalizada.',
                 tabFilter: 'Alterne entre suas listas e listas compartilhadas com você.',
@@ -4404,11 +4772,14 @@ export const translations = {
         }
     },
     id: {
+        recap: {"bannerTitle":"Tahun %{year}-mu dalam Anime","bannerSub":"Lihat tahunmu & bagikan","preparing":"Menyiapkan rekapmu…","loadError":"Rekapmu tidak bisa dimuat. Periksa koneksimu lalu coba lagi.","tapHint":"Ketuk untuk lanjut","introTitle":"Tahunmu\ndalam anime","introSub":"Yuk, kilas balik anime yang mewarnai tahunmu.","countTitle":"Tahun ini kamu menonton","watchedLabel":"anime","busiestMonth":"%{month} adalah bulan tersibukmu.","timeTitle":"Waktu yang berharga","episodesLabel":"episode","hoursLine":"≈ %{hours} jam anime","daysLine":"Itu sekitar %{days} hari penuh tanpa henti!","estimateNote":"Perkiraan dari daftarmu","genresTitle":"Genre teratasmu","animeCount":"%{count} anime","studioTitle":"Studio tahun ini","studioLine":"%{count} anime yang kamu tonton berasal dari studio ini.","firstTitle":"Di sinilah semuanya dimulai","firstSub":"Anime pertama yang kamu tambahkan tahun ini.","topRatedTitle":"Nilai tertinggimu","arenaTitle":"Juara Arena-mu","arenaLine":"Juara %{wins}× dari %{played} pertarungan Arena.","summaryTitle":"Tahun %{year}-ku dalam anime","statWatched":"Anime","statEpisodes":"Episode","statHours":"Jam","topGenres":"Genre teratas","statStudio":"Studio","statTopRated":"Nilai tertinggi","statFirst":"Pertama tahun ini","share":"Bagikan rekapku","shareText":"Tahun %{year}-ku dalam anime: %{watched} anime, %{episodes} episode. #MyAnimeDex","tooSmallTitle":"Rekapmu butuh beberapa anime lagi","tooSmallBody":"Tambahkan minimal %{count} anime yang kamu tonton di %{year} ke daftarmu untuk membuka rekapmu.","tooSmallCta":"Cari anime","firstAddedOn":"Ditambahkan %{date}","getYours":"Dapatkan milikmu di","tileCompleted":"selesai","tileAdded":"ditambahkan","tileFavorites":"favorit"},
         pulse: { title: 'Komunitas', watching: '{user} mulai menonton {anime}', completed: '{user} menyelesaikan {anime}' },
         discover: {"title": "Jelajahi", "loading": "Menganalisis seleramu…", "error": "Rekomendasi gagal dimuat. Periksa koneksimu lalu coba lagi.", "retry": "Coba Lagi", "tasteTitle": "Seleramu", "tasteBasedOn": "Berdasarkan %{count} anime di daftarmu", "tasteBasedOnPicks": "Berdasarkan genre yang kamu pilih", "tasteThemes": "Tema favoritmu", "editGenres": "Sesuaikan dengan genre", "addGenres": "Tambah genre favorit", "pickTitle": "Kamu suka menonton apa?", "pickSubtitle": "Pilih hingga 5 genre dan kami siapkan daftarnya untukmu.", "pickSave": "Tampilkan Rekomendasiku", "pickApply": "Terapkan", "pickClear": "Hapus", "pickHint": "Tips: tambahkan anime ke daftarmu agar rekomendasi makin pintar.", "popularHeader": "Pilihan populer untuk memulai", "forYouHeader": "Dipilih untukmu", "continueTitle": "Lanjutkan Ceritanya", "continueSub": "Musim berikutnya dari anime yang kamu tonton", "sequelTo": "Lanjutan %{title}", "comingSoon": "Segera", "match": "%{percent}% cocok", "episodes": "%{count} ep", "planToWatch": "Akan Ditonton", "saved": "Ditambahkan", "notInterested": "Tidak tertarik", "saveError": "Gagal menambahkan ke daftarmu. Coba lagi.", "hiddenCount": "%{count} disembunyikan", "restoreHidden": "Tampilkan lagi", "showMore": "Lihat Lainnya", "empty": "Belum ada rekomendasi. Tambahkan anime ke daftarmu!", "emptyFilter": "Tidak ada hasil untuk filter ini. Coba yang lain.", "tipTitle": "Cara Kerja Jelajahi", "tipContent": "Rekomendasi belajar dari anime yang kamu selesaikan atau tonton, ulasanmu (5★ paling berpengaruh, 1–2★ menurunkan yang mirip) dan genre yang kamu pilih. Judul yang direkomendasikan penggemar animemu tampil paling atas. \"Tidak tertarik\" menyembunyikan judul.", "filters": {"all": "Semua", "airing": "Tayang", "movie": "Film", "short": "Pendek", "gems": "Permata Tersembunyi", "new": "Baru"}, "reasons": {"because": "Karena kamu suka %{title}", "becauseMore": "Karena kamu suka %{title} dan %{count} lainnya", "themes": "Tema favoritmu: %{tags}", "genres": "Cocok dengan seleramu untuk %{genres}", "gem": "Permata tersembunyi: rating tinggi, kurang dikenal", "trending": "Sedang tren", "topRated": "Salah satu anime dengan rating tertinggi"}, "formats": {"TV": "TV", "TV_SHORT": "TV Pendek", "MOVIE": "Film", "ONA": "ONA"}, "genres": {"action": "Aksi", "adventure": "Petualangan", "comedy": "Komedi", "drama": "Drama", "fantasy": "Fantasi", "romance": "Romansa", "sliceOfLife": "Slice of Life", "sciFi": "Fiksi Ilmiah", "mystery": "Misteri", "psychological": "Psikologis", "thriller": "Thriller", "horror": "Horor", "supernatural": "Supernatural", "sports": "Olahraga", "mecha": "Mecha", "music": "Musik", "mahouShoujo": "Gadis Penyihir", "ecchi": "Ecchi"}},
-        guest: { reason_default: 'Masuk untuk melanjutkan', reason_favorite: 'Masuk untuk menambahkan ke favorit', reason_list: 'Masuk untuk menambahkan ke daftarmu', reason_custom_list: 'Masuk untuk menyimpan ke daftar kustommu', reason_review: 'Masuk untuk menulis ulasan', reason_arena: 'Masuk untuk menyimpan skor Arena', reason_profile: 'Masuk untuk melihat profilmu', reason_lists: 'Masuk untuk melihat daftarmu', reason_recommendations: 'Masuk untuk mendapatkan rekomendasi pribadi', reason_calendar: "Masuk untuk mengikuti jadwal tayang favoritmu dan menerima pengingat episode", sign_in: 'Masuk', favorites_empty: 'Masuk untuk menyimpan anime favoritmu di satu tempat.', watching_empty: 'Masuk untuk melacak episode yang kamu tonton.', save_score: 'Simpan Skor', score_saved: 'Skor tersimpan' },
+        ads: { label: "Iklan", privacyOptions: "Pilihan privasi iklan" },
+        onboarding: { airingTitle: "Sedang tayang: ketuk yang sedang kamu tonton", popularTitle: "Populer: ketuk yang sudah kamu tonton", title: "Anime apa saja yang sudah kamu tonton?", subtitle: "Pilih minimal %{count} dan kami mulai daftarmu dengan itu.", skip: "Lewati", continue: "Lanjut (%{count})", pickMore: "Pilih %{count} lagi", loadError: "Anime gagal dimuat. Kamu bisa melewati dan menambahkannya nanti." },
+        guest: { reason_guest_list: "Buat akun gratis agar daftarmu aman", list_banner: "Cadangkan daftarmu dan pakai di perangkat mana pun. Masuk gratis.", list_prompt_title: "Jangan sampai daftarmu hilang", list_prompt_message: "Daftarmu hanya ada di perangkat ini. Buat akun gratis untuk mencadangkannya dan memakainya di perangkat mana pun.", list_prompt_signup: "Buat akun", list_prompt_later: "Nanti", reason_default: 'Masuk untuk melanjutkan', reason_favorite: 'Masuk untuk menambahkan ke favorit', reason_list: 'Masuk untuk menambahkan ke daftarmu', reason_custom_list: 'Masuk untuk menyimpan ke daftar kustommu', reason_review: 'Masuk untuk menulis ulasan', reason_arena: 'Masuk untuk menyimpan skor Arena', reason_profile: 'Masuk untuk melihat profilmu', reason_lists: 'Masuk untuk melihat daftarmu', reason_recommendations: 'Masuk untuk mendapatkan rekomendasi pribadi', reason_calendar: "Masuk untuk mengikuti jadwal tayang favoritmu dan menerima pengingat episode", sign_in: 'Masuk', favorites_empty: 'Masuk untuk menyimpan anime favoritmu di satu tempat.', watching_empty: 'Masuk untuk melacak episode yang kamu tonton.', save_score: 'Simpan Skor', score_saved: 'Skor tersimpan' },
         watchingTab: { noResults: 'Tidak ada hasil', emptyTitle: 'Belum ada yang ditonton', emptyDesc: 'Mulai tonton anime untuk melacak progresmu di sini.' },
-        arena: { title: 'Arena Anime', choose_category: 'Pilih Kategori', choose_size: 'Pilih Ukuran', start_button: 'Mulai Pertarungan!', your_winner: 'PEMENANGMU!', share: 'Bagikan Hasil', go_home: 'Beranda', game: 'Arena', result: 'Hasil', round: 'Ronde', match: 'Pertandingan', go_back: 'Kembali', my_champion: '{name} adalah juara saya!', final: 'FINAL BESAR', semi_final: 'SEMI FINAL', quarter_final: 'PEREMPAT FINAL', cat_all_time: 'SEPANJANG MASA', cat_movie: 'FILM TERBAIK', cat_shounen: 'SHOUNEN', cat_action: 'AKSI & PERTARUNGAN', cat_isekai: 'ISEKAI', cat_romance: 'ROMANSA', cat_comedy: 'KOMEDI', cat_horror: 'HOROR & TEGANG', cat_drama: 'DRAMA', cat_seinen: 'SEINEN & GELAP', cat_worst_sequels: 'SEKUEL TERBURUK', cat_waifu: 'WAIFU', cat_husbando: 'HUSBANDO', cat_best_opening: 'OPENING TERBAIK', cat_best_villain: 'PENJAHAT TERBAIK', cat_strongest: 'KARAKTER TERKUAT', cat_saddest: 'BIKIN NANGIS', cat_hidden_gems: 'PERMATA TERSEMBUNYI', cat_mascot: 'MASKOT TERIMUT', cat_sports: 'OLAHRAGA', total_played: 'Total dimainkan', your_history: 'Hasil Anda', community_winners: 'Favorit komunitas', rate_quiz: 'Nilai kuis ini', play_again: 'Main lagi', people_played: '{count} bermain', no_results_yet: 'Belum ada hasil. Mainkan kuis pertamamu!', login_to_save: 'Masuk untuk menyimpan hasil', view_all: 'Lihat semua', quizzes: 'kuis', recent: 'Terbaru', top_winner: 'Pemenang teratas', hero_tag: '🔥 PERTARUNGAN ANIME TERBESAR', hero_title_1: 'PILIH JUARA', hero_title_2: 'SEJATIMU', hero_desc: 'Dua legenda bertarung. Berikan suaramu di turnamen dan tentukan yang terkuat!', categories_count: '20 Kategori', tournament_mode: 'Sistem Gugur', contenders_badge: '+1.000 Karakter', quit_title: 'Keluar dari Pertarungan', quit_confirm: 'Apakah Anda yakin ingin keluar? Progres pertarungan akan hilang.', quit_button: 'Keluar', size_quick: 'Cepat', size_classic: 'Klasik', size_epic: 'Epik', matches_count: '{count} pertandingan', from_contenders: 'Dipilih dari {count} kandidat', tap_to_pick: 'Ketuk favoritmu', champion_label: 'JUARA', loading_contestants: 'Memuat kandidat...', new_badge: 'BARU', home_banner_sub: 'Pilih dalam duel, tentukan juaramu' },
+        arena: { title: 'Arena Anime', choose_category: 'Pilih Kategori', choose_size: 'Pilih Ukuran', start_button: 'Mulai Pertarungan!', your_winner: 'PEMENANGMU!', share: 'Bagikan Hasil', go_home: 'Beranda', game: 'Arena', result: 'Hasil', round: 'Ronde', match: 'Pertandingan', go_back: 'Kembali', my_champion: '{name} adalah juara saya!', final: 'FINAL BESAR', semi_final: 'SEMI FINAL', quarter_final: 'PEREMPAT FINAL', cat_all_time: 'SEPANJANG MASA', cat_movie: 'FILM TERBAIK', cat_shounen: 'SHOUNEN', cat_action: 'AKSI & PERTARUNGAN', cat_isekai: 'ISEKAI', cat_romance: 'ROMANSA', cat_comedy: 'KOMEDI', cat_horror: 'HOROR & TEGANG', cat_drama: 'DRAMA', cat_seinen: 'SEINEN & GELAP', cat_worst_sequels: 'SEKUEL TERBURUK', cat_waifu: 'WAIFU', cat_husbando: 'HUSBANDO', cat_best_opening: 'OPENING TERBAIK', cat_best_villain: 'PENJAHAT TERBAIK', cat_strongest: 'KARAKTER TERKUAT', cat_saddest: 'BIKIN NANGIS', cat_hidden_gems: 'PERMATA TERSEMBUNYI', cat_mascot: 'MASKOT TERIMUT', cat_sports: 'OLAHRAGA', total_played: 'Total dimainkan', your_history: 'Hasil Anda', community_winners: 'Favorit komunitas', rate_quiz: 'Nilai kuis ini', play_again: 'Main lagi', people_played: '{count} bermain', no_results_yet: 'Belum ada hasil. Mainkan kuis pertamamu!', login_to_save: 'Masuk untuk menyimpan hasil', view_all: 'Lihat semua', quizzes: 'kuis', recent: 'Terbaru', top_winner: 'Pemenang teratas', hero_tag: '🔥 PERTARUNGAN ANIME TERBESAR', hero_title_1: 'PILIH JUARA', hero_title_2: 'SEJATIMU', hero_desc: 'Dua legenda bertarung. Berikan suaramu di turnamen dan tentukan yang terkuat!', categories_count: '{count} Kategori', tournament_mode: 'Sistem Gugur', contenders_badge: '+1.000 Karakter', quit_title: 'Keluar dari Pertarungan', quit_confirm: 'Apakah Anda yakin ingin keluar? Progres pertarungan akan hilang.', quit_button: 'Keluar', size_quick: 'Cepat', size_classic: 'Klasik', size_epic: 'Epik', matches_count: '{count} pertandingan', from_contenders: 'Dipilih dari {count} kandidat', tap_to_pick: 'Ketuk favoritmu', champion_label: 'JUARA', loading_contestants: 'Memuat kandidat...', new_badge: 'BARU', home_banner_sub: 'Pilih dalam duel, tentukan juaramu' },
         common: {
             close: "Tutup",
             loading: 'Memuat...',
@@ -4638,6 +5009,11 @@ export const translations = {
             showLess: "Sembunyikan yang kurang populer",
             inYourList: "Ada di daftarmu",
             remindersLabel: "Pengingat episode",
+            reminderPromptTitle: "Jangan lewatkan episode baru",
+            reminderPromptBody: "Mau dapat notifikasi saat episode baru dari anime di daftarmu tayang?",
+            reminderPromptBodyAiring: "%{title} sedang tayang. Mau dapat notifikasi setiap episode baru keluar?",
+            reminderPromptYes: "Ya, beri tahu aku",
+            reminderPromptNo: "Nanti saja",
             remindersOnTitle: "Pengingat aktif",
             remindersOnBody: "Kami akan memberi tahu saat episode baru dari favoritmu tayang.",
             remindersOffTitle: "Pengingat nonaktif",
@@ -4788,8 +5164,20 @@ export const translations = {
             retry: 'Coba lagi',
         },
         offline: {
-            title: 'Tidak Ada Koneksi Internet',
-            message: 'Beberapa fitur mungkin tidak tersedia.',
+            title: "Offline",
+            savedData: "Menampilkan data tersimpan",
+            pending: { one: "1 perubahan akan disinkronkan", other: "{{count}} perubahan akan disinkronkan" },
+            details: "Daftar kamu dan anime yang pernah dibuka tetap berfungsi offline. Pencarian, Arena, dan berbagi butuh koneksi.",
+            backOnline: "Kembali online",
+            synced: { one: "1 perubahan disinkronkan", other: "{{count}} perubahan disinkronkan" },
+            syncFailed: { one: "1 perubahan gagal disimpan", other: "{{count}} perubahan gagal disimpan" },
+            needsConnection: "Ini memerlukan koneksi internet.",
+            detailUnavailable: "Anime ini belum disimpan untuk offline. Akan dimuat saat kamu kembali online.",
+            searchUnavailable: "Pencarian memerlukan koneksi internet. Daftar kamu tetap berfungsi offline.",
+            updateFailed: "Perubahan gagal disimpan. Silakan coba lagi.",
+            loadFailed: "Gagal memuat. Silakan coba lagi.",
+            retry: "Coba lagi",
+            goBack: "Kembali",
         },
         terms: {
             title: 'Ketentuan Layanan',
@@ -4816,27 +5204,51 @@ export const translations = {
             }
         },
         privacy: {
-            title: 'Kebijakan Privasi',
-            lastUpdated: "Terakhir Diperbarui: 22 Desember 2025",
-            intro: "Kebijakan Privasi ini menjelaskan kebijakan dan prosedur kami terkait pengumpulan, penggunaan, dan pengungkapan informasi Anda saat Anda menggunakan Layanan.",
+            title: "Kebijakan Privasi",
+            lastUpdated: "Terakhir diperbarui: 25 Oktober 2026",
+            intro: "MyAnimeDex (\"kami\") adalah aplikasi untuk melacak anime. Kebijakan ini menjelaskan data apa yang kami kumpulkan saat Anda menggunakan aplikasi dan situs web MyAnimeDex, mengapa kami mengumpulkannya, dengan siapa kami membagikannya, dan pilihan apa saja yang Anda miliki.",
             sections: {
                 collection: {
-                    title: "1. Pengumpulan dan Penggunaan Data Pribadi Anda",
-                    content: "Saat menggunakan Layanan kami, kami dapat meminta Anda memberikan informasi identitas pribadi tertentu yang dapat digunakan untuk menghubungi atau mengidentifikasi Anda."
+                    title: "1. Data yang kami kumpulkan",
+                    content: "• Data akun: alamat email Anda, nama pengguna Anda, dan foto profil Anda jika Anda menambahkannya. Jika Anda masuk dengan Google atau Apple, kami menerima alamat email yang mereka bagikan kepada kami (Apple dapat memberi kami alamat relay pribadi).\n• Konten Anda: daftar anime, status, progres episode, favorit, rating, ulasan, daftar khusus, tag dan catatan, hasil Arena, suara polling, serta masukan yang Anda berikan tentang rekomendasi. Jika Anda anggota Premium, salinan daftar Anda disimpan sebagai cadangan.\n• Data penggunaan: layar dan fitur yang Anda gunakan, versi aplikasi, model perangkat, sistem operasi, dan bahasa. Data ini dikaitkan dengan pengenal acak dan, setelah Anda masuk, dengan ID akun Anda. Data ini tidak pernah mencakup alamat email Anda atau teks yang Anda tulis.\n• Data iklan: saat iklan ditampilkan, Google AdMob mengumpulkan pengenal iklan perangkat Anda, alamat IP Anda (digunakan untuk memperkirakan lokasi), dan cara Anda berinteraksi dengan iklan.\n• Data pembelian: jika Anda berlangganan Premium, kami menerima status langganan dan riwayat pembelian Anda dari App Store atau Google Play melalui RevenueCat. Kami tidak pernah melihat detail kartu pembayaran Anda.\nAnda dapat menjelajahi aplikasi tanpa akun. Untuk tamu, hanya data penggunaan dan data iklan di atas yang berlaku.",
                 },
                 usage: {
-                    title: "2. Penggunaan Data Pribadi Anda",
-                    content: "Perusahaan dapat menggunakan Data Pribadi untuk tujuan berikut: menyediakan dan memelihara Layanan kami, mengelola Akun Anda, dan menghubungi Anda."
+                    title: "2. Cara kami menggunakan data Anda",
+                    content: "Kami menggunakan data Anda untuk membuat dan mengelola akun Anda, menyimpan daftar Anda dan menyinkronkannya di semua perangkat Anda, menampilkan profil dan ulasan Anda kepada pengguna lain, mengirim pengingat episode yang Anda aktifkan, menyediakan fitur Premium dan cadangan, memahami cara aplikasi digunakan agar kami dapat memperbaiki masalah dan meningkatkannya, serta menampilkan iklan di versi gratis. Kami tidak menjual data pribadi Anda.",
                 },
-                security: {
-                    title: "3. Keamanan Data Pribadi Anda",
-                    content: "Keamanan Data Pribadi Anda penting bagi kami, tetapi ingatlah bahwa tidak ada metode transmisi melalui Internet atau metode penyimpanan elektronik yang 100% aman."
+                thirdParty: {
+                    title: "3. Layanan yang bekerja sama dengan kami",
+                    content: "• Supabase: database, proses masuk, dan penyimpanan file.\n• AniList: informasi anime. Jika Anda mengimpor daftar dari AniList, nama pengguna AniList publik Anda dikirim ke AniList.\n• Google AdMob: iklan.\n• RevenueCat: langganan Premium.\n• PostHog (server di UE): analitik produk.\n• Google Sign-In dan Sign in with Apple: masuk ke akun.\n• Google Translate: menerjemahkan sinopsis anime. Hanya teks sinopsis yang dikirim.\nMasing-masing layanan ini menangani data sesuai dengan kebijakan privasinya sendiri.",
                 },
-                deletion: {
-                    title: "5. Penghapusan Akun",
-                    content: "Anda berhak meminta penghapusan akun dan data terkait. Anda dapat menghapus akun langsung di dalam aplikasi melalui Profil > Zona Bahaya. Tindakan ini bersifat permanen."
-                }
-            }
+                ads: {
+                    title: "4. Iklan dan pelacakan",
+                    content: "Versi gratis menampilkan iklan dari Google AdMob. Di iPhone dan iPad, kami meminta izin Anda sebelum pengenal iklan Anda digunakan; jika Anda menolak, hanya iklan yang tidak dipersonalisasi yang ditampilkan. Di Android, Anda dapat mengatur ulang atau menghapus ID iklan Anda di pengaturan perangkat. Anggota Premium tidak melihat iklan.",
+                },
+                device: {
+                    title: "5. Izin di perangkat Anda",
+                    content: "• Notifikasi: pengingat episode dan uji coba gratis dijadwalkan di perangkat Anda dan hanya dikirim jika Anda mengizinkan notifikasi.\n• Kalender: kami hanya menambahkan jadwal tayang ke kalender ponsel Anda saat Anda mengetuk \"Tambah ke kalender\". Kami tidak membaca atau mengunggah acara kalender Anda.\n• Kamera dan foto: hanya digunakan untuk mengambil atau memilih foto profil.\nAnda dapat menonaktifkan izin ini kapan saja di pengaturan perangkat Anda.",
+                },
+                public: {
+                    title: "6. Yang dapat dilihat pengguna lain",
+                    content: "Nama pengguna, foto profil, level, etalase profil Anda (seperti Top 10 dan kartu statistik Anda, jika Anda mengaktifkannya), ulasan, daftar yang Anda bagikan, dan aktivitas menonton Anda di bagian Komunitas dapat dilihat oleh pengguna lain. Alamat email, catatan, tag, dan cadangan Anda bersifat pribadi.",
+                },
+                retention: {
+                    title: "7. Keamanan, penyimpanan, dan penghapusan",
+                    content: "Data Anda dikirim melalui koneksi terenkripsi dan dilindungi oleh aturan akses sehingga hanya Anda yang dapat mengubahnya. Kami menyimpan data Anda selama akun Anda masih ada, dan hanya 7 cadangan terakhir yang disimpan. Anda dapat menghapus akun kapan saja di aplikasi (Profil > Zona Bahaya > Hapus Akun) atau sesuai penjelasan di myanimedex.com/delete-account. Tindakan ini menghapus secara permanen akun, daftar, ulasan, cadangan, dan konten Anda lainnya dari database kami. Untuk juga menghapus file foto profil atau data analitik Anda, kirimkan email kepada kami dan kami akan menghapusnya.",
+                },
+                children: {
+                    title: "8. Anak-anak",
+                    content: "MyAnimeDex tidak ditujukan untuk anak-anak di bawah 13 tahun, dan kami tidak dengan sengaja mengumpulkan data pribadi mereka. Jika Anda yakin seorang anak telah memberikan data pribadi kepada kami, hubungi kami dan kami akan menghapusnya.",
+                },
+                rights: {
+                    title: "9. Hak Anda",
+                    content: "Tergantung tempat tinggal Anda (misalnya berdasarkan GDPR atau KVKK), Anda dapat meminta kami untuk mengakses, memperbaiki, mengekspor, atau menghapus data Anda, atau menolak cara kami memprosesnya. Penyedia layanan kami dapat memproses data di luar negara Anda, termasuk di UE dan Amerika Serikat.",
+                },
+                contact: {
+                    title: "10. Kontak dan perubahan",
+                    content: "Untuk pertanyaan atau permintaan, kirim email ke support@myanimedex.com. Jika kami mengubah kebijakan ini, kami akan memperbarui tanggal di bagian atas halaman ini.",
+                },
+            },
         },
         help: {
             title: 'Bantuan & Dukungan',
@@ -4902,6 +5314,7 @@ export const translations = {
             leaveList: 'Tinggalkan Daftar',
             confirmLeave: 'Apakah Anda yakin ingin meninggalkan daftar ini?',
         },
+        share: {"list": "Lihat daftar animeku “%{title}” di MyAnimeDex", "anime": "Lihat %{title} di MyAnimeDex", "arena": "%{name} jadi juara Arena Anime-ku!", "button": "Bagikan", "more": "…dan %{count} lainnya"},
         lists: {
             by: 'oleh',
             items: 'item',
@@ -4946,6 +5359,7 @@ export const translations = {
                 broadcastTime: 'Lihat waktu siaran yang tepat dan hitung mundur langsung untuk setiap anime. Jangan lewatkan episode apa pun!',
                 dayTabs: 'Beralih antar hari untuk melihat jadwal anime di hari apa pun dalam seminggu.',
                 favoritesToggle: 'Filter jadwal untuk menampilkan hanya anime favorit Anda. Temukan dengan cepat apa yang Anda minati!',
+                addToList: "Tambahkan anime ini ke daftarmu untuk melacak episode dan dapat pengingat episode baru.",
                 episodeControls: 'Gunakan tombol - dan + untuk melacak progres episode. Hitungan diperbarui secara instan!',
                 addListButton: 'Ketuk + untuk membuat daftar anime kustom baru.',
                 tabFilter: 'Beralih antara daftar Anda sendiri dan daftar yang dibagikan dengan Anda.',
@@ -4954,11 +5368,14 @@ export const translations = {
         }
     },
     hi: {
+        recap: {"bannerTitle":"एनीमे में आपका %{year}","bannerSub":"अपना साल देखें और शेयर करें","preparing":"आपका रीकैप तैयार हो रहा है…","loadError":"आपका रीकैप लोड नहीं हो सका। कनेक्शन जाँचें और फिर से कोशिश करें।","tapHint":"आगे बढ़ने के लिए टैप करें","introTitle":"आपका साल\nएनीमे में","introSub":"आइए उन एनीमे को याद करें जिन्होंने आपका साल खास बनाया।","countTitle":"इस साल आपने देखे","watchedLabel":"एनीमे","busiestMonth":"%{month} आपका सबसे व्यस्त महीना था।","timeTitle":"अच्छा बिताया समय","episodesLabel":"एपिसोड","hoursLine":"≈ %{hours} घंटे एनीमे","daysLine":"यानी लगभग %{days} पूरे दिन लगातार!","estimateNote":"आपकी लिस्ट के आधार पर अनुमान","genresTitle":"आपके टॉप जॉनर","animeCount":"%{count} एनीमे","studioTitle":"साल का आपका स्टूडियो","studioLine":"आपके देखे गए %{count} एनीमे इसी स्टूडियो के थे।","firstTitle":"यहीं से शुरुआत हुई","firstSub":"इस साल आपकी लिस्ट में जोड़ा गया पहला एनीमे।","topRatedTitle":"आपकी सबसे ऊँची रेटिंग","arenaTitle":"आपका एरीना चैंपियन","arenaLine":"%{played} एरीना मुकाबलों में %{wins}× चैंपियन।","summaryTitle":"एनीमे में मेरा %{year}","statWatched":"एनीमे","statEpisodes":"एपिसोड","statHours":"घंटे","topGenres":"टॉप जॉनर","statStudio":"स्टूडियो","statTopRated":"सबसे ऊँची रेटिंग","statFirst":"साल का पहला","share":"मेरा रीकैप शेयर करें","shareText":"एनीमे में मेरा %{year}: %{watched} एनीमे, %{episodes} एपिसोड। #MyAnimeDex","tooSmallTitle":"आपके रीकैप के लिए कुछ और एनीमे चाहिए","tooSmallBody":"अपना रीकैप खोलने के लिए %{year} में देखे कम से कम %{count} एनीमे अपनी लिस्ट में जोड़ें।","tooSmallCta":"एनीमे खोजें","firstAddedOn":"%{date} को जोड़ा गया","getYours":"अपना रीकैप पाएं:","tileCompleted":"पूरे","tileAdded":"जोड़े","tileFavorites":"पसंदीदा"},
         pulse: { title: 'कम्युनिटी पल्स', watching: '{user} ने {anime} देखना शुरू किया', completed: '{user} ने {anime} पूरा किया' },
         discover: {"title": "खोजें", "loading": "आपकी पसंद का विश्लेषण हो रहा है…", "error": "सुझाव लोड नहीं हो सके। अपना कनेक्शन जांचें और फिर से कोशिश करें।", "retry": "फिर से कोशिश करें", "tasteTitle": "आपकी पसंद", "tasteBasedOn": "आपकी सूची के %{count} एनीमे के आधार पर", "tasteBasedOnPicks": "आपके चुने हुए जॉनर के आधार पर", "tasteThemes": "आपकी पसंदीदा थीम", "editGenres": "जॉनर से बेहतर बनाएं", "addGenres": "पसंदीदा जॉनर जोड़ें", "pickTitle": "आपको क्या देखना पसंद है?", "pickSubtitle": "5 तक जॉनर चुनें, हम आपके लिए सूची तैयार करेंगे।", "pickSave": "मेरे सुझाव दिखाएं", "pickApply": "लागू करें", "pickClear": "साफ़ करें", "pickHint": "सुझाव: अपनी सूची में एनीमे जोड़ें, सुझाव और भी बेहतर होंगे।", "popularHeader": "शुरुआत के लिए लोकप्रिय", "forYouHeader": "आपके लिए चुने गए", "continueTitle": "कहानी जारी रखें", "continueSub": "आपके देखे एनीमे के अगले सीज़न", "sequelTo": "%{title} का सीक्वल", "comingSoon": "जल्द", "match": "%{percent}% मेल", "episodes": "%{count} एपिसोड", "planToWatch": "देखने की योजना", "saved": "जोड़ा गया", "notInterested": "रुचि नहीं", "saveError": "आपकी सूची में नहीं जोड़ा जा सका। फिर से कोशिश करें।", "hiddenCount": "%{count} छिपे हुए", "restoreHidden": "फिर से दिखाएं", "showMore": "और देखें", "empty": "अभी कोई सुझाव नहीं। अपनी सूची में कुछ एनीमे जोड़ें!", "emptyFilter": "इस फ़िल्टर में कुछ नहीं है। कोई दूसरा आज़माएं।", "tipTitle": "खोजें कैसे काम करता है", "tipContent": "सुझाव आपके पूरे किए या देखे जा रहे एनीमे, आपकी समीक्षाओं (5★ का असर सबसे ज़्यादा, 1–2★ मिलते-जुलते को नीचे करता है) और आपके चुने जॉनर से सीखते हैं। आपके एनीमे के प्रशंसक जिनकी सिफ़ारिश करते हैं, वे सबसे ऊपर आते हैं। \"रुचि नहीं\" किसी शो को छिपा देता है।", "filters": {"all": "सभी", "airing": "प्रसारित", "movie": "फ़िल्में", "short": "छोटे", "gems": "छिपे रत्न", "new": "नए"}, "reasons": {"because": "क्योंकि आपको %{title} पसंद आया", "becauseMore": "क्योंकि आपको %{title} और %{count} और पसंद आए", "themes": "आपकी पसंदीदा थीम: %{tags}", "genres": "%{genres} की आपकी पसंद से मेल", "gem": "छिपा रत्न: ऊंची रेटिंग, कम चर्चित", "trending": "अभी ट्रेंड में", "topRated": "सबसे ऊंची रेटिंग वाले एनीमे में से एक"}, "formats": {"TV": "टीवी", "TV_SHORT": "टीवी शॉर्ट", "MOVIE": "फ़िल्म", "ONA": "ONA"}, "genres": {"action": "एक्शन", "adventure": "एडवेंचर", "comedy": "कॉमेडी", "drama": "ड्रामा", "fantasy": "फ़ैंटेसी", "romance": "रोमांस", "sliceOfLife": "स्लाइस ऑफ़ लाइफ़", "sciFi": "साइंस फ़िक्शन", "mystery": "रहस्य", "psychological": "मनोवैज्ञानिक", "thriller": "थ्रिलर", "horror": "हॉरर", "supernatural": "अलौकिक", "sports": "खेल", "mecha": "मेका", "music": "संगीत", "mahouShoujo": "मैजिकल गर्ल", "ecchi": "एच्ची"}},
-        guest: { reason_default: 'जारी रखने के लिए साइन इन करें', reason_favorite: 'पसंदीदा में जोड़ने के लिए साइन इन करें', reason_list: 'अपनी सूची में जोड़ने के लिए साइन इन करें', reason_custom_list: 'अपनी कस्टम सूचियों में सहेजने के लिए साइन इन करें', reason_review: 'समीक्षा लिखने के लिए साइन इन करें', reason_arena: 'अपना एरीना स्कोर सहेजने के लिए साइन इन करें', reason_profile: 'अपनी प्रोफ़ाइल देखने के लिए साइन इन करें', reason_lists: 'अपनी सूचियाँ देखने के लिए साइन इन करें', reason_recommendations: 'व्यक्तिगत सुझावों के लिए साइन इन करें', reason_calendar: "अपने पसंदीदा के प्रसारण समय देखने और एपिसोड रिमाइंडर पाने के लिए साइन इन करें", sign_in: 'साइन इन करें', favorites_empty: 'अपने पसंदीदा एनीमे एक जगह रखने के लिए साइन इन करें।', watching_empty: 'देखे जा रहे एपिसोड ट्रैक करने के लिए साइन इन करें।', save_score: 'स्कोर सहेजें', score_saved: 'स्कोर सहेजा गया' },
+        ads: { label: "विज्ञापन", privacyOptions: "विज्ञापन गोपनीयता विकल्प" },
+        onboarding: { airingTitle: "अभी प्रसारित: जो देख रहे हैं उस पर टैप करें", popularTitle: "लोकप्रिय: जो देख चुके हैं उस पर टैप करें", title: "आपने कौन-से एनीमे देखे हैं?", subtitle: "कम से कम %{count} चुनें, हम उनसे आपकी सूची शुरू करेंगे।", skip: "छोड़ें", continue: "जारी रखें (%{count})", pickMore: "%{count} और चुनें", loadError: "एनीमे लोड नहीं हो सके। आप छोड़कर बाद में जोड़ सकते हैं।" },
+        guest: { reason_guest_list: "अपनी सूची सुरक्षित रखने के लिए मुफ़्त अकाउंट बनाएं", list_banner: "अपनी सूची का बैकअप लें और किसी भी डिवाइस पर इस्तेमाल करें। मुफ़्त में साइन इन करें।", list_prompt_title: "अपनी सूची न खोएं", list_prompt_message: "आपकी सूची सिर्फ़ इस डिवाइस पर है। इसका बैकअप लेने और किसी भी डिवाइस पर इस्तेमाल करने के लिए मुफ़्त अकाउंट बनाएं।", list_prompt_signup: "अकाउंट बनाएं", list_prompt_later: "बाद में", reason_default: 'जारी रखने के लिए साइन इन करें', reason_favorite: 'पसंदीदा में जोड़ने के लिए साइन इन करें', reason_list: 'अपनी सूची में जोड़ने के लिए साइन इन करें', reason_custom_list: 'अपनी कस्टम सूचियों में सहेजने के लिए साइन इन करें', reason_review: 'समीक्षा लिखने के लिए साइन इन करें', reason_arena: 'अपना एरीना स्कोर सहेजने के लिए साइन इन करें', reason_profile: 'अपनी प्रोफ़ाइल देखने के लिए साइन इन करें', reason_lists: 'अपनी सूचियाँ देखने के लिए साइन इन करें', reason_recommendations: 'व्यक्तिगत सुझावों के लिए साइन इन करें', reason_calendar: "अपने पसंदीदा के प्रसारण समय देखने और एपिसोड रिमाइंडर पाने के लिए साइन इन करें", sign_in: 'साइन इन करें', favorites_empty: 'अपने पसंदीदा एनीमे एक जगह रखने के लिए साइन इन करें।', watching_empty: 'देखे जा रहे एपिसोड ट्रैक करने के लिए साइन इन करें।', save_score: 'स्कोर सहेजें', score_saved: 'स्कोर सहेजा गया' },
         watchingTab: { noResults: 'कोई परिणाम नहीं मिला', emptyTitle: 'अभी कुछ नहीं देखा जा रहा', emptyDesc: 'यहाँ अपनी प्रगति ट्रैक करने के लिए कोई एनीमे देखना शुरू करें।' },
-        arena: { title: 'एनीमे एरिना', choose_category: 'श्रेणी चुनें', choose_size: 'आकार चुनें', start_button: 'लड़ाई शुरू करें!', your_winner: 'आपका विजेता!', share: 'परिणाम साझा करें', go_home: 'होम', game: 'एरिना', result: 'परिणाम', round: 'राउंड', match: 'मैच', go_back: 'वापस जाएं', my_champion: '{name} मेरा चैंपियन है!', final: 'भव्य फाइनल', semi_final: 'सेमीफाइनल', quarter_final: 'क्वार्टरफाइनल', cat_all_time: 'हर समय', cat_movie: 'सर्वश्रेष्ठ फिल्में', cat_shounen: 'शोनेन', cat_action: 'एक्शन और लड़ाई', cat_isekai: 'इसेकाई', cat_romance: 'रोमांस', cat_comedy: 'कॉमेडी', cat_horror: 'हॉरर और थ्रिलर', cat_drama: 'ड्रामा', cat_seinen: 'सीनेन', cat_worst_sequels: 'सबसे खराब सीक्वल', cat_waifu: 'वाइफू', cat_husbando: 'हस्बैंडो', cat_best_opening: 'सर्वश्रेष्ठ ओपनिंग', cat_best_villain: 'सर्वश्रेष्ठ खलनायक', cat_strongest: 'सबसे ताकतवर किरदार', cat_saddest: 'रुला देने वाले', cat_hidden_gems: 'छुपे रत्न', cat_mascot: 'सबसे प्यारा मैस्कॉट', cat_sports: 'खेल', total_played: 'कुल खेले गए', your_history: 'आपके परिणाम', community_winners: 'समुदाय के पसंदीदा', rate_quiz: 'इस क्विज़ को रेट करें', play_again: 'फिर से खेलें', people_played: '{count} ने खेला', no_results_yet: 'अभी तक कोई परिणाम नहीं। अपना पहला क्विज़ खेलें!', login_to_save: 'परिणाम सहेजने के लिए लॉगिन करें', view_all: 'सभी देखें', quizzes: 'क्विज़', recent: 'हालिया', top_winner: 'शीर्ष विजेता', hero_tag: '🔥 महा एनीमे द्वंद्वयुद्ध', hero_title_1: 'अपना चैंपियन', hero_title_2: 'चुनें', hero_desc: 'दो दिग्गजों की टक्कर। टूर्नामेंट में वोट करें और अपने पसंदीदा को ताज पहनाएं!', categories_count: '20 श्रेणियां', tournament_mode: 'नॉकआउट मोड', contenders_badge: '+1,000 दावेदार', quit_title: 'लड़ाई से बाहर निकलें', quit_confirm: 'क्या आप वाकई बाहर निकलना चाहते हैं? आपकी प्रगति खो जाएगी।', quit_button: 'बाहर निकलें', size_quick: 'क्विक', size_classic: 'क्लासिक', size_epic: 'एपिक', matches_count: '{count} मैच', from_contenders: '{count} दावेदारों में से चुना गया', tap_to_pick: 'अपने पसंदीदा पर टैप करें', champion_label: 'चैंपियन', loading_contestants: 'दावेदार लोड हो रहे हैं...', new_badge: 'नया', home_banner_sub: 'मुकाबलों में चुनें, अपना चैंपियन तय करें' },
+        arena: { title: 'एनीमे एरिना', choose_category: 'श्रेणी चुनें', choose_size: 'आकार चुनें', start_button: 'लड़ाई शुरू करें!', your_winner: 'आपका विजेता!', share: 'परिणाम साझा करें', go_home: 'होम', game: 'एरिना', result: 'परिणाम', round: 'राउंड', match: 'मैच', go_back: 'वापस जाएं', my_champion: '{name} मेरा चैंपियन है!', final: 'भव्य फाइनल', semi_final: 'सेमीफाइनल', quarter_final: 'क्वार्टरफाइनल', cat_all_time: 'हर समय', cat_movie: 'सर्वश्रेष्ठ फिल्में', cat_shounen: 'शोनेन', cat_action: 'एक्शन और लड़ाई', cat_isekai: 'इसेकाई', cat_romance: 'रोमांस', cat_comedy: 'कॉमेडी', cat_horror: 'हॉरर और थ्रिलर', cat_drama: 'ड्रामा', cat_seinen: 'सीनेन', cat_worst_sequels: 'सबसे खराब सीक्वल', cat_waifu: 'वाइफू', cat_husbando: 'हस्बैंडो', cat_best_opening: 'सर्वश्रेष्ठ ओपनिंग', cat_best_villain: 'सर्वश्रेष्ठ खलनायक', cat_strongest: 'सबसे ताकतवर किरदार', cat_saddest: 'रुला देने वाले', cat_hidden_gems: 'छुपे रत्न', cat_mascot: 'सबसे प्यारा मैस्कॉट', cat_sports: 'खेल', total_played: 'कुल खेले गए', your_history: 'आपके परिणाम', community_winners: 'समुदाय के पसंदीदा', rate_quiz: 'इस क्विज़ को रेट करें', play_again: 'फिर से खेलें', people_played: '{count} ने खेला', no_results_yet: 'अभी तक कोई परिणाम नहीं। अपना पहला क्विज़ खेलें!', login_to_save: 'परिणाम सहेजने के लिए लॉगिन करें', view_all: 'सभी देखें', quizzes: 'क्विज़', recent: 'हालिया', top_winner: 'शीर्ष विजेता', hero_tag: '🔥 महा एनीमे द्वंद्वयुद्ध', hero_title_1: 'अपना चैंपियन', hero_title_2: 'चुनें', hero_desc: 'दो दिग्गजों की टक्कर। टूर्नामेंट में वोट करें और अपने पसंदीदा को ताज पहनाएं!', categories_count: '{count} श्रेणियां', tournament_mode: 'नॉकआउट मोड', contenders_badge: '+1,000 दावेदार', quit_title: 'लड़ाई से बाहर निकलें', quit_confirm: 'क्या आप वाकई बाहर निकलना चाहते हैं? आपकी प्रगति खो जाएगी।', quit_button: 'बाहर निकलें', size_quick: 'क्विक', size_classic: 'क्लासिक', size_epic: 'एपिक', matches_count: '{count} मैच', from_contenders: '{count} दावेदारों में से चुना गया', tap_to_pick: 'अपने पसंदीदा पर टैप करें', champion_label: 'चैंपियन', loading_contestants: 'दावेदार लोड हो रहे हैं...', new_badge: 'नया', home_banner_sub: 'मुकाबलों में चुनें, अपना चैंपियन तय करें' },
         common: {
             close: "बंद करें",
             loading: 'लोड हो रहा है...',
@@ -5186,6 +5603,11 @@ export const translations = {
             showLess: "कम लोकप्रिय छिपाएँ",
             inYourList: "आपकी सूची में",
             remindersLabel: "एपिसोड रिमाइंडर",
+            reminderPromptTitle: "नए एपिसोड न चूकें",
+            reminderPromptBody: "क्या आपकी सूची के एनीमे के नए एपिसोड आने पर हम आपको सूचना भेजें?",
+            reminderPromptBodyAiring: "%{title} अभी प्रसारित हो रहा है। हर नए एपिसोड पर सूचना भेजें?",
+            reminderPromptYes: "हाँ, बताएं",
+            reminderPromptNo: "अभी नहीं",
             remindersOnTitle: "रिमाइंडर चालू",
             remindersOnBody: "आपके पसंदीदा के नए एपिसोड आने पर हम आपको सूचित करेंगे।",
             remindersOffTitle: "रिमाइंडर बंद",
@@ -5331,6 +5753,7 @@ export const translations = {
             leaveList: 'सूची छोड़ें',
             confirmLeave: 'क्या आप वाकई इस सूची को छोड़ना चाहते हैं?',
         },
+        share: {"list": "MyAnimeDex पर मेरी एनीमे लिस्ट “%{title}” देखें", "anime": "MyAnimeDex पर %{title} देखें", "arena": "%{name} ने मेरा एनीमे एरीना जीत लिया!", "button": "शेयर करें", "more": "…और %{count} और"},
         lists: {
             by: 'द्वारा',
             items: 'आइटम',
@@ -5373,8 +5796,20 @@ export const translations = {
             retry: 'फिर से कोशिश करें',
         },
         offline: {
-            title: 'कोई इंटरनेट कनेक्शन नहीं',
-            message: 'कुछ सुविधाएं अनुपलब्ध हो सकती हैं।',
+            title: "ऑफ़लाइन",
+            savedData: "सहेजा गया डेटा दिखाया जा रहा है",
+            pending: { one: "1 बदलाव सिंक होगा", other: "{{count}} बदलाव सिंक होंगे" },
+            details: "आपकी सूचियाँ और खोले गए एनीमे ऑफ़लाइन भी काम करते हैं। खोज, एरीना और शेयर करने के लिए कनेक्शन चाहिए।",
+            backOnline: "फिर से ऑनलाइन",
+            synced: { one: "1 बदलाव सिंक हुआ", other: "{{count}} बदलाव सिंक हुए" },
+            syncFailed: { one: "1 बदलाव सहेजा नहीं जा सका", other: "{{count}} बदलाव सहेजे नहीं जा सके" },
+            needsConnection: "इसके लिए इंटरनेट कनेक्शन चाहिए।",
+            detailUnavailable: "यह एनीमे अभी ऑफ़लाइन उपयोग के लिए सहेजा नहीं गया है। कनेक्शन लौटने पर लोड होगा।",
+            searchUnavailable: "खोज के लिए इंटरनेट चाहिए। आपकी सूचियाँ ऑफ़लाइन भी काम करती हैं।",
+            updateFailed: "आपका बदलाव सहेजा नहीं जा सका। कृपया फिर से कोशिश करें।",
+            loadFailed: "लोड नहीं हो सका। कृपया फिर से कोशिश करें।",
+            retry: "फिर से कोशिश करें",
+            goBack: "वापस जाएँ",
         },
         terms: {
             title: 'सेवा की शर्तें',
@@ -5401,27 +5836,51 @@ export const translations = {
             }
         },
         privacy: {
-            title: 'गोपनीयता नीति',
-            lastUpdated: 'अंतिम अपडेट: 22 दिसंबर, 2025',
-            intro: 'यह गोपनीयता नीति सेवा का उपयोग करते समय आपकी जानकारी के संग्रह और उपयोग के संबंध में हमारी नीतियों का वर्णन करती है।',
+            title: "गोपनीयता नीति",
+            lastUpdated: "अंतिम अपडेट: 25 अक्टूबर 2026",
+            intro: "MyAnimeDex (\"हम\") एनीमे ट्रैक करने का एक ऐप है। यह नीति बताती है कि जब आप MyAnimeDex ऐप और वेबसाइट का इस्तेमाल करते हैं, तो हम कौन-सा डेटा इकट्ठा करते हैं, उसे क्यों इकट्ठा करते हैं, उसे किसके साथ साझा करते हैं और आपके पास कौन-से विकल्प हैं।",
             sections: {
                 collection: {
-                    title: '1. आपके व्यक्तिगत डेटा का संग्रह',
-                    content: 'हमारी सेवा का उपयोग करते समय, हम आपसे कुछ व्यक्तिगत पहचान योग्य जानकारी प्रदान करने के लिए कह सकते हैं।'
+                    title: "1. हम कौन-सा डेटा इकट्ठा करते हैं",
+                    content: "• अकाउंट डेटा: आपका ईमेल पता, आपका यूज़रनेम और, अगर आप जोड़ते हैं तो, आपकी प्रोफ़ाइल फ़ोटो। अगर आप Google या Apple से साइन इन करते हैं, तो वे हमारे साथ जो ईमेल पता साझा करते हैं, वह हमें मिलता है (Apple हमें एक निजी रिले पता दे सकता है)।\n• आपका कंटेंट: आपकी एनीमे सूची, स्टेटस, एपिसोड प्रोग्रेस, पसंदीदा, रेटिंग, समीक्षाएं, कस्टम सूचियाँ, टैग और नोट्स, एरिना के नतीजे, पोल में दिए गए वोट और सुझावों पर आपका फ़ीडबैक। अगर आप प्रीमियम सदस्य हैं, तो आपकी सूची की कॉपियाँ बैकअप के रूप में रखी जाती हैं।\n• इस्तेमाल का डेटा: आप कौन-सी स्क्रीन और फ़ीचर इस्तेमाल करते हैं, ऐप का वर्ज़न, डिवाइस मॉडल, ऑपरेटिंग सिस्टम और भाषा। यह डेटा एक रैंडम पहचानकर्ता से और साइन इन करने के बाद आपकी अकाउंट ID से जुड़ा होता है। इसमें आपका ईमेल पता या आपका लिखा हुआ टेक्स्ट कभी शामिल नहीं होता।\n• विज्ञापन डेटा: जब विज्ञापन दिखाए जाते हैं, तो Google AdMob आपके डिवाइस का विज्ञापन पहचानकर्ता, आपका IP पता (अनुमानित लोकेशन के लिए इस्तेमाल होता है) और यह जानकारी इकट्ठा करता है कि आप विज्ञापनों के साथ कैसे इंटरैक्ट करते हैं।\n• खरीदारी डेटा: अगर आप प्रीमियम की सदस्यता लेते हैं, तो हमें RevenueCat के ज़रिए App Store या Google Play से आपकी सदस्यता की स्थिति और खरीदारी का इतिहास मिलता है। हम आपके पेमेंट कार्ड की जानकारी कभी नहीं देखते।\nआप बिना अकाउंट के भी ऐप ब्राउज़ कर सकते हैं। गेस्ट उपयोगकर्ताओं पर केवल ऊपर बताया गया इस्तेमाल का डेटा और विज्ञापन डेटा लागू होता है।",
                 },
                 usage: {
-                    title: '2. आपके व्यक्तिगत डेटा का उपयोग',
-                    content: 'कंपनी व्यक्तिगत डेटा का उपयोग सेवा को बनाए रखने, आपके अकाउंट को प्रबंधित करने और आपसे संपर्क करने के लिए कर सकती है।'
+                    title: "2. हम आपके डेटा का इस्तेमाल कैसे करते हैं",
+                    content: "हम आपके डेटा का इस्तेमाल आपका अकाउंट बनाने और चलाने, आपकी सूची सेव करने और उसे आपके सभी डिवाइस पर सिंक करने, आपकी प्रोफ़ाइल और समीक्षाएं दूसरे उपयोगकर्ताओं को दिखाने, आपके चालू किए गए एपिसोड रिमाइंडर भेजने, प्रीमियम फ़ीचर और बैकअप देने, ऐप के इस्तेमाल को समझने ताकि हम समस्याएँ ठीक कर सकें और ऐप को बेहतर बना सकें, और मुफ़्त वर्ज़न में विज्ञापन दिखाने के लिए करते हैं। हम आपका व्यक्तिगत डेटा नहीं बेचते।",
                 },
-                security: {
-                    title: '3. डेटा की सुरक्षा',
-                    content: 'आपके डेटा की सुरक्षा हमारे लिए महत्वपूर्ण है, लेकिन याद रखें कि इंटरनेट पर प्रसारण का कोई भी तरीका 100% सुरक्षित नहीं है।'
+                thirdParty: {
+                    title: "3. जिन सेवाओं के साथ हम काम करते हैं",
+                    content: "• Supabase: डेटाबेस, साइन इन और फ़ाइल स्टोरेज।\n• AniList: एनीमे की जानकारी। अगर आप अपनी सूची AniList से इम्पोर्ट करते हैं, तो आपका सार्वजनिक AniList यूज़रनेम AniList को भेजा जाता है।\n• Google AdMob: विज्ञापन।\n• RevenueCat: प्रीमियम सदस्यताएँ।\n• PostHog (सर्वर यूरोपीय संघ में): प्रोडक्ट एनालिटिक्स।\n• Google Sign-In और Sign in with Apple: साइन इन।\n• Google Translate: एनीमे के सारांशों का अनुवाद। केवल सारांश का टेक्स्ट भेजा जाता है।\nइनमें से हर सेवा अपनी गोपनीयता नीति के अनुसार डेटा संभालती है।",
                 },
-                deletion: {
-                    title: '5. अकाउंट हटाना',
-                    content: 'आपको अपने अकाउंट और संबंधित डेटा को हटाने का अनुरोध करने का अधिकार है। आप इसे प्रोफ़ाइल > डेंजर ज़ोन के माध्यम से हटा सकते हैं।'
-                }
-            }
+                ads: {
+                    title: "4. विज्ञापन और ट्रैकिंग",
+                    content: "मुफ़्त वर्ज़न में Google AdMob के विज्ञापन दिखाए जाते हैं। iPhone और iPad पर आपके विज्ञापन पहचानकर्ता का इस्तेमाल करने से पहले हम आपसे अनुमति माँगते हैं; अगर आप मना करते हैं, तो केवल गैर-व्यक्तिगत विज्ञापन दिखाए जाते हैं। Android पर आप अपने डिवाइस की सेटिंग में अपनी विज्ञापन ID रीसेट कर सकते हैं या हटा सकते हैं। प्रीमियम सदस्यों को विज्ञापन नहीं दिखते।",
+                },
+                device: {
+                    title: "5. आपके डिवाइस पर अनुमतियाँ",
+                    content: "• नोटिफ़िकेशन: एपिसोड और ट्रायल रिमाइंडर आपके डिवाइस पर शेड्यूल किए जाते हैं और केवल तभी भेजे जाते हैं जब आप नोटिफ़िकेशन की अनुमति देते हैं।\n• कैलेंडर: केवल जब आप \"कैलेंडर में जोड़ें\" पर टैप करते हैं, तभी हम प्रसारण का समय आपके फ़ोन के कैलेंडर में जोड़ते हैं। हम आपके कैलेंडर इवेंट न तो पढ़ते हैं और न ही अपलोड करते हैं।\n• कैमरा और फ़ोटो: केवल प्रोफ़ाइल फ़ोटो लेने या चुनने के लिए इस्तेमाल होते हैं।\nआप कभी भी अपने डिवाइस की सेटिंग में ये अनुमतियाँ बंद कर सकते हैं।",
+                },
+                public: {
+                    title: "6. दूसरे उपयोगकर्ता क्या देख सकते हैं",
+                    content: "आपका यूज़रनेम, प्रोफ़ाइल फ़ोटो, लेवल, प्रोफ़ाइल शोकेस (जैसे आपका टॉप 10 और आँकड़ों का कार्ड, अगर आप इसे चालू करते हैं), समीक्षाएं, आपकी साझा की गई सूचियाँ और कम्युनिटी पल्स में आपकी देखने की गतिविधि दूसरे उपयोगकर्ताओं को दिखाई देती हैं। आपका ईमेल पता, नोट्स, टैग और बैकअप निजी रहते हैं।",
+                },
+                retention: {
+                    title: "7. सुरक्षा, डेटा रखने की अवधि और हटाना",
+                    content: "आपका डेटा एन्क्रिप्टेड कनेक्शन पर भेजा जाता है और ऐक्सेस नियमों से सुरक्षित रहता है, ताकि केवल आप ही उसे बदल सकें। जब तक आपका अकाउंट मौजूद है, तब तक हम आपका डेटा रखते हैं, और केवल आखिरी 7 बैकअप रखे जाते हैं। आप कभी भी ऐप में (प्रोफ़ाइल > डेंजर ज़ोन > अकाउंट हटाएँ) या myanimedex.com/delete-account पर बताए गए तरीके से अपना अकाउंट हटा सकते हैं। इससे आपका अकाउंट, सूची, समीक्षाएं, बैकअप और अन्य कंटेंट हमारे डेटाबेस से स्थायी रूप से हट जाते हैं। अपनी प्रोफ़ाइल फ़ोटो की फ़ाइल या अपना एनालिटिक्स डेटा भी हटवाने के लिए हमें ईमेल करें, हम उन्हें हटा देंगे।",
+                },
+                children: {
+                    title: "8. बच्चे",
+                    content: "MyAnimeDex 13 साल से कम उम्र के बच्चों के लिए नहीं है, और हम जानबूझकर उनका व्यक्तिगत डेटा इकट्ठा नहीं करते। अगर आपको लगता है कि किसी बच्चे ने हमें व्यक्तिगत डेटा दिया है, तो हमसे संपर्क करें, हम उसे हटा देंगे।",
+                },
+                rights: {
+                    title: "9. आपके अधिकार",
+                    content: "आप कहाँ रहते हैं, इसके आधार पर (उदाहरण के लिए GDPR या KVKK के तहत), आप हमसे अपने डेटा को ऐक्सेस करने, सुधारने, एक्सपोर्ट करने या हटाने के लिए कह सकते हैं, या हम जिस तरह उसे प्रोसेस करते हैं, उस पर आपत्ति कर सकते हैं। हमारे सेवा प्रदाता आपके देश के बाहर भी डेटा प्रोसेस कर सकते हैं, जिसमें यूरोपीय संघ और संयुक्त राज्य अमेरिका शामिल हैं।",
+                },
+                contact: {
+                    title: "10. संपर्क और बदलाव",
+                    content: "सवालों या अनुरोधों के लिए support@myanimedex.com पर ईमेल करें। जब हम इस नीति में बदलाव करते हैं, तो इस पेज के ऊपर दी गई तारीख अपडेट कर देते हैं।",
+                },
+            },
         },
         help: {
             title: 'सहायता और समर्थन',
@@ -5496,6 +5955,7 @@ export const translations = {
                 broadcastTime: 'प्रत्येक एनीमे के लिए सटीक प्रसारण समय और लाइव काउंटडाउन देखें। कोई एपिसोड न चूकें!',
                 dayTabs: 'सप्ताह के किसी भी दिन का एनीमे शेड्यूल देखने के लिए दिनों के बीच स्विच करें।',
                 favoritesToggle: 'केवल अपने पसंदीदा एनीमे दिखाने के लिए शेड्यूल को फ़िल्टर करें।',
+                addToList: "एपिसोड ट्रैक करने और नए एपिसोड के रिमाइंडर पाने के लिए इस एनीमे को अपनी सूची में जोड़ें।",
                 episodeControls: 'अपनी एपिसोड प्रगति को ट्रैक करने के लिए - और + बटन का उपयोग करें।',
                 addListButton: 'एक नई कस्टम एनीमे सूची बनाने के लिए + टैप करें।',
                 tabFilter: 'अपनी स्वयं की सूचियों और आपके साथ साझा की गई सूचियों के बीच स्विच करें।',
@@ -5504,6 +5964,23 @@ export const translations = {
         }
     },
     fr: {
+        recap: {"bannerTitle":"Ton année %{year} en anime","bannerSub":"Revois ton année et partage-la","preparing":"Préparation de ton récap…","loadError":"Impossible de charger ton récap. Vérifie ta connexion et réessaie.","tapHint":"Touche pour continuer","introTitle":"Ton année\nen anime","introSub":"Revenons sur les anime qui ont marqué ton année.","countTitle":"Cette année, tu as regardé","watchedLabel":"anime","busiestMonth":"%{month} a été ton mois le plus actif.","timeTitle":"Du temps bien investi","episodesLabel":"épisodes","hoursLine":"≈ %{hours} heures d'anime","daysLine":"Soit environ %{days} jours entiers non-stop !","estimateNote":"Estimation d'après ta liste","genresTitle":"Tes genres préférés","animeCount":"%{count} anime","studioTitle":"Ton studio de l'année","studioLine":"%{count} des anime que tu as regardés viennent de ce studio.","firstTitle":"Là où tout a commencé","firstSub":"Le premier anime que tu as ajouté cette année.","topRatedTitle":"Ta meilleure note","arenaTitle":"Ton champion de l'Arène","arenaLine":"Couronné %{wins}× en %{played} combats d'Arène.","summaryTitle":"Mon année %{year} en anime","statWatched":"Anime","statEpisodes":"Épisodes","statHours":"Heures","topGenres":"Genres favoris","statStudio":"Studio","statTopRated":"Meilleure note","statFirst":"Premier de l'année","share":"Partager mon récap","shareText":"Mon année %{year} en anime : %{watched} anime, %{episodes} épisodes. #MyAnimeDex","tooSmallTitle":"Ton récap a besoin de quelques anime de plus","tooSmallBody":"Ajoute à ta liste au moins %{count} anime regardés en %{year} pour débloquer ton récap.","tooSmallCta":"Trouver des anime","firstAddedOn":"Ajouté le %{date}","getYours":"Obtiens le tien sur","tileCompleted":"terminés","tileAdded":"ajoutés","tileFavorites":"favoris"},
+        offline: {
+            title: "Hors ligne",
+            savedData: "Données enregistrées affichées",
+            pending: { one: "1 modification sera synchronisée", other: "{{count}} modifications seront synchronisées" },
+            details: "Vos listes et les anime déjà ouverts fonctionnent hors ligne. La recherche, l’Arène et le partage nécessitent une connexion.",
+            backOnline: "De nouveau en ligne",
+            synced: { one: "1 modification synchronisée", other: "{{count}} modifications synchronisées" },
+            syncFailed: { one: "1 modification n’a pas pu être enregistrée", other: "{{count}} modifications n’ont pas pu être enregistrées" },
+            needsConnection: "Une connexion Internet est nécessaire.",
+            detailUnavailable: "Cet anime n’est pas encore enregistré hors ligne. Il se chargera dès votre retour en ligne.",
+            searchUnavailable: "La recherche nécessite une connexion Internet. Vos listes fonctionnent hors ligne.",
+            updateFailed: "Impossible d’enregistrer votre modification. Veuillez réessayer.",
+            loadFailed: "Chargement impossible. Veuillez réessayer.",
+            retry: "Réessayer",
+            goBack: "Retour",
+        },
         "pulse": {
             "title": "Fil de la commu",
             "watching": "{user} a commencé {anime}",
@@ -5589,7 +6066,15 @@ export const translations = {
                 "ecchi": "Ecchi"
             }
         },
+        "ads": { "label": "Annonce", "privacyOptions": "Choix de confidentialité des annonces" },
+        "onboarding": { "airingTitle": "En cours de diffusion : touche ce que tu regardes", "popularTitle": "Populaires : touche ce que tu as déjà vu", "title": "Quels animes as-tu déjà vus ?", "subtitle": "Choisis-en au moins %{count} et on commence ta liste avec.", "skip": "Passer", "continue": "Continuer (%{count})", "pickMore": "Encore %{count} à choisir", "loadError": "Impossible de charger les animes. Tu peux passer et les ajouter plus tard." },
         "guest": {
+            "reason_guest_list": "Crée un compte gratuit pour garder ta liste en sécurité",
+            "list_banner": "Sauvegarde ta liste et utilise-la sur tous tes appareils. Connexion gratuite.",
+            "list_prompt_title": "Ne perds pas ta liste",
+            "list_prompt_message": "Ta liste n'existe que sur cet appareil. Crée un compte gratuit pour la sauvegarder et l'utiliser sur n'importe quel appareil.",
+            "list_prompt_signup": "Créer un compte",
+            "list_prompt_later": "Plus tard",
             "reason_default": "Connecte-toi pour continuer",
             "reason_favorite": "Connecte-toi pour ajouter à tes favoris",
             "reason_list": "Connecte-toi pour ajouter à ta liste",
@@ -5664,7 +6149,7 @@ export const translations = {
             "hero_title_1": "COURONNE TON",
             "hero_title_2": "CHAMPION",
             "hero_desc": "Deux légendes entrent, une seule survit. Vote dans des tournois à élimination et couronne l'anime ultime !",
-            "categories_count": "20 catégories",
+            "categories_count": "{count} catégories",
             "tournament_mode": "Tournois",
             "contenders_badge": "+1 000 candidats",
             "quit_title": "Quitter le combat",
@@ -6075,6 +6560,11 @@ export const translations = {
             "showLess": "Masquer les séries moins populaires",
             "inYourList": "Dans ta liste",
             "remindersLabel": "Rappels d'épisodes",
+            "reminderPromptTitle": "Ne rate aucun nouvel épisode",
+            "reminderPromptBody": "Veux-tu une notification quand de nouveaux épisodes des animes de ta liste sortent ?",
+            "reminderPromptBodyAiring": "%{title} est en cours de diffusion. Veux-tu une notification à chaque nouvel épisode ?",
+            "reminderPromptYes": "Oui, préviens-moi",
+            "reminderPromptNo": "Pas maintenant",
             "remindersOnTitle": "Rappels activés",
             "remindersOnBody": "On te prévient quand de nouveaux épisodes de tes favoris sortent.",
             "remindersOffTitle": "Rappels désactivés",
@@ -6218,6 +6708,7 @@ export const translations = {
             "leaveList": "Quitter la liste",
             "confirmLeave": "Tu veux vraiment quitter cette liste ?"
         },
+        "share": {"list": "Découvre ma liste d’animés « %{title} » sur MyAnimeDex", "anime": "Découvre %{title} sur MyAnimeDex", "arena": "%{name} a gagné mon Arène Anime !", "button": "Partager", "more": "…et %{count} de plus"},
         "lists": {
             "by": "par",
             "items": "éléments",
@@ -6259,10 +6750,6 @@ export const translations = {
             "message": "Notre fournisseur de données ne répond pas. Réessaie dans un instant.",
             "retry": "Réessayer"
         },
-        "offline": {
-            "title": "Pas de connexion Internet",
-            "message": "Certaines fonctions peuvent être indisponibles."
-        },
         "terms": {
             "title": "Conditions d'utilisation",
             "readAppleEula": "Lire le CLUF standard d'Apple",
@@ -6287,28 +6774,52 @@ export const translations = {
                 }
             }
         },
-        "privacy": {
-            "title": "Confidentialité",
-            "lastUpdated": "Dernière mise à jour : 22 décembre 2025",
-            "intro": "La présente Politique de confidentialité décrit nos politiques et procédures relatives à la collecte, à l'utilisation et à la divulgation de tes informations lorsque tu utilises le Service.",
-            "sections": {
-                "collection": {
-                    "title": "1. Collecte et utilisation de tes données personnelles",
-                    "content": "Lors de l'utilisation de notre Service, nous pouvons te demander de nous fournir certaines informations personnellement identifiables pouvant être utilisées pour te contacter ou t'identifier."
+        privacy: {
+            title: "Politique de confidentialité",
+            lastUpdated: "Dernière mise à jour : 25 octobre 2026",
+            intro: "MyAnimeDex (« nous ») est une app de suivi d'anime. Cette politique explique quelles données nous collectons lorsque tu utilises l'app et le site web MyAnimeDex, pourquoi nous les collectons, avec qui nous les partageons et quels choix tu as.",
+            sections: {
+                collection: {
+                    title: "1. Données que nous collectons",
+                    content: "• Données de compte : ton adresse e-mail, ton nom d'utilisateur et, si tu en ajoutes une, ta photo de profil. Si tu te connectes avec Google ou Apple, nous recevons l'adresse e-mail qu'ils nous transmettent (Apple peut nous fournir une adresse de relais privée).\n• Ton contenu : ta liste d'anime, tes statuts, ta progression dans les épisodes, tes favoris, tes évaluations, tes avis, tes listes perso, tes tags et notes, tes résultats dans l'Arena, tes votes aux sondages et les retours que tu donnes sur les recommandations. Si tu es membre Premium, des copies de ta liste sont conservées comme sauvegardes.\n• Données d'utilisation : les écrans et fonctionnalités que tu utilises, la version de l'app, le modèle de l'appareil, le système d'exploitation et la langue. Ces données sont associées à un identifiant aléatoire et, après ta connexion, à l'identifiant de ton compte. Elles n'incluent jamais ton adresse e-mail ni les textes que tu écris.\n• Données publicitaires : lorsque des publicités sont affichées, Google AdMob collecte l'identifiant publicitaire de ton appareil, ton adresse IP (utilisée pour une localisation approximative) et la façon dont tu interagis avec les publicités.\n• Données d'achat : si tu t'abonnes à Premium, nous recevons le statut de ton abonnement et ton historique d'achats depuis l'App Store ou Google Play via RevenueCat. Nous ne voyons jamais les informations de ta carte de paiement.\nTu peux parcourir l'app sans compte. Pour les invités, seules les données d'utilisation et publicitaires ci-dessus sont concernées.",
                 },
-                "usage": {
-                    "title": "2. Utilisation de tes données personnelles",
-                    "content": "La Société peut utiliser les Données personnelles aux fins suivantes : fournir et maintenir notre Service, gérer ton Compte et te contacter."
+                usage: {
+                    title: "2. Comment nous utilisons tes données",
+                    content: "Nous utilisons tes données pour créer et gérer ton compte, enregistrer ta liste et la synchroniser entre tes appareils, montrer ton profil et tes avis aux autres utilisateurs, t'envoyer les rappels d'épisodes que tu actives, fournir les fonctionnalités Premium et les sauvegardes, comprendre comment l'app est utilisée afin de corriger les problèmes et de l'améliorer, et afficher des publicités dans la version gratuite. Nous ne vendons pas tes données personnelles.",
                 },
-                "security": {
-                    "title": "3. Sécurité de tes données personnelles",
-                    "content": "La sécurité de tes Données personnelles est importante pour nous, mais n'oublie pas qu'aucune méthode de transmission sur Internet ni aucune méthode de stockage électronique n'est sûre à 100 %."
+                thirdParty: {
+                    title: "3. Services avec lesquels nous travaillons",
+                    content: "• Supabase : base de données, connexion et stockage de fichiers.\n• AniList : informations sur les anime. Si tu importes ta liste depuis AniList, ton nom d'utilisateur AniList public est envoyé à AniList.\n• Google AdMob : publicités.\n• RevenueCat : abonnements Premium.\n• PostHog (serveurs dans l'UE) : analyse produit.\n• Google Sign-In et Sign in with Apple : connexion.\n• Google Translate : traduction des synopsis d'anime. Seul le texte du synopsis est envoyé.\nChacun de ces services traite les données conformément à sa propre politique de confidentialité.",
                 },
-                "deletion": {
-                    "title": "5. Suppression du compte",
-                    "content": "Tu as le droit de demander la suppression de ton compte et des données associées. Tu peux supprimer ton compte directement dans l'app via Profil > Zone de danger. Cette action est définitive."
-                }
-            }
+                ads: {
+                    title: "4. Publicités et suivi",
+                    content: "La version gratuite affiche des publicités de Google AdMob. Sur iPhone et iPad, nous te demandons ton autorisation avant d'utiliser ton identifiant publicitaire ; si tu refuses, seules des publicités non personnalisées sont affichées. Sur Android, tu peux réinitialiser ou supprimer ton identifiant publicitaire dans les réglages de ton appareil. Les membres Premium ne voient pas de publicités.",
+                },
+                device: {
+                    title: "5. Autorisations sur ton appareil",
+                    content: "• Notifications : les rappels d'épisodes et d'essai gratuit sont programmés sur ton appareil et ne sont envoyés que si tu autorises les notifications.\n• Calendrier : nous ajoutons les horaires de diffusion au calendrier de ton téléphone uniquement lorsque tu appuies sur « Ajouter au calendrier ». Nous ne lisons ni ne téléversons tes événements de calendrier.\n• Appareil photo et photos : utilisés uniquement pour prendre ou choisir une photo de profil.\nTu peux désactiver ces autorisations à tout moment dans les réglages de ton appareil.",
+                },
+                public: {
+                    title: "6. Ce que les autres utilisateurs peuvent voir",
+                    content: "Ton nom d'utilisateur, ta photo de profil, ton niveau, la vitrine de ton profil (comme ton Top 10 et ta carte de stats, si tu l'actives), tes avis, les listes que tu partages et ton activité de visionnage dans le Fil de la commu sont visibles par les autres utilisateurs. Ton adresse e-mail, tes notes, tes tags et tes sauvegardes restent privés.",
+                },
+                retention: {
+                    title: "7. Sécurité, conservation et suppression",
+                    content: "Tes données sont transmises via des connexions chiffrées et protégées par des règles d'accès, pour que personne d'autre que toi ne puisse les modifier. Nous conservons tes données tant que ton compte existe, et seules les 7 dernières sauvegardes sont conservées. Tu peux supprimer ton compte à tout moment dans l'app (Profil > Zone de danger > Supprimer le compte) ou comme expliqué sur myanimedex.com/delete-account. Cela supprime définitivement de notre base de données ton compte, ta liste, tes avis, tes sauvegardes et tes autres contenus. Pour supprimer aussi le fichier de ta photo de profil ou tes données d'analyse, envoie-nous un e-mail et nous les supprimerons.",
+                },
+                children: {
+                    title: "8. Enfants",
+                    content: "MyAnimeDex ne s'adresse pas aux enfants de moins de 13 ans, et nous ne collectons pas sciemment leurs données personnelles. Si tu penses qu'un enfant nous a fourni des données personnelles, contacte-nous et nous les supprimerons.",
+                },
+                rights: {
+                    title: "9. Tes droits",
+                    content: "Selon l'endroit où tu vis (par exemple en vertu du GDPR ou de la KVKK), tu peux nous demander d'accéder à tes données, de les corriger, de les exporter ou de les supprimer, ou t'opposer à la manière dont nous les traitons. Nos prestataires de services peuvent traiter des données en dehors de ton pays, y compris dans l'UE et aux États-Unis.",
+                },
+                contact: {
+                    title: "10. Contact et modifications",
+                    content: "Pour toute question ou demande, écris à support@myanimedex.com. Lorsque nous modifions cette politique, nous mettons à jour la date en haut de cette page.",
+                },
+            },
         },
         "help": {
             "title": "Aide & support",
@@ -6419,6 +6930,7 @@ export const translations = {
                 "broadcastTime": "Vois l'heure exacte de diffusion et le compte à rebours en direct de chaque anime. Ne rate plus aucun épisode !",
                 "dayTabs": "Change de jour pour voir le programme des anime de n'importe quel jour de la semaine.",
                 "favoritesToggle": "Filtre le programme pour n'afficher que tes anime favoris. Trouve vite ce qui t'intéresse !",
+                "addToList": "Ajoute cet anime à ta liste pour suivre les épisodes et recevoir un rappel à chaque nouvel épisode.",
                 "episodeControls": "Utilise les boutons - et + pour suivre ta progression. Le compteur se met à jour instantanément !",
                 "addListButton": "Touche + pour créer une nouvelle liste d'anime perso.",
                 "tabFilter": "Passe de tes propres listes aux listes partagées avec toi.",
@@ -6427,6 +6939,23 @@ export const translations = {
         }
     },
     it: {
+        recap: {"bannerTitle":"Il tuo %{year} in anime","bannerSub":"Rivedi il tuo anno e condividi","preparing":"Stiamo preparando il tuo riepilogo…","loadError":"Impossibile caricare il riepilogo. Controlla la connessione e riprova.","tapHint":"Tocca per continuare","introTitle":"Il tuo anno\nin anime","introSub":"Ripercorriamo gli anime che hanno segnato il tuo anno.","countTitle":"Quest'anno hai guardato","watchedLabel":"anime","busiestMonth":"%{month} è stato il tuo mese più attivo.","timeTitle":"Tempo ben speso","episodesLabel":"episodi","hoursLine":"≈ %{hours} ore di anime","daysLine":"Sono circa %{days} giorni interi senza sosta!","estimateNote":"Stima basata sulla tua lista","genresTitle":"I tuoi generi preferiti","animeCount":"%{count} anime","studioTitle":"Il tuo studio dell'anno","studioLine":"%{count} degli anime che hai guardato sono suoi.","firstTitle":"Dove tutto è iniziato","firstSub":"Il primo anime che hai aggiunto quest'anno.","topRatedTitle":"Il tuo voto più alto","arenaTitle":"Il tuo campione dell'Arena","arenaLine":"Incoronato %{wins}× in %{played} sfide dell'Arena.","summaryTitle":"Il mio %{year} in anime","statWatched":"Anime","statEpisodes":"Episodi","statHours":"Ore","topGenres":"Generi top","statStudio":"Studio","statTopRated":"Voto più alto","statFirst":"Primo dell'anno","share":"Condividi il riepilogo","shareText":"Il mio %{year} in anime: %{watched} anime, %{episodes} episodi. #MyAnimeDex","tooSmallTitle":"Al tuo riepilogo servono altri anime","tooSmallBody":"Aggiungi alla tua lista almeno %{count} anime guardati nel %{year} per sbloccare il riepilogo.","tooSmallCta":"Trova anime","firstAddedOn":"Aggiunto il %{date}","getYours":"Scopri il tuo su","tileCompleted":"completati","tileAdded":"aggiunti","tileFavorites":"preferiti"},
+        offline: {
+            title: "Offline",
+            savedData: "Dati salvati in visualizzazione",
+            pending: { one: "1 modifica verrà sincronizzata", other: "{{count}} modifiche verranno sincronizzate" },
+            details: "Le tue liste e gli anime già aperti funzionano offline. Ricerca, Arena e condivisione richiedono una connessione.",
+            backOnline: "Di nuovo online",
+            synced: { one: "1 modifica sincronizzata", other: "{{count}} modifiche sincronizzate" },
+            syncFailed: { one: "Impossibile salvare 1 modifica", other: "Impossibile salvare {{count}} modifiche" },
+            needsConnection: "Serve una connessione a Internet.",
+            detailUnavailable: "Questo anime non è ancora salvato per l’uso offline. Verrà caricato quando tornerai online.",
+            searchUnavailable: "La ricerca richiede una connessione a Internet. Le tue liste funzionano offline.",
+            updateFailed: "Impossibile salvare la modifica. Riprova.",
+            loadFailed: "Impossibile caricare. Riprova.",
+            retry: "Riprova",
+            goBack: "Indietro",
+        },
         "pulse": {
             "title": "Community Pulse",
             "watching": "{user} ha iniziato {anime}",
@@ -6512,7 +7041,15 @@ export const translations = {
                 "ecchi": "Ecchi"
             }
         },
+        "ads": { "label": "Annuncio", "privacyOptions": "Scelte sulla privacy degli annunci" },
+        "onboarding": { "airingTitle": "In onda ora: tocca quello che stai guardando", "popularTitle": "Popolari: tocca quelli che hai già visto", "title": "Quali anime hai già visto?", "subtitle": "Scegline almeno %{count} e iniziamo la tua lista con quelli.", "skip": "Salta", "continue": "Continua (%{count})", "pickMore": "Scegline altri %{count}", "loadError": "Impossibile caricare gli anime. Puoi saltare e aggiungerli dopo." },
         "guest": {
+            "reason_guest_list": "Crea un account gratuito per tenere al sicuro la tua lista",
+            "list_banner": "Salva la tua lista e usala su ogni dispositivo. Accedi gratis.",
+            "list_prompt_title": "Non perdere la tua lista",
+            "list_prompt_message": "La tua lista è solo su questo dispositivo. Crea un account gratuito per salvarla e usarla su qualsiasi dispositivo.",
+            "list_prompt_signup": "Crea account",
+            "list_prompt_later": "Più tardi",
             "reason_default": "Accedi per continuare",
             "reason_favorite": "Accedi per aggiungere ai preferiti",
             "reason_list": "Accedi per aggiungere alla tua lista",
@@ -6587,7 +7124,7 @@ export const translations = {
             "hero_title_1": "INCORONA IL TUO",
             "hero_title_2": "CAMPIONE",
             "hero_desc": "Due leggende entrano, ne sopravvive solo una. Vota nei tabelloni del torneo e incorona l'anime definitivo!",
-            "categories_count": "20 categorie",
+            "categories_count": "{count} categorie",
             "tournament_mode": "Tabelloni",
             "contenders_badge": "+1.000 sfidanti",
             "quit_title": "Abbandona sfida",
@@ -6998,6 +7535,11 @@ export const translations = {
             "showLess": "Nascondi i titoli meno popolari",
             "inYourList": "Nella tua lista",
             "remindersLabel": "Promemoria episodi",
+            "reminderPromptTitle": "Non perdere i nuovi episodi",
+            "reminderPromptBody": "Vuoi una notifica quando escono nuovi episodi degli anime nella tua lista?",
+            "reminderPromptBodyAiring": "%{title} è in onda. Vuoi una notifica a ogni nuovo episodio?",
+            "reminderPromptYes": "Sì, avvisami",
+            "reminderPromptNo": "Non ora",
             "remindersOnTitle": "Promemoria attivi",
             "remindersOnBody": "Ti avviseremo quando escono nuovi episodi dei tuoi preferiti.",
             "remindersOffTitle": "Promemoria disattivati",
@@ -7141,6 +7683,7 @@ export const translations = {
             "leaveList": "Lascia la lista",
             "confirmLeave": "Vuoi davvero lasciare questa lista?"
         },
+        "share": {"list": "Guarda la mia lista anime “%{title}” su MyAnimeDex", "anime": "Guarda %{title} su MyAnimeDex", "arena": "%{name} ha vinto la mia Arena Anime!", "button": "Condividi", "more": "…e altri %{count}"},
         "lists": {
             "by": "di",
             "items": "elementi",
@@ -7182,10 +7725,6 @@ export const translations = {
             "message": "Il nostro fornitore di dati non risponde. Riprova tra poco.",
             "retry": "Riprova"
         },
-        "offline": {
-            "title": "Nessuna connessione a Internet",
-            "message": "Alcune funzioni potrebbero non essere disponibili."
-        },
         "terms": {
             "title": "Termini di servizio",
             "readAppleEula": "Leggi l'EULA standard di Apple",
@@ -7210,28 +7749,52 @@ export const translations = {
                 }
             }
         },
-        "privacy": {
-            "title": "Informativa sulla privacy",
-            "lastUpdated": "Ultimo aggiornamento: 22 dicembre 2025",
-            "intro": "La presente Informativa sulla privacy descrive le nostre politiche e procedure relative alla raccolta, all'uso e alla divulgazione delle tue informazioni quando utilizzi il Servizio.",
-            "sections": {
-                "collection": {
-                    "title": "1. Raccolta e uso dei tuoi dati personali",
-                    "content": "Durante l'utilizzo del nostro Servizio, potremmo chiederti di fornirci alcune informazioni di identificazione personale che possono essere usate per contattarti o identificarti."
+        privacy: {
+            title: "Informativa sulla privacy",
+            lastUpdated: "Ultimo aggiornamento: 25 ottobre 2026",
+            intro: "MyAnimeDex (\"noi\") è un'app per tenere traccia degli anime. Questa informativa spiega quali dati raccogliamo quando usi l'app e il sito web di MyAnimeDex, perché li raccogliamo, con chi li condividiamo e quali scelte hai a disposizione.",
+            sections: {
+                collection: {
+                    title: "1. Dati che raccogliamo",
+                    content: "• Dati dell'account: il tuo indirizzo email, il tuo nome utente e, se ne aggiungi una, la tua foto profilo. Se accedi con Google o Apple, riceviamo l'indirizzo email che ci condividono (Apple potrebbe fornirci un indirizzo di inoltro privato).\n• I tuoi contenuti: la tua lista anime, gli stati, l'avanzamento degli episodi, i preferiti, le valutazioni, le recensioni, le liste personalizzate, i tag e le note, i risultati dell'Arena, i voti nei sondaggi e il feedback che dai sui consigli. Se sei un membro Premium, conserviamo copie della tua lista come backup.\n• Dati di utilizzo: quali schermate e funzioni usi, la versione dell'app, il modello del dispositivo, il sistema operativo e la lingua. Questi dati sono collegati a un identificatore casuale e, dopo l'accesso, all'ID del tuo account. Non includono mai il tuo indirizzo email né i testi che scrivi.\n• Dati pubblicitari: quando vengono mostrati annunci, Google AdMob raccoglie l'identificatore pubblicitario del tuo dispositivo, il tuo indirizzo IP (usato per la posizione approssimativa) e il modo in cui interagisci con gli annunci.\n• Dati di acquisto: se ti abboni a Premium, riceviamo lo stato del tuo abbonamento e la cronologia degli acquisti dall'App Store o da Google Play tramite RevenueCat. Non vediamo mai i dati della tua carta di pagamento.\nPuoi usare l'app senza un account. Per gli ospiti raccogliamo solo i dati di utilizzo e i dati pubblicitari indicati sopra.",
                 },
-                "usage": {
-                    "title": "2. Uso dei tuoi dati personali",
-                    "content": "La Società può utilizzare i Dati personali per le seguenti finalità: fornire e mantenere il nostro Servizio, gestire il tuo Account e contattarti."
+                usage: {
+                    title: "2. Come usiamo i tuoi dati",
+                    content: "Usiamo i tuoi dati per creare e gestire il tuo account, salvare la tua lista e sincronizzarla tra i tuoi dispositivi, mostrare il tuo profilo e le tue recensioni agli altri utenti, inviarti i promemoria degli episodi che attivi, fornire le funzioni Premium e i backup, capire come viene usata l'app per risolvere i problemi e migliorarla, e mostrare annunci nella versione gratuita. Non vendiamo i tuoi dati personali.",
                 },
-                "security": {
-                    "title": "3. Sicurezza dei tuoi dati personali",
-                    "content": "La sicurezza dei tuoi Dati personali è importante per noi, ma ricorda che nessun metodo di trasmissione su Internet o di archiviazione elettronica è sicuro al 100%."
+                thirdParty: {
+                    title: "3. Servizi con cui collaboriamo",
+                    content: "• Supabase: database, accesso e archiviazione dei file.\n• AniList: informazioni sugli anime. Se importi la tua lista da AniList, il tuo nome utente pubblico di AniList viene inviato ad AniList.\n• Google AdMob: annunci.\n• RevenueCat: abbonamenti Premium.\n• PostHog (server nell'UE): analisi del prodotto.\n• Google Sign-In e Sign in with Apple: accesso.\n• Google Translate: traduzione delle trame degli anime. Viene inviato solo il testo della trama.\nOgnuno di questi servizi tratta i dati secondo la propria informativa sulla privacy.",
                 },
-                "deletion": {
-                    "title": "5. Eliminazione dell'account",
-                    "content": "Hai il diritto di richiedere l'eliminazione del tuo account e dei dati associati. Puoi eliminare il tuo account direttamente nell'app da Profilo > Zona pericolosa. Questa azione è definitiva."
-                }
-            }
+                ads: {
+                    title: "4. Pubblicità e tracciamento",
+                    content: "La versione gratuita mostra annunci di Google AdMob. Su iPhone e iPad ti chiediamo il permesso prima di usare il tuo identificatore pubblicitario; se rifiuti, vengono mostrati solo annunci non personalizzati. Su Android puoi reimpostare o eliminare il tuo ID pubblicità nelle impostazioni del dispositivo. I membri Premium non vedono annunci.",
+                },
+                device: {
+                    title: "5. Autorizzazioni sul tuo dispositivo",
+                    content: "• Notifiche: i promemoria degli episodi e della prova vengono programmati sul tuo dispositivo e inviati solo se consenti le notifiche.\n• Calendario: aggiungiamo gli orari di messa in onda al calendario del telefono solo quando tocchi \"Aggiungi al calendario\". Non leggiamo né carichiamo i tuoi eventi del calendario.\n• Fotocamera e foto: usate solo per scattare o scegliere una foto profilo.\nPuoi disattivare queste autorizzazioni in qualsiasi momento nelle impostazioni del dispositivo.",
+                },
+                public: {
+                    title: "6. Cosa possono vedere gli altri utenti",
+                    content: "Il tuo nome utente, la foto profilo, il livello, la vetrina del profilo (come la tua Top 10 e la scheda delle statistiche, se la attivi), le recensioni, le liste che condividi e la tua attività di visione in Community Pulse sono visibili agli altri utenti. Il tuo indirizzo email, le note, i tag e i backup sono privati.",
+                },
+                retention: {
+                    title: "7. Sicurezza, conservazione ed eliminazione",
+                    content: "I tuoi dati vengono trasmessi tramite connessioni crittografate e sono protetti da regole di accesso, in modo che solo tu possa modificarli. Conserviamo i tuoi dati finché esiste il tuo account e manteniamo solo gli ultimi 7 backup. Puoi eliminare il tuo account in qualsiasi momento nell'app (Profilo > Zona pericolosa > Elimina account) o come spiegato su myanimedex.com/delete-account. In questo modo il tuo account, la tua lista, le recensioni, i backup e gli altri contenuti vengono eliminati definitivamente dal nostro database. Per rimuovere anche il file della tua foto profilo o i tuoi dati di analisi, scrivici via email e li elimineremo.",
+                },
+                children: {
+                    title: "8. Minori",
+                    content: "MyAnimeDex non è rivolta ai minori di 13 anni e non raccogliamo consapevolmente i loro dati personali. Se ritieni che un minore ci abbia fornito dati personali, contattaci e li elimineremo.",
+                },
+                rights: {
+                    title: "9. I tuoi diritti",
+                    content: "A seconda di dove vivi (ad esempio ai sensi del GDPR o della KVKK), puoi chiederci di accedere ai tuoi dati, correggerli, esportarli o eliminarli, oppure opporti al modo in cui li trattiamo. I nostri fornitori di servizi possono trattare i dati al di fuori del tuo Paese, anche nell'UE e negli Stati Uniti.",
+                },
+                contact: {
+                    title: "10. Contatti e modifiche",
+                    content: "Per domande o richieste, scrivi a support@myanimedex.com. Quando modifichiamo questa informativa, aggiorniamo la data in cima a questa pagina.",
+                },
+            },
         },
         "help": {
             "title": "Aiuto e supporto",
@@ -7342,6 +7905,7 @@ export const translations = {
                 "broadcastTime": "Vedi l'orario esatto di uscita e il conto alla rovescia live di ogni anime. Non perderti mai un episodio!",
                 "dayTabs": "Passa da un giorno all'altro per vedere il palinsesto anime di qualsiasi giorno della settimana.",
                 "favoritesToggle": "Filtra il palinsesto per mostrare solo i tuoi anime preferiti. Trova subito ciò che ti interessa!",
+                "addToList": "Aggiungi questo anime alla tua lista per seguire gli episodi e ricevere promemoria per quelli nuovi.",
                 "episodeControls": "Usa i pulsanti - e + per segnare gli episodi visti. Il conteggio si aggiorna all'istante!",
                 "addListButton": "Tocca + per creare una nuova lista di anime personalizzata.",
                 "tabFilter": "Passa dalle tue liste a quelle condivise con te.",
@@ -7350,6 +7914,23 @@ export const translations = {
         }
     },
     pl: {
+        recap: {"bannerTitle":"Twój %{year} w anime","bannerSub":"Zobacz swój rok i udostępnij","preparing":"Przygotowujemy Twoje podsumowanie…","loadError":"Nie udało się wczytać podsumowania. Sprawdź połączenie i spróbuj ponownie.","tapHint":"Dotknij, aby kontynuować","introTitle":"Twój rok\nz anime","introSub":"Przypomnijmy sobie anime, które zdefiniowały Twój rok.","countTitle":"W tym roku obejrzane","watchedLabel":"anime","busiestMonth":"Najbardziej aktywny miesiąc: %{month}.","timeTitle":"Dobrze spędzony czas","episodesLabel":"odcinków","hoursLine":"≈ %{hours} godz. anime","daysLine":"To około %{days} pełnych dni bez przerwy!","estimateNote":"Szacunek na podstawie Twojej listy","genresTitle":"Twoje ulubione gatunki","animeCount":"Anime: %{count}","studioTitle":"Twoje studio roku","studioLine":"Anime tego studia na Twojej liście: %{count}.","firstTitle":"Tu wszystko się zaczęło","firstSub":"Pierwsze anime dodane w tym roku.","topRatedTitle":"Twoja najwyższa ocena","arenaTitle":"Twój mistrz Areny","arenaLine":"Zwycięstwa: %{wins} w %{played} bitwach Areny.","summaryTitle":"Mój %{year} w anime","statWatched":"Anime","statEpisodes":"Odcinki","statHours":"Godziny","topGenres":"Top gatunki","statStudio":"Studio","statTopRated":"Najwyżej ocenione","statFirst":"Pierwsze w roku","share":"Udostępnij podsumowanie","shareText":"Mój %{year} w anime: %{watched} anime, %{episodes} odcinków. #MyAnimeDex","tooSmallTitle":"Do podsumowania potrzeba jeszcze kilku anime","tooSmallBody":"Dodaj do listy co najmniej %{count} anime obejrzane w %{year} roku, aby odblokować podsumowanie.","tooSmallCta":"Znajdź anime","firstAddedOn":"Dodano %{date}","getYours":"Zrób swoje na","tileCompleted":"ukończone","tileAdded":"dodane","tileFavorites":"ulubione"},
+        offline: {
+            title: "Offline",
+            savedData: "Wyświetlane są zapisane dane",
+            pending: { one: "1 zmiana zostanie zsynchronizowana", other: "Zmiany do synchronizacji: {{count}}" },
+            details: "Twoje listy i otwierane wcześniej anime działają offline. Wyszukiwanie, Arena i udostępnianie wymagają połączenia.",
+            backOnline: "Znów online",
+            synced: { one: "Zsynchronizowano 1 zmianę", other: "Zsynchronizowane zmiany: {{count}}" },
+            syncFailed: { one: "Nie udało się zapisać 1 zmiany", other: "Niezapisane zmiany: {{count}}" },
+            needsConnection: "Wymaga połączenia z internetem.",
+            detailUnavailable: "To anime nie jest jeszcze zapisane offline. Załaduje się po przywróceniu połączenia.",
+            searchUnavailable: "Wyszukiwanie wymaga połączenia z internetem. Twoje listy działają offline.",
+            updateFailed: "Nie udało się zapisać zmiany. Spróbuj ponownie.",
+            loadFailed: "Nie udało się wczytać. Spróbuj ponownie.",
+            retry: "Spróbuj ponownie",
+            goBack: "Wróć",
+        },
         "pulse": {
             "title": "Puls fanów",
             "watching": "{user} zaczyna oglądać {anime}",
@@ -7435,7 +8016,15 @@ export const translations = {
                 "ecchi": "Ecchi"
             }
         },
+        "ads": { "label": "Reklama", "privacyOptions": "Ustawienia prywatności reklam" },
+        "onboarding": { "airingTitle": "Teraz emitowane: dotknij tego, co oglądasz", "popularTitle": "Popularne: dotknij tego, co już obejrzałeś", "title": "Które anime już obejrzałeś?", "subtitle": "Wybierz co najmniej %{count}, a zaczniemy od nich twoją listę.", "skip": "Pomiń", "continue": "Dalej (%{count})", "pickMore": "Wybierz jeszcze %{count}", "loadError": "Nie udało się wczytać anime. Możesz pominąć i dodać je później." },
         "guest": {
+            "reason_guest_list": "Załóż darmowe konto, aby zabezpieczyć swoją listę",
+            "list_banner": "Zrób kopię listy i korzystaj z niej na każdym urządzeniu. Zaloguj się za darmo.",
+            "list_prompt_title": "Nie strać swojej listy",
+            "list_prompt_message": "Twoja lista jest tylko na tym urządzeniu. Załóż darmowe konto, aby ją zapisać i używać na dowolnym urządzeniu.",
+            "list_prompt_signup": "Załóż konto",
+            "list_prompt_later": "Później",
             "reason_default": "Zaloguj się, aby kontynuować",
             "reason_favorite": "Zaloguj się, aby dodać do ulubionych",
             "reason_list": "Zaloguj się, aby dodać do listy",
@@ -7510,7 +8099,7 @@ export const translations = {
             "hero_title_1": "KORONUJ SWOJEGO",
             "hero_title_2": "MISTRZA",
             "hero_desc": "Dwie legendy wchodzą, zostaje jedna. Głosuj w drabinkach turniejowych i wybierz najlepsze anime!",
-            "categories_count": "20 kategorii",
+            "categories_count": "{count} kategorii",
             "tournament_mode": "Drabinki turniejowe",
             "contenders_badge": "+1000 kandydatów",
             "quit_title": "Opuść bitwę",
@@ -7921,6 +8510,11 @@ export const translations = {
             "showLess": "Ukryj mniej popularne",
             "inYourList": "Na twojej liście",
             "remindersLabel": "Przypomnienia o odcinkach",
+            "reminderPromptTitle": "Nie przegap nowych odcinków",
+            "reminderPromptBody": "Czy chcesz powiadomienie, gdy wyjdą nowe odcinki anime z twojej listy?",
+            "reminderPromptBodyAiring": "%{title} jest emitowane. Czy chcesz powiadomienie o każdym nowym odcinku?",
+            "reminderPromptYes": "Tak, powiadamiaj",
+            "reminderPromptNo": "Nie teraz",
             "remindersOnTitle": "Przypomnienia aktywne",
             "remindersOnBody": "Powiadomimy cię, gdy wyjdą nowe odcinki twoich ulubionych anime.",
             "remindersOffTitle": "Przypomnienia wyłączone",
@@ -8064,6 +8658,7 @@ export const translations = {
             "leaveList": "Opuść listę",
             "confirmLeave": "Na pewno chcesz opuścić tę listę?"
         },
+        "share": {"list": "Zobacz moją listę anime „%{title}” w MyAnimeDex", "anime": "Zobacz %{title} w MyAnimeDex", "arena": "%{name} wygrywa moją Arenę Anime!", "button": "Udostępnij", "more": "…i %{count} więcej"},
         "lists": {
             "by": "autor:",
             "items": "poz.",
@@ -8105,10 +8700,6 @@ export const translations = {
             "message": "Nasz dostawca danych nie odpowiada. Spróbuj ponownie za chwilę.",
             "retry": "Ponów"
         },
-        "offline": {
-            "title": "Brak połączenia z internetem",
-            "message": "Niektóre funkcje mogą być niedostępne."
-        },
         "terms": {
             "title": "Warunki korzystania",
             "readAppleEula": "Przeczytaj standardową umowę EULA Apple",
@@ -8133,28 +8724,52 @@ export const translations = {
                 }
             }
         },
-        "privacy": {
-            "title": "Polityka prywatności",
-            "lastUpdated": "Ostatnia aktualizacja: 22 grudnia 2025",
-            "intro": "Niniejsza Polityka prywatności opisuje Nasze zasady i procedury dotyczące gromadzenia, wykorzystywania i ujawniania Twoich informacji podczas korzystania z Usługi.",
-            "sections": {
-                "collection": {
-                    "title": "1. Gromadzenie i wykorzystywanie Twoich danych osobowych",
-                    "content": "Podczas korzystania z Naszej Usługi możemy poprosić Cię o podanie określonych danych umożliwiających identyfikację, które mogą służyć do kontaktu z Tobą lub do Twojej identyfikacji."
+        privacy: {
+            title: "Polityka prywatności",
+            lastUpdated: "Ostatnia aktualizacja: 25 października 2026 r.",
+            intro: "MyAnimeDex („my”, „nas”) to aplikacja do śledzenia anime. Niniejsza polityka wyjaśnia, jakie dane zbieramy, gdy korzystasz z aplikacji i strony internetowej MyAnimeDex, dlaczego je zbieramy, komu je udostępniamy oraz jakie masz możliwości wyboru.",
+            sections: {
+                collection: {
+                    title: "1. Dane, które zbieramy",
+                    content: "• Dane konta: Twój adres e-mail, nazwa użytkownika oraz, jeśli je dodasz, zdjęcie profilowe. Jeśli logujesz się przez Google lub Apple, otrzymujemy adres e-mail, który nam udostępniają (Apple może przekazać nam prywatny adres przekierowujący).\n• Twoje treści: Twoja lista anime, statusy, postęp odcinków, ulubione, oceny, recenzje, własne listy, tagi i notatki, wyniki w Arenie, głosy w ankietach oraz Twoje opinie o rekomendacjach. Jeśli jesteś członkiem Premium, kopie Twojej listy są przechowywane jako kopie zapasowe.\n• Dane o użytkowaniu: z jakich ekranów i funkcji korzystasz, wersja aplikacji, model urządzenia, system operacyjny i język. Dane te są powiązane z losowym identyfikatorem, a po zalogowaniu również z identyfikatorem Twojego konta. Nigdy nie obejmują Twojego adresu e-mail ani tekstów, które piszesz.\n• Dane reklamowe: gdy wyświetlane są reklamy, Google AdMob zbiera identyfikator reklamowy Twojego urządzenia, Twój adres IP (używany do określenia przybliżonej lokalizacji) oraz informacje o tym, jak wchodzisz w interakcje z reklamami.\n• Dane o zakupach: jeśli wykupisz subskrypcję Premium, otrzymujemy status Twojej subskrypcji i historię zakupów z App Store lub Google Play za pośrednictwem RevenueCat. Nigdy nie widzimy danych Twojej karty płatniczej.\nMożesz przeglądać aplikację bez konta. W przypadku gości zbieramy wyłącznie opisane powyżej dane o użytkowaniu i dane reklamowe.",
                 },
-                "usage": {
-                    "title": "2. Wykorzystanie Twoich danych osobowych",
-                    "content": "Firma może wykorzystywać Dane osobowe w następujących celach: w celu świadczenia i utrzymania naszej Usługi, zarządzania Twoim Kontem oraz kontaktowania się z Tobą."
+                usage: {
+                    title: "2. Jak wykorzystujemy Twoje dane",
+                    content: "Wykorzystujemy Twoje dane, aby utworzyć i prowadzić Twoje konto, zapisywać Twoją listę i synchronizować ją między Twoimi urządzeniami, pokazywać Twój profil i recenzje innym użytkownikom, wysyłać włączone przez Ciebie przypomnienia o odcinkach, zapewniać funkcje Premium i kopie zapasowe, rozumieć, jak używana jest aplikacja, aby naprawiać problemy i ją ulepszać, a także wyświetlać reklamy w darmowej wersji. Nie sprzedajemy Twoich danych osobowych.",
                 },
-                "security": {
-                    "title": "3. Bezpieczeństwo Twoich danych osobowych",
-                    "content": "Bezpieczeństwo Twoich Danych osobowych jest dla Nas ważne, pamiętaj jednak, że żadna metoda przesyłania danych przez internet ani metoda elektronicznego przechowywania nie jest w 100% bezpieczna."
+                thirdParty: {
+                    title: "3. Usługi, z którymi współpracujemy",
+                    content: "• Supabase: baza danych, logowanie i przechowywanie plików.\n• AniList: informacje o anime. Jeśli importujesz swoją listę z AniList, Twoja publiczna nazwa użytkownika AniList jest przesyłana do AniList.\n• Google AdMob: reklamy.\n• RevenueCat: subskrypcje Premium.\n• PostHog (serwery w UE): analityka produktowa.\n• Google Sign-In i Sign in with Apple: logowanie.\n• Google Translate: tłumaczenie opisów fabuły anime. Przesyłany jest wyłącznie tekst opisu.\nKażda z tych usług przetwarza dane zgodnie z własną polityką prywatności.",
                 },
-                "deletion": {
-                    "title": "5. Usunięcie konta",
-                    "content": "Masz prawo zażądać usunięcia swojego konta i powiązanych z nim danych. Możesz usunąć konto bezpośrednio w aplikacji w sekcji Profil > Strefa zagrożenia. Ta czynność jest nieodwracalna."
-                }
-            }
+                ads: {
+                    title: "4. Reklamy i śledzenie",
+                    content: "Darmowa wersja wyświetla reklamy Google AdMob. Na iPhonie i iPadzie prosimy o Twoją zgodę, zanim Twój identyfikator reklamowy zostanie użyty; jeśli odmówisz, wyświetlane są tylko reklamy niespersonalizowane. Na Androidzie możesz zresetować lub usunąć swój identyfikator reklamowy w ustawieniach urządzenia. Członkowie Premium nie widzą reklam.",
+                },
+                device: {
+                    title: "5. Uprawnienia na Twoim urządzeniu",
+                    content: "• Powiadomienia: przypomnienia o odcinkach i o okresie próbnym są planowane na Twoim urządzeniu i wysyłane tylko wtedy, gdy zezwolisz na powiadomienia.\n• Kalendarz: godziny emisji dodajemy do kalendarza w Twoim telefonie wyłącznie wtedy, gdy stukniesz „Dodaj do kalendarza”. Nie odczytujemy ani nie przesyłamy wydarzeń z Twojego kalendarza.\n• Aparat i zdjęcia: używane wyłącznie do zrobienia lub wybrania zdjęcia profilowego.\nW każdej chwili możesz wyłączyć te uprawnienia w ustawieniach urządzenia.",
+                },
+                public: {
+                    title: "6. Co widzą inni użytkownicy",
+                    content: "Twoja nazwa użytkownika, zdjęcie profilowe, poziom, gablota na profilu (np. Twoje Top 10 i karta statystyk, jeśli ją włączysz), recenzje, udostępniane przez Ciebie listy oraz Twoja aktywność oglądania w sekcji Puls fanów są widoczne dla innych użytkowników. Twój adres e-mail, notatki, tagi i kopie zapasowe są prywatne.",
+                },
+                retention: {
+                    title: "7. Bezpieczeństwo, przechowywanie i usuwanie",
+                    content: "Twoje dane są przesyłane szyfrowanymi połączeniami i chronione regułami dostępu, dzięki którym tylko Ty możesz je zmieniać. Przechowujemy Twoje dane tak długo, jak istnieje Twoje konto, i zachowujemy tylko 7 ostatnich kopii zapasowych. Możesz w każdej chwili usunąć konto w aplikacji (Profil > Strefa zagrożenia > Usuń konto) lub w sposób opisany na stronie myanimedex.com/delete-account. Spowoduje to trwałe usunięcie z naszej bazy danych Twojego konta, listy, recenzji, kopii zapasowych i innych treści. Aby usunąć również plik zdjęcia profilowego lub Twoje dane analityczne, napisz do nas e-mail, a my je usuniemy.",
+                },
+                children: {
+                    title: "8. Dzieci",
+                    content: "MyAnimeDex nie jest skierowana do dzieci poniżej 13. roku życia i nie zbieramy świadomie ich danych osobowych. Jeśli uważasz, że dziecko przekazało nam dane osobowe, skontaktuj się z nami, a je usuniemy.",
+                },
+                rights: {
+                    title: "9. Twoje prawa",
+                    content: "W zależności od miejsca zamieszkania (na przykład na podstawie GDPR lub KVKK) możesz poprosić nas o dostęp do swoich danych, ich sprostowanie, eksport lub usunięcie albo wnieść sprzeciw wobec sposobu, w jaki je przetwarzamy. Nasi dostawcy usług mogą przetwarzać dane poza Twoim krajem, w tym w UE i w Stanach Zjednoczonych.",
+                },
+                contact: {
+                    title: "10. Kontakt i zmiany",
+                    content: "W razie pytań lub próśb napisz na adres support@myanimedex.com. Gdy zmieniamy tę politykę, aktualizujemy datę na górze tej strony.",
+                },
+            },
         },
         "help": {
             "title": "Pomoc i wsparcie",
@@ -8265,6 +8880,7 @@ export const translations = {
                 "broadcastTime": "Sprawdź dokładną godzinę emisji i odliczanie na żywo dla każdego anime. Nie przegap żadnego odcinka!",
                 "dayTabs": "Przełączaj dni, aby zobaczyć harmonogram anime na dowolny dzień tygodnia.",
                 "favoritesToggle": "Pokaż w harmonogramie tylko ulubione anime. Szybko znajdź to, co cię interesuje!",
+                "addToList": "Dodaj to anime do listy, aby śledzić odcinki i dostawać przypomnienia o nowych.",
                 "episodeControls": "Używaj przycisków - i +, aby śledzić postęp odcinków. Licznik aktualizuje się od razu!",
                 "addListButton": "Stuknij +, aby utworzyć nową listę anime.",
                 "tabFilter": "Przełączaj między swoimi listami a listami udostępnionymi tobie.",
@@ -8273,6 +8889,23 @@ export const translations = {
         }
     },
     vi: {
+        recap: {"bannerTitle":"Năm %{year} anime của bạn","bannerSub":"Xem lại năm của bạn và chia sẻ","preparing":"Đang chuẩn bị tổng kết của bạn…","loadError":"Không thể tải tổng kết. Hãy kiểm tra kết nối và thử lại.","tapHint":"Chạm để tiếp tục","introTitle":"Năm của bạn\nvới anime","introSub":"Cùng nhìn lại những bộ anime đã làm nên năm của bạn.","countTitle":"Năm nay bạn đã xem","watchedLabel":"anime","busiestMonth":"%{month} là tháng bạn xem nhiều nhất.","timeTitle":"Thời gian đáng giá","episodesLabel":"tập","hoursLine":"≈ %{hours} giờ anime","daysLine":"Tương đương khoảng %{days} ngày xem liên tục!","estimateNote":"Ước tính từ danh sách của bạn","genresTitle":"Thể loại hàng đầu","animeCount":"%{count} anime","studioTitle":"Studio của năm","studioLine":"%{count} anime bạn xem đến từ studio này.","firstTitle":"Nơi mọi thứ bắt đầu","firstSub":"Anime đầu tiên bạn thêm trong năm nay.","topRatedTitle":"Điểm cao nhất của bạn","arenaTitle":"Nhà vô địch Đấu trường","arenaLine":"Vô địch %{wins} lần trong %{played} trận Đấu trường.","summaryTitle":"Năm %{year} anime của tôi","statWatched":"Anime","statEpisodes":"Tập","statHours":"Giờ","topGenres":"Thể loại hàng đầu","statStudio":"Studio","statTopRated":"Điểm cao nhất","statFirst":"Đầu tiên trong năm","share":"Chia sẻ tổng kết","shareText":"Năm %{year} anime của tôi: %{watched} anime, %{episodes} tập. #MyAnimeDex","tooSmallTitle":"Tổng kết cần thêm vài anime nữa","tooSmallBody":"Thêm ít nhất %{count} anime bạn đã xem trong năm %{year} vào danh sách để mở tổng kết.","tooSmallCta":"Tìm anime","firstAddedOn":"Đã thêm ngày %{date}","getYours":"Xem của bạn tại","tileCompleted":"hoàn thành","tileAdded":"đã thêm","tileFavorites":"yêu thích"},
+        offline: {
+            title: "Ngoại tuyến",
+            savedData: "Đang hiển thị dữ liệu đã lưu",
+            pending: { one: "1 thay đổi sẽ được đồng bộ", other: "{{count}} thay đổi sẽ được đồng bộ" },
+            details: "Danh sách và anime bạn đã mở vẫn dùng được khi ngoại tuyến. Tìm kiếm, Đấu trường và chia sẻ cần kết nối.",
+            backOnline: "Đã trực tuyến trở lại",
+            synced: { one: "Đã đồng bộ 1 thay đổi", other: "Đã đồng bộ {{count}} thay đổi" },
+            syncFailed: { one: "Không thể lưu 1 thay đổi", other: "Không thể lưu {{count}} thay đổi" },
+            needsConnection: "Cần có kết nối Internet.",
+            detailUnavailable: "Anime này chưa được lưu để xem ngoại tuyến. Sẽ tải khi bạn có mạng trở lại.",
+            searchUnavailable: "Tìm kiếm cần kết nối Internet. Danh sách của bạn vẫn dùng được ngoại tuyến.",
+            updateFailed: "Không thể lưu thay đổi. Vui lòng thử lại.",
+            loadFailed: "Không thể tải. Vui lòng thử lại.",
+            retry: "Thử lại",
+            goBack: "Quay lại",
+        },
         "pulse": {
             "title": "Nhịp cộng đồng",
             "watching": "{user} bắt đầu xem {anime}",
@@ -8358,7 +8991,15 @@ export const translations = {
                 "ecchi": "Ecchi"
             }
         },
+        "ads": { "label": "Quảng cáo", "privacyOptions": "Lựa chọn quyền riêng tư quảng cáo" },
+        "onboarding": { "airingTitle": "Đang phát sóng: chạm vào phim bạn đang xem", "popularTitle": "Phổ biến: chạm vào phim bạn đã xem", "title": "Bạn đã xem những anime nào?", "subtitle": "Chọn ít nhất %{count} để chúng tôi bắt đầu danh sách của bạn.", "skip": "Bỏ qua", "continue": "Tiếp tục (%{count})", "pickMore": "Chọn thêm %{count}", "loadError": "Không tải được anime. Bạn có thể bỏ qua và thêm sau." },
         "guest": {
+            "reason_guest_list": "Tạo tài khoản miễn phí để giữ danh sách an toàn",
+            "list_banner": "Sao lưu danh sách và dùng trên mọi thiết bị. Đăng nhập miễn phí.",
+            "list_prompt_title": "Đừng để mất danh sách",
+            "list_prompt_message": "Danh sách của bạn chỉ có trên thiết bị này. Tạo tài khoản miễn phí để sao lưu và dùng trên mọi thiết bị.",
+            "list_prompt_signup": "Tạo tài khoản",
+            "list_prompt_later": "Để sau",
             "reason_default": "Đăng nhập để tiếp tục",
             "reason_favorite": "Đăng nhập để thêm vào yêu thích",
             "reason_list": "Đăng nhập để thêm vào danh sách",
@@ -8433,7 +9074,7 @@ export const translations = {
             "hero_title_1": "TÔN VINH",
             "hero_title_2": "NHÀ VÔ ĐỊCH",
             "hero_desc": "Hai huyền thoại bước vào, chỉ một người trụ lại. Bình chọn theo nhánh đấu và tôn vinh anime đỉnh nhất!",
-            "categories_count": "20 chủ đề",
+            "categories_count": "{count} chủ đề",
             "tournament_mode": "Đấu loại",
             "contenders_badge": "+1.000 ứng viên",
             "quit_title": "Thoát trận",
@@ -8844,6 +9485,11 @@ export const translations = {
             "showLess": "Ẩn các bộ ít phổ biến",
             "inYourList": "Có trong danh sách",
             "remindersLabel": "Nhắc tập mới",
+            "reminderPromptTitle": "Đừng bỏ lỡ tập mới",
+            "reminderPromptBody": "Bạn có muốn nhận thông báo khi anime trong danh sách ra tập mới không?",
+            "reminderPromptBodyAiring": "%{title} đang phát sóng. Bạn có muốn nhận thông báo mỗi khi có tập mới không?",
+            "reminderPromptYes": "Có, báo cho tôi",
+            "reminderPromptNo": "Để sau",
             "remindersOnTitle": "Đã bật nhắc nhở",
             "remindersOnBody": "Chúng mình sẽ báo cho bạn khi bộ yêu thích có tập mới.",
             "remindersOffTitle": "Đã tắt nhắc nhở",
@@ -8987,6 +9633,7 @@ export const translations = {
             "leaveList": "Rời danh sách",
             "confirmLeave": "Bạn có chắc muốn rời danh sách này?"
         },
+        "share": {"list": "Xem danh sách anime “%{title}” của mình trên MyAnimeDex", "anime": "Xem %{title} trên MyAnimeDex", "arena": "%{name} đã vô địch Đấu trường Anime của mình!", "button": "Chia sẻ", "more": "…và %{count} bộ khác"},
         "lists": {
             "by": "bởi",
             "items": "mục",
@@ -9028,10 +9675,6 @@ export const translations = {
             "message": "Nhà cung cấp dữ liệu đang không phản hồi. Vui lòng thử lại sau ít phút.",
             "retry": "Thử lại"
         },
-        "offline": {
-            "title": "Không có kết nối Internet",
-            "message": "Một số tính năng có thể không khả dụng."
-        },
         "terms": {
             "title": "Điều khoản dịch vụ",
             "readAppleEula": "Đọc EULA tiêu chuẩn của Apple",
@@ -9056,28 +9699,52 @@ export const translations = {
                 }
             }
         },
-        "privacy": {
-            "title": "Chính sách quyền riêng tư",
-            "lastUpdated": "Cập nhật lần cuối: ngày 22 tháng 12 năm 2025",
-            "intro": "Chính sách quyền riêng tư này mô tả các chính sách và quy trình của Chúng tôi về việc thu thập, sử dụng và tiết lộ thông tin của Bạn khi Bạn sử dụng Dịch vụ.",
-            "sections": {
-                "collection": {
-                    "title": "1. Thu thập và sử dụng dữ liệu cá nhân của bạn",
-                    "content": "Trong khi sử dụng Dịch vụ của Chúng tôi, Chúng tôi có thể yêu cầu Bạn cung cấp một số thông tin nhận dạng cá nhân có thể được dùng để liên hệ hoặc xác định danh tính của Bạn."
+        privacy: {
+            title: "Chính sách quyền riêng tư",
+            lastUpdated: "Cập nhật lần cuối: ngày 25 tháng 10 năm 2026",
+            intro: "MyAnimeDex (\"chúng tôi\") là ứng dụng theo dõi anime. Chính sách này giải thích những dữ liệu chúng tôi thu thập khi bạn sử dụng ứng dụng và trang web MyAnimeDex, lý do chúng tôi thu thập, chúng tôi chia sẻ dữ liệu với ai và những lựa chọn mà bạn có.",
+            sections: {
+                collection: {
+                    title: "1. Dữ liệu chúng tôi thu thập",
+                    content: "• Dữ liệu tài khoản: địa chỉ email, tên người dùng của bạn và ảnh hồ sơ nếu bạn thêm. Nếu bạn đăng nhập bằng Google hoặc Apple, chúng tôi nhận địa chỉ email mà họ chia sẻ với chúng tôi (Apple có thể cung cấp cho chúng tôi một địa chỉ chuyển tiếp riêng tư).\n• Nội dung của bạn: danh sách anime, trạng thái, tiến độ tập, mục yêu thích, điểm chấm, bài đánh giá, danh sách tùy chỉnh, thẻ và ghi chú, kết quả Arena, phiếu bình chọn và phản hồi bạn đưa ra về các gợi ý. Nếu bạn là thành viên Premium, các bản sao danh sách của bạn được lưu giữ làm bản sao lưu.\n• Dữ liệu sử dụng: các màn hình và tính năng bạn sử dụng, phiên bản ứng dụng, mẫu thiết bị, hệ điều hành và ngôn ngữ. Dữ liệu này được liên kết với một mã định danh ngẫu nhiên và, sau khi bạn đăng nhập, với ID tài khoản của bạn. Dữ liệu này không bao giờ bao gồm địa chỉ email của bạn hay nội dung bạn viết.\n• Dữ liệu quảng cáo: khi quảng cáo được hiển thị, Google AdMob thu thập mã định danh quảng cáo của thiết bị, địa chỉ IP của bạn (dùng để xác định vị trí gần đúng) và cách bạn tương tác với quảng cáo.\n• Dữ liệu mua hàng: nếu bạn đăng ký Premium, chúng tôi nhận trạng thái gói đăng ký và lịch sử mua hàng của bạn từ App Store hoặc Google Play thông qua RevenueCat. Chúng tôi không bao giờ thấy thông tin thẻ thanh toán của bạn.\nBạn có thể sử dụng ứng dụng mà không cần tài khoản. Đối với khách, chúng tôi chỉ thu thập dữ liệu sử dụng và dữ liệu quảng cáo nêu trên.",
                 },
-                "usage": {
-                    "title": "2. Sử dụng dữ liệu cá nhân của bạn",
-                    "content": "Công ty có thể sử dụng Dữ liệu cá nhân cho các mục đích sau: cung cấp và duy trì Dịch vụ, quản lý Tài khoản của Bạn và liên hệ với Bạn."
+                usage: {
+                    title: "2. Cách chúng tôi sử dụng dữ liệu của bạn",
+                    content: "Chúng tôi sử dụng dữ liệu của bạn để tạo và vận hành tài khoản của bạn, lưu danh sách và đồng bộ danh sách giữa các thiết bị của bạn, hiển thị hồ sơ và bài đánh giá của bạn cho người dùng khác, gửi các lời nhắc tập phim mà bạn bật, cung cấp các tính năng Premium và bản sao lưu, tìm hiểu cách ứng dụng được sử dụng để khắc phục sự cố và cải thiện ứng dụng, và hiển thị quảng cáo trong phiên bản miễn phí. Chúng tôi không bán dữ liệu cá nhân của bạn.",
                 },
-                "security": {
-                    "title": "3. Bảo mật dữ liệu cá nhân của bạn",
-                    "content": "Việc bảo mật Dữ liệu cá nhân của Bạn rất quan trọng với Chúng tôi, nhưng hãy nhớ rằng không có phương thức truyền tải qua Internet hay phương thức lưu trữ điện tử nào an toàn 100%."
+                thirdParty: {
+                    title: "3. Các dịch vụ chúng tôi sử dụng",
+                    content: "• Supabase: cơ sở dữ liệu, đăng nhập và lưu trữ tệp.\n• AniList: thông tin anime. Nếu bạn nhập danh sách từ AniList, tên người dùng AniList công khai của bạn sẽ được gửi đến AniList.\n• Google AdMob: quảng cáo.\n• RevenueCat: gói đăng ký Premium.\n• PostHog (máy chủ tại EU): phân tích sản phẩm.\n• Google Sign-In và Sign in with Apple: đăng nhập.\n• Google Translate: dịch phần tóm tắt nội dung anime. Chỉ văn bản tóm tắt được gửi đi.\nMỗi dịch vụ này xử lý dữ liệu theo chính sách quyền riêng tư của riêng mình.",
                 },
-                "deletion": {
-                    "title": "5. Xóa tài khoản",
-                    "content": "Bạn có quyền yêu cầu xóa tài khoản và dữ liệu liên quan. Bạn có thể xóa tài khoản trực tiếp trong ứng dụng qua Hồ sơ > Vùng nguy hiểm. Thao tác này là vĩnh viễn."
-                }
-            }
+                ads: {
+                    title: "4. Quảng cáo và theo dõi",
+                    content: "Phiên bản miễn phí hiển thị quảng cáo từ Google AdMob. Trên iPhone và iPad, chúng tôi xin phép bạn trước khi sử dụng mã định danh quảng cáo của bạn; nếu bạn từ chối, chỉ quảng cáo không được cá nhân hóa mới được hiển thị. Trên Android, bạn có thể đặt lại hoặc xóa ID quảng cáo trong phần cài đặt thiết bị. Thành viên Premium không thấy quảng cáo.",
+                },
+                device: {
+                    title: "5. Quyền truy cập trên thiết bị của bạn",
+                    content: "• Thông báo: lời nhắc tập phim và lời nhắc dùng thử được lên lịch trên thiết bị của bạn và chỉ được gửi nếu bạn cho phép thông báo.\n• Lịch: chúng tôi chỉ thêm giờ chiếu vào lịch trên điện thoại của bạn khi bạn nhấn \"Thêm vào lịch\". Chúng tôi không đọc hay tải lên các sự kiện trong lịch của bạn.\n• Máy ảnh và ảnh: chỉ được dùng để chụp hoặc chọn ảnh hồ sơ.\nBạn có thể tắt các quyền này bất cứ lúc nào trong phần cài đặt thiết bị.",
+                },
+                public: {
+                    title: "6. Những gì người dùng khác có thể thấy",
+                    content: "Tên người dùng, ảnh hồ sơ, cấp, khu trưng bày trên hồ sơ (chẳng hạn Top 10 của bạn và thẻ thống kê, nếu bạn bật), bài đánh giá, các danh sách bạn chia sẻ và hoạt động xem của bạn trong Nhịp cộng đồng đều hiển thị với người dùng khác. Địa chỉ email, ghi chú, thẻ và bản sao lưu của bạn là riêng tư.",
+                },
+                retention: {
+                    title: "7. Bảo mật, lưu giữ và xóa dữ liệu",
+                    content: "Dữ liệu của bạn được truyền qua kết nối được mã hóa và được bảo vệ bằng các quy tắc truy cập để chỉ bạn mới có thể thay đổi. Chúng tôi lưu giữ dữ liệu của bạn chừng nào tài khoản của bạn còn tồn tại, và chỉ giữ lại 7 bản sao lưu gần nhất. Bạn có thể xóa tài khoản bất cứ lúc nào trong ứng dụng (Hồ sơ > Vùng nguy hiểm > Xóa tài khoản) hoặc theo hướng dẫn tại myanimedex.com/delete-account. Thao tác này sẽ xóa vĩnh viễn tài khoản, danh sách, bài đánh giá, bản sao lưu và các nội dung khác của bạn khỏi cơ sở dữ liệu của chúng tôi. Để xóa cả tệp ảnh hồ sơ hoặc dữ liệu phân tích của bạn, hãy gửi email cho chúng tôi và chúng tôi sẽ xóa chúng.",
+                },
+                children: {
+                    title: "8. Trẻ em",
+                    content: "MyAnimeDex không hướng đến trẻ em dưới 13 tuổi và chúng tôi không cố ý thu thập dữ liệu cá nhân của trẻ em. Nếu bạn cho rằng một trẻ em đã cung cấp dữ liệu cá nhân cho chúng tôi, hãy liên hệ với chúng tôi và chúng tôi sẽ xóa dữ liệu đó.",
+                },
+                rights: {
+                    title: "9. Quyền của bạn",
+                    content: "Tùy theo nơi bạn sinh sống (ví dụ theo GDPR hoặc KVKK), bạn có thể yêu cầu chúng tôi cho bạn truy cập, chỉnh sửa, xuất hoặc xóa dữ liệu của bạn, hoặc phản đối cách chúng tôi xử lý dữ liệu đó. Các nhà cung cấp dịch vụ của chúng tôi có thể xử lý dữ liệu bên ngoài quốc gia của bạn, bao gồm cả tại EU và Hoa Kỳ.",
+                },
+                contact: {
+                    title: "10. Liên hệ và thay đổi",
+                    content: "Nếu có câu hỏi hoặc yêu cầu, hãy gửi email đến support@myanimedex.com. Khi thay đổi chính sách này, chúng tôi sẽ cập nhật ngày ở đầu trang này.",
+                },
+            },
         },
         "help": {
             "title": "Trợ giúp & Hỗ trợ",
@@ -9188,6 +9855,7 @@ export const translations = {
                 "broadcastTime": "Xem giờ chiếu chính xác và đếm ngược trực tiếp cho từng anime. Không bỏ lỡ tập nào!",
                 "dayTabs": "Chuyển giữa các ngày để xem lịch chiếu anime của bất kỳ ngày nào trong tuần.",
                 "favoritesToggle": "Lọc lịch chiếu chỉ hiện anime yêu thích. Tìm nhanh những gì bạn quan tâm!",
+                "addToList": "Thêm anime này vào danh sách để theo dõi tập và nhận nhắc nhở khi có tập mới.",
                 "episodeControls": "Dùng nút - và + để theo dõi tiến độ tập. Số tập cập nhật ngay lập tức!",
                 "addListButton": "Chạm + để tạo danh sách anime riêng mới.",
                 "tabFilter": "Chuyển giữa danh sách của bạn và danh sách được chia sẻ với bạn.",
@@ -9196,6 +9864,23 @@ export const translations = {
         }
     },
     th: {
+        recap: {"bannerTitle":"ปี %{year} ของคุณในโลกอนิเมะ","bannerSub":"ดูปีของคุณแล้วแชร์","preparing":"กำลังเตรียมสรุปของคุณ…","loadError":"โหลดสรุปไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง","tapHint":"แตะเพื่อไปต่อ","introTitle":"ปีของคุณ\nกับอนิเมะ","introSub":"มาย้อนดูอนิเมะที่ทำให้ปีนี้ของคุณพิเศษกัน","countTitle":"ปีนี้คุณดูไป","watchedLabel":"เรื่อง","busiestMonth":"เดือนที่คุณดูมากที่สุดคือ%{month}","timeTitle":"เวลาที่คุ้มค่า","episodesLabel":"ตอน","hoursLine":"≈ %{hours} ชั่วโมงของอนิเมะ","daysLine":"เท่ากับดูต่อเนื่องประมาณ %{days} วันเต็ม!","estimateNote":"ประมาณการจากลิสต์ของคุณ","genresTitle":"แนวที่คุณชอบที่สุด","animeCount":"%{count} เรื่อง","studioTitle":"สตูดิโอแห่งปีของคุณ","studioLine":"อนิเมะที่คุณดู %{count} เรื่องมาจากสตูดิโอนี้","firstTitle":"จุดเริ่มต้นของทุกอย่าง","firstSub":"อนิเมะเรื่องแรกที่คุณเพิ่มในปีนี้","topRatedTitle":"เรื่องที่คุณให้คะแนนสูงสุด","arenaTitle":"แชมป์อารีน่าของคุณ","arenaLine":"คว้าแชมป์ %{wins} ครั้งจาก %{played} ศึกอารีน่า","summaryTitle":"ปี %{year} ของฉันในโลกอนิเมะ","statWatched":"อนิเมะ","statEpisodes":"ตอน","statHours":"ชั่วโมง","topGenres":"แนวยอดนิยม","statStudio":"สตูดิโอ","statTopRated":"คะแนนสูงสุด","statFirst":"เรื่องแรกของปี","share":"แชร์สรุปของฉัน","shareText":"ปี %{year} ของฉันในโลกอนิเมะ: %{watched} เรื่อง, %{episodes} ตอน #MyAnimeDex","tooSmallTitle":"สรุปของคุณยังต้องการอนิเมะอีกนิด","tooSmallBody":"เพิ่มอนิเมะที่คุณดูในปี %{year} อย่างน้อย %{count} เรื่องลงในลิสต์เพื่อปลดล็อกสรุป","tooSmallCta":"ค้นหาอนิเมะ","firstAddedOn":"เพิ่มเมื่อ %{date}","getYours":"ดูของคุณได้ที่","tileCompleted":"ดูจบ","tileAdded":"เพิ่ม","tileFavorites":"รายการโปรด"},
+        offline: {
+            title: "ออฟไลน์",
+            savedData: "กำลังแสดงข้อมูลที่บันทึกไว้",
+            pending: { one: "1 การเปลี่ยนแปลงจะซิงค์ภายหลัง", other: "{{count}} การเปลี่ยนแปลงจะซิงค์ภายหลัง" },
+            details: "รายการของคุณและอนิเมะที่เคยเปิดใช้งานได้แบบออฟไลน์ การค้นหา อารีน่า และการแชร์ต้องใช้การเชื่อมต่อ",
+            backOnline: "กลับมาออนไลน์แล้ว",
+            synced: { one: "ซิงค์ 1 การเปลี่ยนแปลงแล้ว", other: "ซิงค์ {{count}} การเปลี่ยนแปลงแล้ว" },
+            syncFailed: { one: "บันทึก 1 การเปลี่ยนแปลงไม่สำเร็จ", other: "บันทึก {{count}} การเปลี่ยนแปลงไม่สำเร็จ" },
+            needsConnection: "ต้องใช้การเชื่อมต่ออินเทอร์เน็ต",
+            detailUnavailable: "อนิเมะนี้ยังไม่ได้บันทึกไว้สำหรับออฟไลน์ จะโหลดเมื่อกลับมาออนไลน์",
+            searchUnavailable: "การค้นหาต้องใช้อินเทอร์เน็ต รายการของคุณยังใช้งานได้แบบออฟไลน์",
+            updateFailed: "บันทึกการเปลี่ยนแปลงไม่สำเร็จ โปรดลองอีกครั้ง",
+            loadFailed: "โหลดไม่สำเร็จ โปรดลองอีกครั้ง",
+            retry: "ลองอีกครั้ง",
+            goBack: "ย้อนกลับ",
+        },
         "pulse": {
             "title": "ชีพจรคอมมู",
             "watching": "{user} เริ่มดู {anime}",
@@ -9281,7 +9966,15 @@ export const translations = {
                 "ecchi": "Ecchi"
             }
         },
+        "ads": { "label": "โฆษณา", "privacyOptions": "ตัวเลือกความเป็นส่วนตัวของโฆษณา" },
+        "onboarding": { "airingTitle": "กำลังออกอากาศ: แตะเรื่องที่คุณกำลังดู", "popularTitle": "ยอดนิยม: แตะเรื่องที่คุณดูแล้ว", "title": "คุณดูอนิเมะเรื่องไหนมาแล้วบ้าง?", "subtitle": "เลือกอย่างน้อย %{count} เรื่อง แล้วเราจะเริ่มลิสต์ของคุณจากเรื่องเหล่านั้น", "skip": "ข้าม", "continue": "ต่อไป (%{count})", "pickMore": "เลือกอีก %{count} เรื่อง", "loadError": "โหลดอนิเมะไม่สำเร็จ คุณข้ามไปก่อนแล้วเพิ่มทีหลังได้" },
         "guest": {
+            "reason_guest_list": "สร้างบัญชีฟรีเพื่อเก็บลิสต์ของคุณให้ปลอดภัย",
+            "list_banner": "สำรองลิสต์ของคุณและใช้ได้ทุกอุปกรณ์ ล็อกอินฟรี",
+            "list_prompt_title": "อย่าทำลิสต์หาย",
+            "list_prompt_message": "ลิสต์ของคุณอยู่ในอุปกรณ์นี้เท่านั้น สร้างบัญชีฟรีเพื่อสำรองและใช้งานได้ทุกอุปกรณ์",
+            "list_prompt_signup": "สร้างบัญชี",
+            "list_prompt_later": "ไว้ทีหลัง",
             "reason_default": "ล็อกอินเพื่อไปต่อ",
             "reason_favorite": "ล็อกอินเพื่อเพิ่มเป็นรายการโปรด",
             "reason_list": "ล็อกอินเพื่อเพิ่มลงลิสต์",
@@ -9356,7 +10049,7 @@ export const translations = {
             "hero_title_1": "สวมมงกุฎให้",
             "hero_title_2": "แชมป์ของคุณ",
             "hero_desc": "สองตำนานเข้าสู่สนาม รอดได้แค่หนึ่ง! โหวตในสายการแข่งขันแล้วสวมมงกุฎให้อนิเมะสุดยอด!",
-            "categories_count": "20 หมวด",
+            "categories_count": "{count} หมวด",
             "tournament_mode": "ศึกแพ้คัดออก",
             "contenders_badge": "+1,000 ผู้เข้าชิง",
             "quit_title": "ออกจากศึก",
@@ -9767,6 +10460,11 @@ export const translations = {
             "showLess": "ซ่อนเรื่องที่คนดูน้อยกว่า",
             "inYourList": "อยู่ในลิสต์ของคุณ",
             "remindersLabel": "แจ้งเตือนตอนใหม่",
+            "reminderPromptTitle": "อย่าพลาดตอนใหม่",
+            "reminderPromptBody": "ต้องการรับการแจ้งเตือนเมื่ออนิเมะในลิสต์ของคุณมีตอนใหม่ไหม?",
+            "reminderPromptBodyAiring": "%{title} กำลังออกอากาศ ต้องการรับการแจ้งเตือนทุกครั้งที่มีตอนใหม่ไหม?",
+            "reminderPromptYes": "ใช่ แจ้งเตือนฉัน",
+            "reminderPromptNo": "ไว้ทีหลัง",
             "remindersOnTitle": "เปิดการแจ้งเตือนแล้ว",
             "remindersOnBody": "เราจะแจ้งเตือนเมื่อเรื่องโปรดของคุณมีตอนใหม่ฉาย",
             "remindersOffTitle": "ปิดการแจ้งเตือนแล้ว",
@@ -9910,6 +10608,7 @@ export const translations = {
             "leaveList": "ออกจากลิสต์",
             "confirmLeave": "แน่ใจไหมว่าจะออกจากลิสต์นี้?"
         },
+        "share": {"list": "ดูลิสต์อนิเมะ “%{title}” ของฉันบน MyAnimeDex", "anime": "ดู %{title} บน MyAnimeDex", "arena": "%{name} คือแชมป์อนิเมะอารีนาของฉัน!", "button": "แชร์", "more": "…และอีก %{count} เรื่อง"},
         "lists": {
             "by": "โดย",
             "items": "รายการ",
@@ -9951,10 +10650,6 @@ export const translations = {
             "message": "ผู้ให้บริการข้อมูลของเราไม่ตอบสนอง ลองใหม่อีกสักครู่",
             "retry": "ลองใหม่"
         },
-        "offline": {
-            "title": "ไม่มีการเชื่อมต่ออินเทอร์เน็ต",
-            "message": "บางฟีเจอร์อาจใช้งานไม่ได้"
-        },
         "terms": {
             "title": "ข้อกำหนดการให้บริการ",
             "readAppleEula": "อ่าน Apple Standard EULA",
@@ -9979,28 +10674,52 @@ export const translations = {
                 }
             }
         },
-        "privacy": {
-            "title": "นโยบายความเป็นส่วนตัว",
-            "lastUpdated": "อัปเดตล่าสุด: 22 ธันวาคม 2025",
-            "intro": "นโยบายความเป็นส่วนตัวนี้อธิบายนโยบายและขั้นตอนของเราเกี่ยวกับการเก็บรวบรวม การใช้ และการเปิดเผยข้อมูลของคุณเมื่อคุณใช้บริการ",
-            "sections": {
-                "collection": {
-                    "title": "1. การเก็บรวบรวมและการใช้ข้อมูลส่วนบุคคลของคุณ",
-                    "content": "ขณะใช้บริการของเรา เราอาจขอให้คุณให้ข้อมูลที่สามารถระบุตัวตนได้บางอย่าง ซึ่งอาจใช้เพื่อติดต่อหรือระบุตัวตนของคุณ"
+        privacy: {
+            title: "นโยบายความเป็นส่วนตัว",
+            lastUpdated: "อัปเดตล่าสุด: 25 ตุลาคม 2026",
+            intro: "MyAnimeDex (\"เรา\") เป็นแอปสำหรับติดตามอนิเมะ นโยบายนี้อธิบายว่าเราเก็บรวบรวมข้อมูลใดบ้างเมื่อคุณใช้แอปและเว็บไซต์ MyAnimeDex เหตุผลที่เราเก็บรวบรวม เราแบ่งปันข้อมูลกับใคร และทางเลือกที่คุณมี",
+            sections: {
+                collection: {
+                    title: "1. ข้อมูลที่เราเก็บรวบรวม",
+                    content: "• ข้อมูลบัญชี: อีเมล ชื่อผู้ใช้ และรูปโปรไฟล์ของคุณ (หากคุณเพิ่มไว้) หากคุณล็อกอินด้วย Google หรือ Apple เราจะได้รับอีเมลที่ผู้ให้บริการดังกล่าวแบ่งปันให้เรา (Apple อาจให้อีเมลส่งต่อแบบส่วนตัวแก่เรา)\n• เนื้อหาของคุณ: ลิสต์อนิเมะ สถานะ ความคืบหน้าของตอน รายการโปรด คะแนน รีวิว ลิสต์ที่คุณสร้างเอง แท็กและโน้ต ผล Arena การโหวตในโพล และความคิดเห็นที่คุณให้ต่อคำแนะนำ หากคุณเป็นสมาชิก Premium เราจะเก็บสำเนาลิสต์ของคุณไว้เป็นข้อมูลสำรอง\n• ข้อมูลการใช้งาน: หน้าจอและฟีเจอร์ที่คุณใช้ เวอร์ชันแอป รุ่นอุปกรณ์ ระบบปฏิบัติการ และภาษา ข้อมูลนี้เชื่อมโยงกับตัวระบุแบบสุ่ม และเมื่อคุณล็อกอินแล้วจะเชื่อมโยงกับ ID บัญชีของคุณด้วย ข้อมูลนี้ไม่รวมอีเมลของคุณหรือข้อความที่คุณเขียนในทุกกรณี\n• ข้อมูลโฆษณา: เมื่อมีการแสดงโฆษณา Google AdMob จะเก็บรวบรวมตัวระบุโฆษณาของอุปกรณ์คุณ ที่อยู่ IP ของคุณ (ใช้ระบุตำแหน่งโดยประมาณ) และวิธีที่คุณโต้ตอบกับโฆษณา\n• ข้อมูลการซื้อ: หากคุณสมัคร Premium เราจะได้รับสถานะการสมัครและประวัติการซื้อของคุณจาก App Store หรือ Google Play ผ่าน RevenueCat เราไม่เคยเห็นรายละเอียดบัตรชำระเงินของคุณ\nคุณสามารถใช้แอปได้โดยไม่ต้องมีบัญชี สำหรับผู้ใช้ที่ไม่ได้ล็อกอิน เราเก็บเฉพาะข้อมูลการใช้งานและข้อมูลโฆษณาข้างต้นเท่านั้น",
                 },
-                "usage": {
-                    "title": "2. การใช้ข้อมูลส่วนบุคคลของคุณ",
-                    "content": "บริษัทอาจใช้ข้อมูลส่วนบุคคลเพื่อวัตถุประสงค์ต่อไปนี้: เพื่อให้บริการและดูแลบริการของเรา เพื่อจัดการบัญชีของคุณ และเพื่อติดต่อคุณ"
+                usage: {
+                    title: "2. วิธีที่เราใช้ข้อมูลของคุณ",
+                    content: "เราใช้ข้อมูลของคุณเพื่อสร้างและดูแลบัญชีของคุณ บันทึกลิสต์ของคุณและซิงค์ข้ามอุปกรณ์ของคุณ แสดงโปรไฟล์และรีวิวของคุณต่อผู้ใช้อื่น ส่งการแจ้งเตือนตอนใหม่ที่คุณเปิดไว้ ให้บริการฟีเจอร์ Premium และการสำรองข้อมูล ทำความเข้าใจวิธีการใช้งานแอปเพื่อแก้ไขปัญหาและปรับปรุงแอป และแสดงโฆษณาในเวอร์ชันฟรี เราไม่ขายข้อมูลส่วนบุคคลของคุณ",
                 },
-                "security": {
-                    "title": "3. ความปลอดภัยของข้อมูลส่วนบุคคลของคุณ",
-                    "content": "ความปลอดภัยของข้อมูลส่วนบุคคลของคุณเป็นสิ่งสำคัญสำหรับเรา แต่โปรดทราบว่าไม่มีวิธีการส่งข้อมูลผ่านอินเทอร์เน็ตหรือวิธีการจัดเก็บข้อมูลอิเล็กทรอนิกส์ใดที่ปลอดภัย 100%"
+                thirdParty: {
+                    title: "3. บริการที่เราใช้",
+                    content: "• Supabase: ฐานข้อมูล การล็อกอิน และการจัดเก็บไฟล์\n• AniList: ข้อมูลอนิเมะ หากคุณนำเข้าลิสต์จาก AniList ชื่อผู้ใช้ AniList สาธารณะของคุณจะถูกส่งไปยัง AniList\n• Google AdMob: โฆษณา\n• RevenueCat: การสมัคร Premium\n• PostHog (เซิร์ฟเวอร์ในสหภาพยุโรป): การวิเคราะห์การใช้งานผลิตภัณฑ์\n• Google Sign-In และ Sign in with Apple: การล็อกอิน\n• Google Translate: การแปลเรื่องย่ออนิเมะ โดยจะส่งเฉพาะข้อความเรื่องย่อเท่านั้น\nบริการเหล่านี้แต่ละรายจัดการข้อมูลตามนโยบายความเป็นส่วนตัวของตนเอง",
                 },
-                "deletion": {
-                    "title": "5. การลบบัญชี",
-                    "content": "คุณมีสิทธิ์ขอให้ลบบัญชีและข้อมูลที่เกี่ยวข้องของคุณ คุณสามารถลบบัญชีได้โดยตรงภายในแอปผ่าน โปรไฟล์ > โซนอันตราย การดำเนินการนี้เป็นการถาวร"
-                }
-            }
+                ads: {
+                    title: "4. โฆษณาและการติดตาม",
+                    content: "เวอร์ชันฟรีแสดงโฆษณาจาก Google AdMob บน iPhone และ iPad เราจะขออนุญาตจากคุณก่อนใช้ตัวระบุโฆษณาของคุณ หากคุณปฏิเสธ จะแสดงเฉพาะโฆษณาที่ไม่ปรับตามบุคคลเท่านั้น บน Android คุณสามารถรีเซ็ตหรือลบรหัสโฆษณาได้ในการตั้งค่าเครื่อง สมาชิก Premium จะไม่เห็นโฆษณา",
+                },
+                device: {
+                    title: "5. สิทธิ์การเข้าถึงบนอุปกรณ์ของคุณ",
+                    content: "• การแจ้งเตือน: การแจ้งเตือนตอนใหม่และการแจ้งเตือนช่วงทดลองใช้จะตั้งเวลาไว้บนอุปกรณ์ของคุณ และจะส่งก็ต่อเมื่อคุณอนุญาตการแจ้งเตือนเท่านั้น\n• ปฏิทิน: เราจะเพิ่มเวลาฉายลงในปฏิทินของโทรศัพท์คุณเฉพาะเมื่อคุณแตะ \"เพิ่มลงปฏิทิน\" เท่านั้น เราไม่อ่านหรืออัปโหลดกิจกรรมในปฏิทินของคุณ\n• กล้องและรูปภาพ: ใช้เพื่อถ่ายหรือเลือกรูปโปรไฟล์เท่านั้น\nคุณสามารถปิดสิทธิ์เหล่านี้ได้ทุกเมื่อในการตั้งค่าเครื่อง",
+                },
+                public: {
+                    title: "6. สิ่งที่ผู้ใช้อื่นมองเห็นได้",
+                    content: "ชื่อผู้ใช้ รูปโปรไฟล์ เลเวล โชว์เคสบนโปรไฟล์ (เช่น Top 10 ของคุณและการ์ดสถิติ หากคุณเปิดไว้) รีวิว ลิสต์ที่คุณแชร์ และกิจกรรมการดูของคุณใน ชีพจรคอมมู จะมองเห็นได้โดยผู้ใช้อื่น ส่วนอีเมล โน้ต แท็ก และข้อมูลสำรองของคุณเป็นข้อมูลส่วนตัว",
+                },
+                retention: {
+                    title: "7. ความปลอดภัย การเก็บรักษา และการลบข้อมูล",
+                    content: "ข้อมูลของคุณถูกส่งผ่านการเชื่อมต่อที่เข้ารหัส และได้รับการปกป้องด้วยกฎการเข้าถึงเพื่อให้มีเพียงคุณเท่านั้นที่เปลี่ยนแปลงได้ เราเก็บข้อมูลของคุณไว้ตราบเท่าที่บัญชีของคุณยังคงอยู่ และเก็บข้อมูลสำรองไว้เพียง 7 ชุดล่าสุดเท่านั้น คุณสามารถลบบัญชีได้ทุกเมื่อในแอป (โปรไฟล์ > โซนอันตราย > ลบบัญชี) หรือตามที่อธิบายไว้ที่ myanimedex.com/delete-account การดำเนินการนี้จะลบบัญชี ลิสต์ รีวิว ข้อมูลสำรอง และเนื้อหาอื่นๆ ของคุณออกจากฐานข้อมูลของเราอย่างถาวร หากต้องการลบไฟล์รูปโปรไฟล์หรือข้อมูลการวิเคราะห์ของคุณด้วย โปรดส่งอีเมลถึงเรา แล้วเราจะลบให้",
+                },
+                children: {
+                    title: "8. เด็ก",
+                    content: "MyAnimeDex ไม่ได้มุ่งเป้าไปที่เด็กอายุต่ำกว่า 13 ปี และเราไม่ได้เก็บรวบรวมข้อมูลส่วนบุคคลของเด็กโดยรู้ตัว หากคุณเชื่อว่ามีเด็กให้ข้อมูลส่วนบุคคลแก่เรา โปรดติดต่อเรา แล้วเราจะลบข้อมูลนั้น",
+                },
+                rights: {
+                    title: "9. สิทธิของคุณ",
+                    content: "ขึ้นอยู่กับประเทศที่คุณอาศัยอยู่ (เช่น ภายใต้ GDPR หรือ KVKK) คุณสามารถขอให้เราให้คุณเข้าถึง แก้ไข ส่งออก หรือลบข้อมูลของคุณ หรือคัดค้านวิธีที่เราประมวลผลข้อมูลได้ ผู้ให้บริการของเราอาจประมวลผลข้อมูลนอกประเทศของคุณ รวมถึงในสหภาพยุโรปและสหรัฐอเมริกา",
+                },
+                contact: {
+                    title: "10. การติดต่อและการเปลี่ยนแปลง",
+                    content: "หากมีคำถามหรือคำขอ โปรดส่งอีเมลถึง support@myanimedex.com เมื่อเราเปลี่ยนแปลงนโยบายนี้ เราจะอัปเดตวันที่ที่ด้านบนของหน้านี้",
+                },
+            },
         },
         "help": {
             "title": "ช่วยเหลือและซัพพอร์ต",
@@ -10111,6 +10830,7 @@ export const translations = {
                 "broadcastTime": "ดูเวลาออกอากาศที่แน่นอนและนับถอยหลังสดของแต่ละเรื่อง ไม่พลาดสักตอน!",
                 "dayTabs": "สลับวันเพื่อดูตารางอนิเมะของวันไหนก็ได้ในสัปดาห์",
                 "favoritesToggle": "กรองตารางให้แสดงเฉพาะอนิเมะเรื่องโปรด หาเรื่องที่สนใจได้ไว!",
+                "addToList": "เพิ่มอนิเมะเรื่องนี้ลงลิสต์เพื่อติดตามตอนและรับการแจ้งเตือนตอนใหม่",
                 "episodeControls": "ใช้ปุ่ม - และ + เพื่อติดตามความคืบหน้าตอน ตัวเลขอัปเดตทันที!",
                 "addListButton": "แตะ + เพื่อสร้างลิสต์อนิเมะใหม่",
                 "tabFilter": "สลับระหว่างลิสต์ของคุณเองกับลิสต์ที่คนอื่นแชร์ให้คุณ",

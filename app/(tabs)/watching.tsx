@@ -24,6 +24,12 @@ import { useWalkthroughTargets, useWalkthroughAutoStart } from '../../context/Wa
 import { useAuth } from '../../context/AuthProvider';
 import { useLanguage } from '../../context/LanguageContext';
 import { useRequireAuth } from '../../hooks/useRequireAuth';
+import { getGuestList, saveGuestEntry, waitForGuestMigration } from '../../lib/guestList';
+import { GuestListBanner } from '../../components/GuestListBanner';
+import { cacheListRows, flushListOutbox, getCachedListRows, ListRow, updateListRow, withPendingChanges } from '../../lib/listSync';
+import { isOnlineNow } from '../../lib/connectivity';
+import { getSessionOfflineAware, isUsingStoredSession } from '../../lib/session';
+import { useOnReconnect } from '../../context/NetworkContext';
 
 const { width } = Dimensions.get('window');
 
@@ -55,7 +61,15 @@ const WatchingListItem = ({
       <Image source={{ uri: item.anime_image }} style={styles.cardImage} />
 
       <View style={styles.cardContent}>
-        <Text style={[styles.title, { color: colors.text }]} numberOfLines={1}>{item.anime_title}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+          <Text style={[styles.title, { color: colors.text, flexShrink: 1 }]} numberOfLines={1}>{item.anime_title}</Text>
+          {(item as any).__pending && (
+            // Saved on this device, waiting for a connection to sync
+            <View style={styles.pendingBadge} accessibilityLabel="pending sync">
+              <Ionicons name="cloud-upload-outline" size={14} color="#000" />
+            </View>
+          )}
+        </View>
         <Text style={styles.episodeInfo} numberOfLines={1}>
           Ep {item.current_episode} / {item.total_episodes || '?'}
         </Text>
@@ -136,25 +150,39 @@ export default function WatchingScreen() {
 
   const fetchData = async () => {
     try {
-      const { data: { session } } = await supabase.auth.getSession();
+      const session = await getSessionOfflineAware();
       if (!session) {
-        // Guest: never show a previous user's data
-        setWatchingList([]);
+        // Guest: their on-device list only, never a previous user's data
+        const guestList = await getGuestList();
+        setWatchingList(guestList.filter(item => item.status === 'watching') as AnimeListItem[]);
         setAvatarUrl(null);
-        setLoading(false);
-        setRefreshing(false);
         return;
       }
 
+      const userId = session.user.id;
+      const isWatching = (row: ListRow) => row.status === 'watching';
+      const byRecent = (a: any, b: any) => String(b.updated_at ?? '').localeCompare(String(a.updated_at ?? ''));
+
+      // Saved copy first: the tab opens instantly and works offline
+      const cached = await getCachedListRows(userId, isWatching);
+      const canQueryServer = isOnlineNow() && !isUsingStoredSession();
+      if (cached.length || !canQueryServer) setWatchingList((cached as AnimeListItem[]).sort(byRecent));
+      if (!canQueryServer) return;
+
+      await waitForGuestMigration();
+      // Queued offline changes go first, so the server's answer already includes them
+      await flushListOutbox(userId).catch(() => { });
       const { data: animeData, error: animeError } = await supabase
         .from('user_anime_list')
         .select('*')
-        .eq('user_id', session.user.id)
+        .eq('user_id', userId)
         .eq('status', 'watching')
         .order('updated_at', { ascending: false });
 
       if (animeError) throw animeError;
-      setWatchingList(animeData || []);
+      await cacheListRows(userId, animeData || [], isWatching);
+      const rows = await withPendingChanges(userId, animeData || [], isWatching);
+      setWatchingList((rows as AnimeListItem[]).sort(byRecent));
 
       const { data: profileData } = await supabase
         .from('profiles')
@@ -197,6 +225,8 @@ export default function WatchingScreen() {
     setRefreshing(true);
     fetchData();
   };
+
+  useOnReconnect(() => fetchData());
 
   const handleCardPress = (item: AnimeListItem) => {
     router.push({
@@ -242,15 +272,20 @@ export default function WatchingScreen() {
         updateData.status = 'completed';
       }
 
-      const { error } = await supabase
-        .from('user_anime_list')
-        .update(updateData)
-        .eq('id', item.id);
+      if (!authSession) {
+        await saveGuestEntry({ anime_id: item.anime_id, ...updateData });
+        return;
+      }
 
-      if (error) throw error;
+      // Without a connection the change is queued and sent later (lib/listSync)
+      const queued = await updateListRow(authSession.user.id, item.anime_id, updateData);
+      // Saved on the device only for now: show the "waiting to sync" mark on the card
+      if (queued && !isCompleted) {
+        setWatchingList(prev => prev.map(i => (i.id === item.id ? { ...i, __pending: true } as AnimeListItem : i)));
+      }
     } catch (error) {
       console.error('Error updating episode:', error);
-      Alert.alert('Error', 'Failed to update episode progress');
+      Alert.alert(t('common.error'), t('offline.updateFailed'));
       setWatchingList(oldList); // Revert
     }
   };
@@ -349,19 +384,8 @@ export default function WatchingScreen() {
           refreshControl={
             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#FACC15" />
           }
+          ListHeaderComponent={!authSession && watchingList.length > 0 ? <GuestListBanner /> : null}
           ListEmptyComponent={
-            !authSession ? (
-              <View style={styles.emptyContainer}>
-                <Ionicons name="person-circle-outline" size={48} color={colors.subtext} />
-                <Text style={[styles.emptySubText, { color: colors.subtext, maxWidth: 280 }]}>{t('guest.watching_empty')}</Text>
-                <TouchableOpacity
-                  style={[styles.signInButton, { backgroundColor: colors.primary }]}
-                  onPress={() => requireAuth('list')}
-                >
-                  <Text style={styles.signInButtonText}>{t('guest.sign_in')}</Text>
-                </TouchableOpacity>
-              </View>
-            ) : (
             <View style={styles.emptyContainer}>
               <Ionicons name={searchQuery ? "search" : "play-circle-outline"} size={48} color={colors.subtext} />
               <Text style={[styles.emptyText, { color: colors.subtext }]}>
@@ -371,7 +395,6 @@ export default function WatchingScreen() {
                 <Text style={[styles.emptySubText, { color: colors.subtext }]}>{t('watchingTab.emptyDesc')}</Text>
               )}
             </View>
-            )
           }
         />
       )}
@@ -380,6 +403,14 @@ export default function WatchingScreen() {
 }
 
 const styles = StyleSheet.create({
+  pendingBadge: {
+    backgroundColor: '#FACC15',
+    borderRadius: 10,
+    width: 22,
+    height: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   container: {
     flex: 1,
   },

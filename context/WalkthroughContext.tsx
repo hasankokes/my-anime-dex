@@ -11,7 +11,7 @@ export interface StepLayout {
     height: number;
 }
 
-export type WalkthroughId = 'home' | 'calendar' | 'watching' | 'lists' | 'favorites';
+export type WalkthroughId = 'home' | 'calendar' | 'watching' | 'lists' | 'favorites' | 'detail';
 
 /** A step with this key has no target: it renders as a centred intro card.
  *  Steps whose target is not on screen (premium-only, web, empty list…) are skipped automatically. */
@@ -38,6 +38,11 @@ const WALKTHROUGH_CONFIGS: Record<WalkthroughId, { stepKeys: string[]; storageKe
     favorites: {
         stepKeys: ['sortButton', 'advancedFilter', 'filterTabs'],
         storageKey: 'walkthrough_favorites_completed',
+    },
+    // One tip on the first anime page: adding to the list is what new users miss
+    detail: {
+        stepKeys: ['addToList'],
+        storageKey: 'walkthrough_detail_completed',
     },
 };
 

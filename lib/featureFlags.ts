@@ -10,7 +10,9 @@ export type FeatureFlag =
     | 'premium_list_tools'
     | 'premium_backup'
     | 'content_cards'
-    | 'import';
+    | 'import'
+    /** The December/January year recap (not premium): a kill switch, on by default */
+    | 'year_recap';
 
 export type AppConfig = Record<FeatureFlag, boolean> & {
     /** Rated anime (reviews) needed before the premium "For you" layer is shown */
@@ -28,6 +30,7 @@ export const DEFAULT_APP_CONFIG: AppConfig = {
     premium_backup: false,
     content_cards: false,
     import: false,
+    year_recap: true,
     smart_recs_min_rated: 5,
 };
 

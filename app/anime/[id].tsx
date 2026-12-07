@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { PosterImage } from '../../components/PosterImage';
-import { ScrollView, TouchableOpacity, ActivityIndicator, Dimensions, Modal, Alert, Platform, TextInput, FlatList, KeyboardAvoidingView, View, Text, StyleSheet } from 'react-native';
+import { ScrollView, TouchableOpacity, ActivityIndicator, Dimensions, Modal, Alert, Platform, TextInput, FlatList, KeyboardAvoidingView, View, Text, StyleSheet, Share } from 'react-native';
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Anime, jikanApi } from '../../lib/jikan';
@@ -20,7 +20,14 @@ import { useInterstitialAd } from '@/hooks/useInterstitialAd';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAuth } from '../../context/AuthProvider';
 import { useRequireAuth } from '../../hooks/useRequireAuth';
+import { useReminderPrompt } from '../../hooks/useReminderPrompt';
+import { useWalkthroughTargets, useWalkthroughAutoStart } from '../../context/WalkthroughContext';
+import { getGuestEntry, isGuestEntryId, removeGuestEntry, saveGuestEntry, shouldPromptGuestSignup, waitForGuestMigration } from '../../lib/guestList';
 import { translateText } from '../../lib/translation';
+import { deleteListRow, getCachedListEntry, saveListRow } from '../../lib/listSync';
+import { isNetworkError, isOnlineNow } from '../../lib/connectivity';
+import { getSessionOfflineAware, isUsingStoredSession } from '../../lib/session';
+import { useNetwork, useOnReconnect } from '../../context/NetworkContext';
 import { analytics } from '../../lib/analytics';
 import { WebView } from 'react-native-webview';
 import YoutubePlayer from "react-native-youtube-iframe";
@@ -74,7 +81,10 @@ const getVideoId = (url: string) => {
   };
 
 const AnimeDetailsScreen = () => {
-  const { id } = useLocalSearchParams();
+  const { id, title: paramTitle, image: paramImage } = useLocalSearchParams<{ id: string; title?: string; image?: string }>();
+  const { isOnline } = useNetwork();
+  // Why the anime couldn't load: no connection (and no saved copy) vs. anything else
+  const [loadFailedOffline, setLoadFailedOffline] = useState(false);
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { colors, isDark } = useTheme();
@@ -96,6 +106,21 @@ const AnimeDetailsScreen = () => {
   const [showTrailerModal, setShowTrailerModal] = useState(false);
   const { session: authSession } = useAuth();
   const requireAuth = useRequireAuth();
+  const askForReminders = useReminderPrompt();
+
+  // One-time tip on the first anime page a user opens: point at "Add to list"
+  const addButtonRef = React.useRef<View>(null);
+  const scrollViewRef = React.useRef<ScrollView>(null);
+  const scrollYRef = React.useRef(0);
+  useWalkthroughTargets('detail', { addToList: addButtonRef }, (dy) => {
+    const y = Math.max(0, scrollYRef.current + dy);
+    if (Math.abs(y - scrollYRef.current) < 1) return false;
+    // Not animated: the tour measures the button right after scrolling, so it must already be in place
+    scrollViewRef.current?.scrollTo({ y, animated: false });
+    scrollYRef.current = y;
+    return true;
+  });
+  useWalkthroughAutoStart('detail', !loading && !!anime && !userEntry?.status, 900);
 
   useEffect(() => {
     const translateSynopsis = async () => {
@@ -127,6 +152,7 @@ const AnimeDetailsScreen = () => {
     try {
       setLoading(true);
       setFetchError(null);
+      setLoadFailedOffline(false);
       // 1. Fetch Anime Details from Jikan / AniList
       const { data: animeData } = await jikanApi.getAnimeDetails(id as string);
       setAnime(animeData);
@@ -139,15 +165,31 @@ const AnimeDetailsScreen = () => {
         from_screen: analytics.previousScreen(),
       });
 
-      // 2. Fetch User Entry from Supabase
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session) {
+      // 2. Fetch User Entry from Supabase (guests: from the on-device list)
+      const session = await getSessionOfflineAware();
+      if (!session) {
+        const guestEntry = await getGuestEntry(String(id));
+        setUserEntry(guestEntry);
+        setEpisodeInput(guestEntry?.current_episode?.toString() || '0');
+      } else if (!isOnlineNow() || isUsingStoredSession()) {
+        // Offline: the saved copy of the list, including changes waiting to sync
+        const cachedEntry = await getCachedListEntry(session.user.id, String(id));
+        setUserEntry(cachedEntry);
+        setEpisodeInput(cachedEntry?.current_episode?.toString() || '0');
+      } else {
+        await waitForGuestMigration();
         const { data: entry, error } = await supabase
           .from('user_anime_list')
           .select('*')
           .eq('user_id', session.user.id)
           .eq('anime_id', id)
           .maybeSingle();
+
+        if (error && isNetworkError(error)) {
+          const cachedEntry = await getCachedListEntry(session.user.id, String(id));
+          setUserEntry(cachedEntry);
+          setEpisodeInput(cachedEntry?.current_episode?.toString() || '0');
+        }
 
         if (entry) {
           setUserEntry(entry);
@@ -181,8 +223,11 @@ const AnimeDetailsScreen = () => {
         }
       }
     } catch (error: any) {
-      console.error('Error fetching data:', error);
-      analytics.track('anime_load_failed', { anime_id: String(id), error: error?.message });
+      const offline = !isOnlineNow() || isNetworkError(error);
+      // Offline is expected, not a bug: keep it out of the dev error overlay
+      (offline ? console.warn : console.error)('Error fetching data:', error);
+      if (!offline) analytics.track('anime_load_failed', { anime_id: String(id), error: error?.message });
+      setLoadFailedOffline(offline);
       setFetchError(error?.message || 'Failed to load anime details.');
     } finally {
       setLoading(false);
@@ -193,21 +238,34 @@ const AnimeDetailsScreen = () => {
     fetchData();
   }, [fetchData]);
 
+  // Opened offline without a saved copy: load as soon as the connection is back
+  useOnReconnect(() => {
+    if (!anime) fetchData();
+  });
+
   // Re-reads this anime's list entry from the DB (used after a guest signs in, so a
   // resumed action works on the user's real saved state instead of the guest's empty one)
   const reloadUserEntry = useCallback(async () => {
-    const { data: { session } } = await supabase.auth.getSession();
-    if (!session || !id) {
-      setUserEntry(null);
-      setEpisodeInput('0');
-      return null;
+    const session = await getSessionOfflineAware();
+    if (!id) return null;
+    if (!session) {
+      const guestEntry = await getGuestEntry(String(id));
+      setUserEntry(guestEntry);
+      setEpisodeInput(guestEntry?.current_episode?.toString() || '0');
+      return guestEntry;
     }
-    const { data: entry } = await supabase
-      .from('user_anime_list')
-      .select('*')
-      .eq('user_id', session.user.id)
-      .eq('anime_id', id)
-      .maybeSingle();
+    await waitForGuestMigration();
+    const { data: fetched, error } = isOnlineNow() && !isUsingStoredSession()
+      ? await supabase
+        .from('user_anime_list')
+        .select('*')
+        .eq('user_id', session.user.id)
+        .eq('anime_id', id)
+        .maybeSingle()
+      : { data: null, error: { message: 'Network request failed' } };
+    const entry = error && isNetworkError(error)
+      ? await getCachedListEntry(session.user.id, String(id))
+      : fetched;
     setUserEntry(entry ?? null);
     setEpisodeInput(entry?.current_episode?.toString() || '0');
     return entry ?? null;
@@ -221,15 +279,48 @@ const AnimeDetailsScreen = () => {
     reloadUserEntry();
   }, [authSession?.user?.id, reloadUserEntry]);
 
+  // Signed in: upsert into user_anime_list. Guest: keep it on this device until they sign in (lib/guestList).
+  // Offline the change is saved on the device and sent when the connection is back (lib/listSync).
+  const saveEntry = async (session: any, row: Record<string, any> & { anime_id: string }) => {
+    if (!session) return saveGuestEntry(row);
+    return saveListRow(session.user.id, row);
+  };
+
+  // A guest who has saved a few anime is asked once to create an account, so the list isn't lost.
+  // Returns true when the prompt was shown (callers then skip the store review dialog).
+  const maybePromptGuestSignup = async () => {
+    if (!(await shouldPromptGuestSignup())) return false;
+    analytics.track('guest_signup_prompt_shown');
+    Alert.alert(t('guest.list_prompt_title'), t('guest.list_prompt_message'), [
+      { text: t('guest.list_prompt_later'), style: 'cancel' },
+      {
+        text: t('guest.list_prompt_signup'),
+        onPress: () => {
+          analytics.track('guest_signup_prompt_accepted');
+          requireAuth('guest_list');
+        },
+      },
+    ]);
+    return true;
+  };
+
+  // The link opens this screen when the app is installed, otherwise a preview page on the website.
+  const shareAnime = async () => {
+    if (!anime) return;
+    const url = `https://myanimedex.com/a/${anime.mal_id}`;
+    try {
+      const result = await Share.share({ message: `${t('share.anime', { title: anime.title_english || anime.title })}\n${url}` });
+      if (result.action === Share.sharedAction) {
+        analytics.track('anime_shared', { anime_id: anime.mal_id.toString() });
+      }
+    } catch { }
+  };
+
   // base: entry to build on (defaults to current state); forceValue: set instead of toggle
   const toggleFavorite = async (base: any = userEntry, forceValue?: boolean) => {
     if (!anime) return;
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) {
-        Alert.alert('Login Required', 'Please log in to add favorites.');
-        return;
-      }
+      const session = await getSessionOfflineAware();
 
       const newIsFavorite = forceValue ?? !base?.is_favorite;
       if (!!base?.is_favorite === newIsFavorite) return; // already in the requested state
@@ -237,32 +328,24 @@ const AnimeDetailsScreen = () => {
       setUserEntry(optimisticEntry); // Optimistic update
 
       const payload = {
-        user_id: session.user.id,
         anime_id: anime.mal_id.toString(),
         anime_title: anime.title_english || anime.title,
         anime_image: anime.images.jpg.large_image_url,
         is_favorite: newIsFavorite,
+        total_episodes: anime.episodes || base?.total_episodes || 0,
         score: anime.score,
         ...metadataFromAnime(anime),
         updated_at: new Date().toISOString(),
       };
 
-      const { error } = await supabase
-        .from('user_anime_list')
-        .upsert({
-          ...base,
-          ...payload
-        }, { onConflict: 'user_id, anime_id' })
-        .select()
-        .single();
-
-      if (error) throw error;
-      analytics.track(newIsFavorite ? 'anime_favorited' : 'anime_unfavorited', { anime_id: anime.mal_id.toString() });
+      await saveEntry(session, { ...base, ...payload });
+      analytics.track(newIsFavorite ? 'anime_favorited' : 'anime_unfavorited', { anime_id: anime.mal_id.toString(), source: 'detail', from_screen: analytics.previousScreen() });
+      if (newIsFavorite && !(await askForReminders(anime)) && !session) maybePromptGuestSignup();
 
     } catch (error) {
       console.error('Error toggling favorite:', error);
       setUserEntry(base); // Revert on error
-      Alert.alert('Error', 'Failed to update favorite.');
+      Alert.alert(t('common.error'), t('offline.updateFailed'));
     }
   };
 
@@ -295,14 +378,9 @@ const AnimeDetailsScreen = () => {
     if (validatedEp === userEntry?.current_episode && newStatus === userEntry?.status && userEntry?.is_favorite) return;
 
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) {
-        // Optionally alert user or just revert
-        return;
-      }
+      const session = await getSessionOfflineAware();
 
       const payload = {
-        user_id: session.user.id,
         anime_id: anime.mal_id.toString(),
         anime_title: anime.title_english || anime.title,
         anime_image: anime.images.jpg.large_image_url,
@@ -315,29 +393,22 @@ const AnimeDetailsScreen = () => {
         updated_at: new Date().toISOString(),
       };
 
-      const { data: newEntry, error } = await supabase
-        .from('user_anime_list')
-        .upsert({
-          ...userEntry,
-          ...payload
-        }, { onConflict: 'user_id, anime_id' })
-        .select()
-        .single();
-
-      if (error) throw error;
+      const newEntry = await saveEntry(session, { ...userEntry, ...payload });
       setUserEntry(newEntry);
-      logPulseActivity(newStatus, userEntry?.status, session, anime);
+      if (session) logPulseActivity(newStatus, userEntry?.status, session, anime);
       analytics.track('anime_episode_progress', {
         anime_id: anime.mal_id.toString(),
         episode: validatedEp,
         total_episodes: totalepisodes,
         status: newStatus,
       });
-      if (newStatus === 'completed' && userEntry?.status !== 'completed') maybeRequestReview('completed');
+      const prompted = !session && (await maybePromptGuestSignup());
+      if (!prompted && newStatus === 'completed' && userEntry?.status !== 'completed') maybeRequestReview('completed');
 
     } catch (error) {
       console.error('Error updating episode:', error);
       setEpisodeInput(userEntry?.current_episode?.toString() || '0');
+      Alert.alert(t('common.error'), t('offline.updateFailed'));
     }
   };
 
@@ -347,14 +418,9 @@ const AnimeDetailsScreen = () => {
 
     try {
       setActionLoading(true);
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) {
-        Alert.alert('Login Required', 'Please log in to manage your list.');
-        return;
-      }
+      const session = await getSessionOfflineAware();
 
       const payload = {
-        user_id: session.user.id,
         anime_id: anime.mal_id.toString(),
         anime_title: anime.title_english || anime.title,
         anime_image: anime.images.jpg.large_image_url,
@@ -367,36 +433,36 @@ const AnimeDetailsScreen = () => {
       };
 
       if (status === 'remove' && !userEntry?.is_favorite) {
-        const { error } = await supabase
-          .from('user_anime_list')
-          .delete()
-          .eq('user_id', session.user.id)
-          .eq('anime_id', anime.mal_id.toString());
-        if (error) throw error;
+        if (session) {
+          await deleteListRow(session.user.id, anime.mal_id.toString());
+        } else {
+          await removeGuestEntry(anime.mal_id.toString());
+        }
         setUserEntry(null);
         setEpisodeInput('0');
-        analytics.track('anime_list_status_changed', { anime_id: anime.mal_id.toString(), from: userEntry?.status ?? null, to: 'remove' });
+        analytics.track('anime_list_status_changed', { anime_id: anime.mal_id.toString(), from: userEntry?.status ?? null, to: 'remove', source: 'detail', from_screen: analytics.previousScreen() });
       } else {
-        const { data: newEntry, error } = await supabase
-          .from('user_anime_list')
-          .upsert({
-            ...userEntry,
-            ...payload,
-            // If manual status update, keep existing episode count unless 'completed' -> max
-            current_episode: status === 'completed' ? (anime.episodes || 0) : (userEntry?.current_episode || 0),
-          }, { onConflict: 'user_id, anime_id' })
-          .select()
-          .single();
+        const newEntry = await saveEntry(session, {
+          ...userEntry,
+          ...payload,
+          // If manual status update, keep existing episode count unless 'completed' -> max
+          current_episode: status === 'completed' ? (anime.episodes || 0) : (userEntry?.current_episode || 0),
+        });
 
-        if (error) throw error;
         setUserEntry(newEntry);
         setEpisodeInput(newEntry.current_episode?.toString() || '0');
-        logPulseActivity(status, userEntry?.status, session, anime);
-        analytics.track('anime_list_status_changed', { anime_id: anime.mal_id.toString(), from: userEntry?.status ?? null, to: status });
+        if (session) logPulseActivity(status, userEntry?.status, session, anime);
+        analytics.track('anime_list_status_changed', { anime_id: anime.mal_id.toString(), from: userEntry?.status ?? null, to: status, source: 'detail', from_screen: analytics.previousScreen() });
 
-        if (status !== 'remove') {
-          // Never stack the review dialog on top of an interstitial; dropping is not a positive moment
-          const isPositive = status !== 'dropped' && status !== userEntry?.status;
+        // Dropping is not a positive moment
+        const isPositive = status !== 'remove' && status !== 'dropped' && status !== userEntry?.status;
+        if (isPositive && (await askForReminders(anime))) {
+          // The one-time reminder question replaces the ad and the other prompts for this action
+        } else if (!session) {
+          // Guests see no ads; the sign-up prompt takes the place of the review dialog when it shows
+          if (!(await maybePromptGuestSignup()) && isPositive) maybeRequestReview(status === 'completed' ? 'completed' : 'list_add');
+        } else if (status !== 'remove') {
+          // Never stack the review dialog on top of an interstitial
           showAdIfNeeded().then(adShown => {
             if (!adShown && isPositive) maybeRequestReview(status === 'completed' ? 'completed' : 'list_add');
           });
@@ -404,7 +470,7 @@ const AnimeDetailsScreen = () => {
       }
     } catch (error) {
       console.error('Error updating status:', error);
-      Alert.alert('Error', 'Failed to update list.');
+      Alert.alert(t('common.error'), t('offline.updateFailed'));
     } finally {
       setActionLoading(false);
     }
@@ -420,25 +486,43 @@ const AnimeDetailsScreen = () => {
   }
 
   if (!anime) {
+    const offline = loadFailedOffline || !isOnline;
     return (
-      <View style={[styles.container, styles.center, { backgroundColor: colors.background, paddingHorizontal: 20 }]}>
+      <View style={[styles.container, styles.center, { backgroundColor: colors.background, paddingHorizontal: 28 }]}>
         <Stack.Screen options={{ headerShown: false }} />
-        <Ionicons name="alert-circle-outline" size={56} color="#EF4444" style={{ marginBottom: 12 }} />
-        <Text style={{ fontSize: 16, fontFamily: 'Poppins_600SemiBold', color: colors.text, textAlign: 'center', marginBottom: 8 }}>
-          {fetchError || 'Anime details could not be loaded.'}
+        {offline && paramImage ? (
+          <PosterImage
+            uri={paramImage}
+            style={{ width: 120, height: 170, borderRadius: 14, marginBottom: 16, opacity: 0.85 }}
+          />
+        ) : (
+          <Ionicons
+            name={offline ? 'cloud-offline-outline' : 'alert-circle-outline'}
+            size={56}
+            color={offline ? colors.subtext : '#EF4444'}
+            style={{ marginBottom: 12 }}
+          />
+        )}
+        {offline && !!paramTitle && (
+          <Text style={{ fontSize: 17, fontFamily: 'Poppins_600SemiBold', color: colors.text, textAlign: 'center', marginBottom: 6 }} numberOfLines={2}>
+            {paramTitle}
+          </Text>
+        )}
+        <Text style={{ fontSize: 14, fontFamily: 'Poppins_500Medium', color: offline ? colors.subtext : colors.text, textAlign: 'center', lineHeight: 20, marginBottom: 8 }}>
+          {offline ? t('offline.detailUnavailable') : t('offline.loadFailed')}
         </Text>
         <View style={{ flexDirection: 'row', gap: 12, marginTop: 12 }}>
           <TouchableOpacity
             style={{ paddingHorizontal: 20, paddingVertical: 10, borderRadius: 10, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border }}
             onPress={() => router.back()}
           >
-            <Text style={{ color: colors.text, fontFamily: 'Poppins_500Medium' }}>Go Back</Text>
+            <Text style={{ color: colors.text, fontFamily: 'Poppins_500Medium' }}>{t('offline.goBack')}</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={{ paddingHorizontal: 20, paddingVertical: 10, borderRadius: 10, backgroundColor: '#FACC15' }}
             onPress={fetchData}
           >
-            <Text style={{ color: '#000', fontFamily: 'Poppins_600SemiBold' }}>Try Again</Text>
+            <Text style={{ color: '#000', fontFamily: 'Poppins_600SemiBold' }}>{t('offline.retry')}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -463,7 +547,13 @@ const AnimeDetailsScreen = () => {
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <Stack.Screen options={{ headerShown: false }} />
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+      <ScrollView
+        ref={scrollViewRef}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
+        onScroll={e => { scrollYRef.current = e.nativeEvent.contentOffset.y; }}
+        scrollEventThrottle={64}
+      >
         {/* Hero Image Section */}
         <View style={styles.heroContainer}>
           <PosterImage
@@ -489,18 +579,21 @@ const AnimeDetailsScreen = () => {
             </BlurView>
           </TouchableOpacity>
 
+          {/* Share Button */}
+          <TouchableOpacity
+            style={[styles.shareButton, { top: insets.top + 10 }]}
+            onPress={shareAnime}
+            accessibilityLabel={t('share.button')}
+          >
+            <BlurView intensity={80} tint={isDark ? "light" : "dark"} style={styles.blurButton}>
+              <Ionicons name="share-outline" size={22} color={isDark ? "#000" : "#FFF"} />
+            </BlurView>
+          </TouchableOpacity>
+
           {/* Favorite Button */}
           <TouchableOpacity
             style={[styles.favButton, { top: insets.top + 10 }]}
-            onPress={() => requireAuth('favorite', async ({ resumed }) => {
-              if (resumed) {
-                // Guest tapped "like": after sign-in, favorite it on top of the saved entry (never un-favorite)
-                const fresh = await reloadUserEntry();
-                await toggleFavorite(fresh, true);
-              } else {
-                await toggleFavorite();
-              }
-            })}
+            onPress={() => toggleFavorite()}
           >
             <BlurView intensity={80} tint={isDark ? "light" : "dark"} style={styles.blurButton}>
               <Ionicons
@@ -570,15 +663,6 @@ const AnimeDetailsScreen = () => {
                 <Text style={{ color: colors.subtext, fontSize: 16 }}>
                   / {anime.episodes || '?'}
                 </Text>
-                {!authSession && (
-                  // Guests can't edit progress: tapping asks them to sign in
-                  <TouchableOpacity
-                    style={StyleSheet.absoluteFill}
-                    onPress={() => requireAuth('list', async ({ resumed }) => {
-                      if (resumed) await reloadUserEntry();
-                    })}
-                  />
-                )}
               </View>
 
               {/* Trailer Box */}
@@ -646,14 +730,13 @@ const AnimeDetailsScreen = () => {
 
           {/* Action Button */}
           <TouchableOpacity
+            ref={addButtonRef as any}
+            {...({ collapsable: false } as any)}
             style={[
               styles.actionButton,
               currentStatus ? styles.actionButtonActive : null
             ]}
-            onPress={() => requireAuth('list', async ({ resumed }) => {
-              if (resumed) await reloadUserEntry();
-              setShowStatusModal(true);
-            })}
+            onPress={() => setShowStatusModal(true)}
             disabled={actionLoading}
           >
             {actionLoading ? (
@@ -684,7 +767,7 @@ const AnimeDetailsScreen = () => {
           </TouchableOpacity>
 
           {/* Tags & note (premium) — only for anime that are in the user's list */}
-          {listTools.enabled && userEntry?.id && (
+          {listTools.enabled && userEntry?.id && !isGuestEntryId(userEntry.id) && (
             <PremiumGate
               feature="premium_list_tools"
               source="anime_tags"
@@ -1114,6 +1197,12 @@ const styles = StyleSheet.create({
   favButton: {
     position: 'absolute',
     right: 20,
+    borderRadius: 22,
+    zIndex: 10,
+  },
+  shareButton: {
+    position: 'absolute',
+    right: 76,
     borderRadius: 22,
     zIndex: 10,
   },

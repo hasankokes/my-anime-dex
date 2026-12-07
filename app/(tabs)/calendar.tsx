@@ -15,6 +15,7 @@ import { CalendarAnimeCard } from '../../components/Calendar/CalendarAnimeCard';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../context/AuthProvider';
 import { useRequireAuth } from '../../hooks/useRequireAuth';
+import { getGuestList } from '../../lib/guestList';
 import { toLocalDateKey, getLocalDayBounds } from '../../lib/dateUtils';
 import { useWalkthroughTargets, useWalkthroughAutoStart } from '../../context/WalkthroughContext';
 import { analytics, queryShape } from '../../lib/analytics';
@@ -173,7 +174,12 @@ export default function CalendarScreen() {
 
     const fetchListStates = useCallback(async () => {
         if (!userId) {
-            setListStates(new Map());
+            // Guest: their on-device list (lib/guestList)
+            const guestList = await getGuestList();
+            setListStates(new Map(guestList.map(entry => [
+                Number(entry.anime_id),
+                entry.is_favorite ? 'favorite' : 'listed',
+            ] as [number, ListState])));
             return;
         }
         try {
@@ -200,44 +206,39 @@ export default function CalendarScreen() {
             setFavoritesOnly(false);
             return;
         }
-        requireAuth('calendar', () => setFavoritesOnly(true));
+        setFavoritesOnly(true);
     };
 
     // --- Episode reminders ---
     const [remindersOn, setRemindersOn] = useState(false);
     const [remindersBusy, setRemindersBusy] = useState(false);
 
-    const toggleReminders = () => {
+    // Guests get reminders too, for their on-device list
+    const toggleReminders = async () => {
         if (remindersBusy) return;
-        requireAuth('calendar', async () => {
-            setRemindersBusy(true);
-            try {
-                if (await getRemindersEnabled()) {
-                    await disableEpisodeReminders();
-                    setRemindersOn(false);
-                    analytics.track('calendar_reminders_toggled', { enabled: false, result: 'disabled' });
-                    Alert.alert(t('calendar.remindersOffTitle'), t('calendar.remindersOffBody'));
-                    return;
-                }
-                // After a resumed sign-in `userId` from this render is still empty
-                const { data } = await supabase.auth.getSession();
-                const uid = data.session?.user?.id;
-                if (!uid) return;
-                const result = await enableEpisodeReminders(uid, notifications.enabled && !notifications.locked);
-                analytics.track('calendar_reminders_toggled', { enabled: result === 'enabled', result });
-                if (result === 'enabled') {
-                    setRemindersOn(true);
-                    Alert.alert(t('calendar.remindersOnTitle'), t('calendar.remindersOnBody'));
-                } else {
-                    Alert.alert(t('calendar.remindersDeniedTitle'), t('calendar.remindersDeniedBody'), [
-                        { text: t('common.cancel'), style: 'cancel' },
-                        { text: t('calendar.openSettings'), onPress: () => Linking.openSettings() },
-                    ]);
-                }
-            } finally {
-                setRemindersBusy(false);
+        setRemindersBusy(true);
+        try {
+            if (await getRemindersEnabled()) {
+                await disableEpisodeReminders();
+                setRemindersOn(false);
+                analytics.track('calendar_reminders_toggled', { enabled: false, result: 'disabled' });
+                Alert.alert(t('calendar.remindersOffTitle'), t('calendar.remindersOffBody'));
+                return;
             }
-        });
+            const result = await enableEpisodeReminders(userId ?? null, notifications.enabled && !notifications.locked);
+            analytics.track('calendar_reminders_toggled', { enabled: result === 'enabled', result });
+            if (result === 'enabled') {
+                setRemindersOn(true);
+                Alert.alert(t('calendar.remindersOnTitle'), t('calendar.remindersOnBody'));
+            } else {
+                Alert.alert(t('calendar.remindersDeniedTitle'), t('calendar.remindersDeniedBody'), [
+                    { text: t('common.cancel'), style: 'cancel' },
+                    { text: t('calendar.openSettings'), onPress: () => Linking.openSettings() },
+                ]);
+            }
+        } finally {
+            setRemindersBusy(false);
+        }
     };
 
     // --- Search ---
