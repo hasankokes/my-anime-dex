@@ -26,6 +26,8 @@ import { ForYouHeroCard } from '../../components/Home/ForYouHeroCard';
 import { AnimePulse } from '../../components/Home/AnimePulse';
 import { DiceRollModal } from '../../components/Home/DiceRollModal';
 import { ArenaHomeBanner } from '../../components/Arena/ArenaHomeBanner';
+import { RecapHomeBanner } from '../../components/Recap/RecapHomeBanner';
+import { useRecapYear } from '../../hooks/useRecapYear';
 import { ContentCardSlot } from '../../components/ContentCard/ContentCardSlot';
 import { useTheme } from '../../context/ThemeContext';
 import { HeaderAvatar } from '../../components/HeaderAvatar';
@@ -41,6 +43,17 @@ import { useRequireAuth } from '../../hooks/useRequireAuth';
 import { useAniListStatus } from '../../hooks/useAniListStatus';
 import { analytics, queryShape } from '../../lib/analytics';
 import { needsOnboarding } from '../../lib/onboarding';
+import { useHomeNativeAd } from '../../hooks/useHomeNativeAd';
+import { NativeAdCard } from '../../components/Home/NativeAdCard';
+
+// The grid under Trending starts on a category drawn once per app launch ("All" included), so it
+// isn't the same list every time. Horror stays out of the draw: not a first impression to force on anyone.
+const RANDOM_CATEGORY_POOL: (number | null)[] = [null, 1, 2, 4, 8, 10, 24, 22, 36];
+const launchCategory = RANDOM_CATEGORY_POOL[Math.floor(Math.random() * RANDOM_CATEGORY_POOL.length)];
+
+// The home grid's native ad takes this position (the 7th card), once there are cards after it
+const NATIVE_AD_INDEX = 6;
+const NATIVE_AD_SLOT = { nativeAdSlot: true } as const;
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -51,6 +64,7 @@ export default function HomeScreen() {
   const { session, avatarUrl, status: authStatus } = useAuth();
   const requireAuth = useRequireAuth();
   const { t } = useLanguage();
+  const recapYear = useRecapYear();
   const { isActive: walkthroughActive, activeWalkthroughId } = useWalkthroughStatus();
   const flatListRef = useRef<FlatList>(null);
 
@@ -122,6 +136,7 @@ export default function HomeScreen() {
   ];
 
   const [animes, setAnimes] = useState<Anime[]>([]);
+  const nativeAd = useHomeNativeAd(authStatus === 'authenticated');
   const [trendingAnimes, setTrendingAnimes] = useState<Anime[]>([]); // Trending State
   const [trendingMode, setTrendingMode] = useState<'trending' | 'season' | 'upcoming'>('trending');
   const [seasonAnimes, setSeasonAnimes] = useState<Anime[]>([]);
@@ -151,7 +166,6 @@ export default function HomeScreen() {
         setSearchText('');
         setActiveQuery('');
         setIsSearching(false);
-        setSelectedCategory(null);
       };
     }, [])
   );
@@ -161,7 +175,11 @@ export default function HomeScreen() {
   const [activeQuery, setActiveQuery] = useState(''); // Text actually searched
   const [isSearching, setIsSearching] = useState(false); // UI mode
   const [isPulseVisible, setIsPulseVisible] = useState(false); // Visibility of community pulse
-  const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<number | null>(launchCategory);
+  // Whether the grid's category is this launch's draw or one the user picked (for analytics)
+  const [categorySource, setCategorySource] = useState<'random' | 'user'>('random');
+  const categoriesScrollRef = useRef<ScrollView>(null);
+  const scrolledToLaunchCategory = useRef(false);
   const searchInputRef = useRef<TextInput>(null);
 
   // Fetch Logic
@@ -423,6 +441,7 @@ export default function HomeScreen() {
     analytics.track('home_section_clicked', { section: 'category_filter', category_id: categoryId });
 
     setSelectedCategory(categoryId);
+    setCategorySource('user');
     setPage(1);
     setHasNextPage(true);
     fetchAnimes(1, true, activeQuery, categoryId);
@@ -614,6 +633,16 @@ export default function HomeScreen() {
 
       {!isSearching && <ContentCardSlot placement="home" style={{ marginTop: 12 }} />}
 
+      {!isSearching && recapYear != null && (
+        <RecapHomeBanner
+          year={recapYear}
+          onPress={() => {
+            analytics.track('home_section_clicked', { section: 'recap_banner' });
+            router.push({ pathname: '/recap', params: { source: 'home' } });
+          }}
+        />
+      )}
+
       {!isSearching && (
         <View ref={arenaRef} collapsable={false}>
           <ArenaHomeBanner
@@ -708,6 +737,7 @@ export default function HomeScreen() {
           {t('home.categories')}
         </Text>
         <ScrollView
+          ref={categoriesScrollRef}
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.categoriesContent}
@@ -716,6 +746,12 @@ export default function HomeScreen() {
             <TouchableOpacity
               key={cat.id || 'all'}
               onPress={() => handleCategorySelect(cat.id)}
+              onLayout={cat.id === launchCategory ? (e) => {
+                // Bring the drawn category's chip into view once, so it's clear what the grid shows
+                if (scrolledToLaunchCategory.current) return;
+                scrolledToLaunchCategory.current = true;
+                categoriesScrollRef.current?.scrollTo({ x: Math.max(0, e.nativeEvent.layout.x - 20), animated: false });
+              } : undefined}
               style={[
                 styles.categoryTab,
                 {
@@ -759,28 +795,41 @@ export default function HomeScreen() {
     );
   }
 
+  // Browsing the grid (not search results) with enough cards: one native ad at NATIVE_AD_INDEX
+  const showGridAd = !!nativeAd && !isSearching && animes.length > NATIVE_AD_INDEX;
+  const gridItems: (Anime | typeof NATIVE_AD_SLOT)[] = showGridAd
+    ? [...animes.slice(0, NATIVE_AD_INDEX), NATIVE_AD_SLOT, ...animes.slice(NATIVE_AD_INDEX)]
+    : animes;
+
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       {FixedHeader()}
       <FlatList
         ref={flatListRef}
         key={`grid-${numColumns}`}
-        data={animes}
-        renderItem={({ item, index }) => (
-          <AnimeCard
-            anime={item}
-            onPress={() => {
-              if (isSearching) {
-                analytics.track('search_result_clicked', { source: 'home', anime_id: String(item.mal_id), position: index, ...queryShape(activeQuery) });
-              } else {
-                analytics.track('home_section_clicked', { section: 'grid', category_id: selectedCategory, anime_id: String(item.mal_id), position: index });
-              }
-              openAnime(item);
-            }}
-            numColumns={numColumns}
-          />
-        )}
-        keyExtractor={(item) => item.mal_id.toString()}
+        data={gridItems}
+        renderItem={({ item, index }) => {
+          if ('nativeAdSlot' in item) {
+            return nativeAd ? <NativeAdCard nativeAd={nativeAd} numColumns={numColumns} /> : null;
+          }
+          // Positions count anime only, as before the ad slot existed
+          const position = showGridAd && index > NATIVE_AD_INDEX ? index - 1 : index;
+          return (
+            <AnimeCard
+              anime={item}
+              onPress={() => {
+                if (isSearching) {
+                  analytics.track('search_result_clicked', { source: 'home', anime_id: String(item.mal_id), position, ...queryShape(activeQuery) });
+                } else {
+                  analytics.track('home_section_clicked', { section: 'grid', category_id: selectedCategory, category_source: categorySource, anime_id: String(item.mal_id), position });
+                }
+                openAnime(item);
+              }}
+              numColumns={numColumns}
+            />
+          );
+        }}
+        keyExtractor={(item) => ('nativeAdSlot' in item ? 'native-ad' : item.mal_id.toString())}
         numColumns={numColumns}
         columnWrapperStyle={styles.columnWrapper}
         contentContainerStyle={[styles.listContent, { paddingTop: 0 }]}

@@ -107,6 +107,14 @@ export default function RootLayout() {
                           }}
                         />
                         <Stack.Screen name="anime/[id]" options={{ headerShown: false }} />
+                        <Stack.Screen
+                          name="recap"
+                          options={{
+                            presentation: 'fullScreenModal',
+                            headerShown: false,
+                            animation: 'fade'
+                          }}
+                        />
 
                         <Stack.Screen
                           name="subscription"

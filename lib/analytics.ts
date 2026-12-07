@@ -108,6 +108,14 @@ export type AnalyticsEvent =
     // Profile / account
     | 'profile_edited'
     | 'stats_viewed'
+    // Year recap: recap_banner_viewed / recap_viewed (`source`), recap_slide_viewed (`slide`, `index`),
+    // recap_completed, recap_shared (`method`), recap_too_small
+    | 'recap_banner_viewed'
+    | 'recap_viewed'
+    | 'recap_slide_viewed'
+    | 'recap_completed'
+    | 'recap_shared'
+    | 'recap_too_small'
     | 'stats_card_updated'
     | 'progress_reset'
     | 'rank_ladder_viewed'
@@ -135,6 +143,9 @@ export type AnalyticsEvent =
     | 'ad_shown'
     | 'ad_failed'
     | 'ad_load_failed'
+    | 'ads_consent_result'
+    | 'native_ad_shown'
+    | 'native_ad_failed'
     | 'reminder_prompt_shown'
     | 'reminder_prompt_answered'
     | 'review_requested'
