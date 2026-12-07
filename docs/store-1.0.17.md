@@ -13,7 +13,7 @@ Google Play: paste the block under "Google Play release notes" into the release'
 ```text
 MyAnimeDex 1.0.17'deki yenilikler
 
-ANİME İLE 2026 YILIN
+2026 ANİME ÖZETİN
 - Yıl özetin: izlediğin anime ve bölümler, saatler, favori türlerin, yılın stüdyosu ve Arena şampiyonun. Tek dokunuşla paylaş.
 
 HESAPSIZ KAYDET
@@ -26,10 +26,10 @@ HESAPSIZ KAYDET
 - Daha hızlı giriş, uygulamada açılan paylaşım linkleri ve hata düzeltmeleri.
 ```
 
-**Promotional Text** (129/170)
+**Promotional Text** (145/170)
 
 ```text
-Anime ile 2026 yılın hazır: izlediğin her şeyi gör ve paylaş. Artık hesap açmadan listene ekle, internet olmadan da listene ulaş.
+MyAnimeDex'te 2026 anime özetin hazır: bu yıl izlediklerini gör ve paylaş. Artık hesap açmadan listeni oluştur, internet olmadan da listene ulaş.
 ```
 
 ---
@@ -54,10 +54,10 @@ IMPROVEMENTS
 - Faster sign-in, share links that open in the app and bug fixes.
 ```
 
-**Promotional Text** (136/170)
+**Promotional Text** (139/170)
 
 ```text
-Your 2026 in Anime is here: see everything you watched this year and share it. Save anime without an account and keep your list offline.
+Your 2026 in anime is ready on MyAnimeDex: see everything you watched and share it. Build your list without an account and open it offline.
 ```
 
 ---
@@ -82,10 +82,10 @@ MyAnimeDex 1.0.17の新機能
 - ログインの高速化、アプリで開く共有リンク、不具合の修正。
 ```
 
-**Promotional Text** (63/170)
+**Promotional Text** (77/170)
 
 ```text
-あなたの2026年アニメまとめが登場。今年見た作品を振り返ってシェアしよう。アカウントなしで保存、オフラインでもリストを確認。
+MyAnimeDexであなたの2026年アニメまとめが完成。今年見た作品を振り返ってシェアしよう。アカウントなしでリスト作成、オフラインでも閲覧できます。
 ```
 
 ---
@@ -110,10 +110,10 @@ MyAnimeDex 1.0.17の新機能
 - Более быстрый вход, ссылки, открывающиеся в приложении, и исправления ошибок.
 ```
 
-**Promotional Text** (138/170)
+**Promotional Text** (132/170)
 
 ```text
-Твой 2026 в аниме уже здесь: всё, что ты посмотрел(а) за год, и этим можно поделиться. Сохраняй аниме без аккаунта и смотри список офлайн.
+Твой 2026 в аниме уже ждёт в MyAnimeDex: смотри итоги года и делись ими. Составляй список без аккаунта и открывай его без интернета.
 ```
 
 ---
@@ -138,10 +138,10 @@ VERBESSERUNGEN
 - Schnellere Anmeldung, Links, die in der App öffnen, und Fehlerbehebungen.
 ```
 
-**Promotional Text** (141/170)
+**Promotional Text** (146/170)
 
 ```text
-Dein Anime-Jahr 2026 ist da: sieh dir alles an, was du geschaut hast, und teile es. Speichere Anime ohne Konto und nutze deine Liste offline.
+Dein Anime-Jahr 2026 ist da – in MyAnimeDex: Sieh dir alles an, was du geschaut hast, und teile es. Liste ohne Konto anlegen, auch offline nutzen.
 ```
 
 ---
@@ -169,7 +169,7 @@ Dein Anime-Jahr 2026 ist da: sieh dir alles an, was du geschaut hast, und teile 
 **Promotional Text** (106/170)
 
 ```text
-عامك 2026 مع الأنمي هنا: شاهد كل ما تابعته هذا العام وشاركه. احفظ الأنمي دون حساب وتصفح قائمتك دون إنترنت.
+عامك 2026 مع الأنمي جاهز في MyAnimeDex: شاهد كل ما تابعته وشاركه. أنشئ قائمتك دون حساب وتصفحها دون إنترنت.
 ```
 
 ---
@@ -194,10 +194,10 @@ MEJORAS
 - Inicio de sesión más rápido, enlaces que se abren en la app y correcciones.
 ```
 
-**Promotional Text** (131/170)
+**Promotional Text** (124/170)
 
 ```text
-Ya llegó Tu 2026 en anime: mira todo lo que viste este año y compártelo. Guarda animes sin cuenta y consulta tu lista sin conexión.
+Tu 2026 en anime ya está en MyAnimeDex: mira todo lo que viste y compártelo. Crea tu lista sin cuenta y ábrela sin conexión.
 ```
 
 ---
@@ -222,10 +222,10 @@ MELHORIAS
 - Login mais rápido, links que abrem no app e correções de bugs.
 ```
 
-**Promotional Text** (130/170)
+**Promotional Text** (133/170)
 
 ```text
-Seu 2026 em anime chegou: veja tudo o que você assistiu este ano e compartilhe. Salve animes sem conta e acesse sua lista offline.
+Seu 2026 em anime chegou ao MyAnimeDex: veja tudo o que você assistiu e compartilhe. Monte sua lista sem conta e acesse sem internet.
 ```
 
 ---
@@ -250,10 +250,10 @@ PENINGKATAN
 - Masuk lebih cepat, tautan yang terbuka di aplikasi, dan perbaikan bug.
 ```
 
-**Promotional Text** (141/170)
+**Promotional Text** (134/170)
 
 ```text
-Tahun 2026-mu dalam Anime sudah hadir: lihat semua yang kamu tonton tahun ini dan bagikan. Simpan anime tanpa akun dan buka daftarmu offline.
+Rekap anime 2026-mu sudah ada di MyAnimeDex: lihat semua yang kamu tonton dan bagikan. Buat daftar tanpa akun dan buka tanpa internet.
 ```
 
 ---
@@ -278,10 +278,10 @@ MyAnimeDex 1.0.17 में नया
 - तेज़ साइन-इन, ऐप में खुलने वाले शेयर लिंक और बग फ़िक्स।
 ```
 
-**Promotional Text** (117/170)
+**Promotional Text** (131/170)
 
 ```text
-एनीमे में आपका 2026 आ गया: इस साल देखी हर चीज़ देखें और शेयर करें। बिना अकाउंट एनीमे सेव करें और लिस्ट ऑफ़लाइन देखें।
+MyAnimeDex पर एनीमे में आपका 2026 तैयार है: साल भर में देखा सब कुछ देखें और शेयर करें। बिना अकाउंट लिस्ट बनाएं, बिना इंटरनेट खोलें।
 ```
 
 ---
@@ -306,10 +306,10 @@ AMÉLIORATIONS
 - Connexion plus rapide, liens qui s'ouvrent dans l'app et corrections de bugs.
 ```
 
-**Promotional Text** (146/170)
+**Promotional Text** (150/170)
 
 ```text
-Ton année 2026 en anime est là : revois tout ce que tu as regardé et partage-le. Enregistre des anime sans compte et consulte ta liste hors ligne.
+Ton année 2026 en anime t'attend sur MyAnimeDex : revois tout ce que tu as regardé et partage-le. Crée ta liste sans compte et consulte-la hors ligne.
 ```
 
 ---
@@ -337,7 +337,7 @@ MIGLIORAMENTI
 **Promotional Text** (136/170)
 
 ```text
-Il tuo 2026 in anime è arrivato: rivedi tutto ciò che hai guardato e condividilo. Salva anime senza account e consulta la lista offline.
+Il tuo 2026 in anime è su MyAnimeDex: rivedi tutto ciò che hai guardato e condividilo. Crea la tua lista senza account e aprila offline.
 ```
 
 ---
@@ -362,10 +362,10 @@ ULEPSZENIA
 - Szybsze logowanie, linki otwierane w aplikacji i poprawki błędów.
 ```
 
-**Promotional Text** (129/170)
+**Promotional Text** (134/170)
 
 ```text
-Twój rok 2026 w anime już jest: zobacz wszystko, co obejrzałeś, i udostępnij. Zapisuj anime bez konta i przeglądaj listę offline.
+Twój rok 2026 w anime czeka w MyAnimeDex: zobacz wszystko, co obejrzałeś, i udostępnij. Twórz listę bez konta i przeglądaj ją offline.
 ```
 
 ---
@@ -390,10 +390,10 @@ CẢI THIỆN
 - Đăng nhập nhanh hơn, liên kết mở thẳng trong ứng dụng và sửa lỗi.
 ```
 
-**Promotional Text** (135/170)
+**Promotional Text** (143/170)
 
 ```text
-Tổng kết năm 2026 với anime đã có: xem lại mọi thứ bạn đã xem và chia sẻ. Lưu anime không cần tài khoản, xem danh sách khi ngoại tuyến.
+Năm 2026 với anime của bạn đã có trên MyAnimeDex: xem lại mọi thứ bạn đã xem và chia sẻ. Tạo danh sách không cần tài khoản, xem cả khi offline.
 ```
 
 ---
@@ -418,10 +418,10 @@ Tổng kết năm 2026 với anime đã có: xem lại mọi thứ bạn đã xe
 - เข้าสู่ระบบเร็วขึ้น ลิงก์ที่เปิดในแอป และแก้ไขข้อบกพร่อง
 ```
 
-**Promotional Text** (117/170)
+**Promotional Text** (135/170)
 
 ```text
-ปี 2026 ของคุณกับอนิเมะมาแล้ว: ดูทุกเรื่องที่ดูทั้งปีและแชร์ได้ บันทึกอนิเมะได้โดยไม่ต้องมีบัญชี และดูลิสต์แบบออฟไลน์
+สรุปปี 2026 กับอนิเมะของคุณพร้อมแล้วบน MyAnimeDex: ย้อนดูทุกเรื่องที่ดูและแชร์ได้ สร้างลิสต์ได้โดยไม่ต้องมีบัญชี และเปิดดูได้แม้ออฟไลน์
 ```
 
 ---
@@ -444,7 +444,7 @@ How to see what's new in 1.0.17:
 
 ```text
 <tr-TR>
-ANİME İLE 2026 YILIN
+2026 ANİME ÖZETİN
 - Yıl özetin: izlediğin anime ve bölümler, saatler, favori türlerin, yılın stüdyosu ve Arena şampiyonun. Tek dokunuşla paylaş.
 
 HESAPSIZ KAYDET
