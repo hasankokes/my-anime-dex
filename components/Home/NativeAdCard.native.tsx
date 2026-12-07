@@ -15,11 +15,19 @@ export function NativeAdCard({ nativeAd, numColumns }: { nativeAd: NativeAd; num
     const { t } = useLanguage();
     // Same sizing as AnimeCard: 40 = horizontal padding, 16 = gap between columns
     const cardWidth = (width - 40 - 16 * (numColumns - 1)) / numColumns;
+    const mediaHeight = cardWidth * 1.5;
 
     return (
         <NativeAdView nativeAd={nativeAd} style={[styles.container, { width: cardWidth }]}>
-            <View style={[styles.mediaBox, { height: cardWidth * 1.5, backgroundColor: isDark ? '#1F2937' : '#f0f0f0' }]}>
-                <NativeMediaView style={styles.media} resizeMode="contain" />
+            <View style={[styles.mediaBox, { height: mediaHeight, backgroundColor: isDark ? '#1F2937' : '#f0f0f0' }]}>
+                {/* NativeMediaView adds the ad's own aspectRatio (16:9 for video) to its style; with
+                    percentage sizes Yoga then widened the media view past the card (461pt in a 173pt
+                    card), which AdMob's validator flags as "assets outside native ad view". Exact
+                    numbers plus the box's own ratio keep it inside; resizeMode fits the media. */}
+                <NativeMediaView
+                    style={{ width: cardWidth, height: mediaHeight, aspectRatio: cardWidth / mediaHeight }}
+                    resizeMode="contain"
+                />
                 <View style={[styles.adBadge, { backgroundColor: colors.primary }]}>
                     <Text style={styles.adBadgeText}>{t('ads.label')}</Text>
                 </View>
@@ -44,7 +52,8 @@ export function NativeAdCard({ nativeAd, numColumns }: { nativeAd: NativeAd; num
 
 const styles = StyleSheet.create({
     container: {
-        marginBottom: 24,
+        // 4 less than AnimeCard's 24: info's paddingBottom makes up the difference
+        marginBottom: 20,
     },
     mediaBox: {
         width: '100%',
@@ -52,10 +61,6 @@ const styles = StyleSheet.create({
         overflow: 'hidden',
         marginBottom: 12,
         justifyContent: 'center',
-    },
-    media: {
-        width: '100%',
-        height: '100%',
     },
     adBadge: {
         position: 'absolute',
@@ -72,6 +77,11 @@ const styles = StyleSheet.create({
     },
     info: {
         paddingHorizontal: 4,
+        // The CTA is the last asset and its bottom edge landed 0.33pt below the ad view after
+        // pixel rounding, which the validator also counts as "outside". The space has to be
+        // here, not as padding on NativeAdView: the library sizes Google's ad view to the RN
+        // view's content box, so padding there doesn't make the ad view any taller.
+        paddingBottom: 4,
         gap: 6,
     },
     title: {
