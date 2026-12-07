@@ -23,7 +23,7 @@ HESAPSIZ KAYDET
 - Listen ve açtığın animeler internetsiz de çalışır. Değişikliklerin bağlantı gelince eşitlenir.
 
 İYİLEŞTİRMELER
-- Daha hızlı Google girişi, uygulamada açılan paylaşım linkleri ve hata düzeltmeleri.
+- Daha hızlı giriş, uygulamada açılan paylaşım linkleri ve hata düzeltmeleri.
 ```
 
 **Promotional Text** (129/170)
@@ -51,7 +51,7 @@ OFFLINE MODE
 - Your list and the anime you've opened work offline. Changes sync when you're back online.
 
 IMPROVEMENTS
-- Faster Google sign-in, share links that open in the app and bug fixes.
+- Faster sign-in, share links that open in the app and bug fixes.
 ```
 
 **Promotional Text** (136/170)
@@ -79,7 +79,7 @@ MyAnimeDex 1.0.17の新機能
 - リストと開いたアニメはオフラインでも利用できます。変更はオンライン復帰時に同期されます。
 
 改善
-- Googleログインの高速化、アプリで開く共有リンク、不具合の修正。
+- ログインの高速化、アプリで開く共有リンク、不具合の修正。
 ```
 
 **Promotional Text** (63/170)
@@ -107,7 +107,7 @@ MyAnimeDex 1.0.17の新機能
 - Список и открытые аниме доступны без интернета. Изменения синхронизируются, когда сеть вернётся.
 
 УЛУЧШЕНИЯ
-- Быстрый вход через Google, ссылки, открывающиеся в приложении, и исправления ошибок.
+- Более быстрый вход, ссылки, открывающиеся в приложении, и исправления ошибок.
 ```
 
 **Promotional Text** (138/170)
@@ -135,7 +135,7 @@ OFFLINE-MODUS
 - Deine Liste und geöffnete Anime funktionieren offline. Änderungen werden synchronisiert, sobald du wieder online bist.
 
 VERBESSERUNGEN
-- Schnellere Google-Anmeldung, Links, die in der App öffnen, und Fehlerbehebungen.
+- Schnellere Anmeldung, Links, die in der App öffnen, und Fehlerbehebungen.
 ```
 
 **Promotional Text** (141/170)
@@ -163,7 +163,7 @@ Dein Anime-Jahr 2026 ist da: sieh dir alles an, was du geschaut hast, und teile 
 - قائمتك والأنميات التي فتحتها تعمل دون إنترنت. تتم مزامنة التغييرات عند عودة الاتصال.
 
 تحسينات
-- تسجيل دخول أسرع عبر Google، روابط مشاركة تفتح في التطبيق، وإصلاح الأخطاء.
+- تسجيل دخول أسرع، روابط مشاركة تفتح في التطبيق، وإصلاح الأخطاء.
 ```
 
 **Promotional Text** (106/170)
@@ -191,7 +191,7 @@ MODO SIN CONEXIÓN
 - Tu lista y los animes que abriste funcionan sin internet. Los cambios se sincronizan al volver la conexión.
 
 MEJORAS
-- Inicio de sesión con Google más rápido, enlaces que se abren en la app y correcciones.
+- Inicio de sesión más rápido, enlaces que se abren en la app y correcciones.
 ```
 
 **Promotional Text** (131/170)
@@ -219,7 +219,7 @@ MODO OFFLINE
 - Sua lista e os animes que você abriu funcionam sem internet. As mudanças sincronizam quando a conexão voltar.
 
 MELHORIAS
-- Login com Google mais rápido, links que abrem no app e correções de bugs.
+- Login mais rápido, links que abrem no app e correções de bugs.
 ```
 
 **Promotional Text** (130/170)
@@ -247,7 +247,7 @@ MODE OFFLINE
 - Daftarmu dan anime yang pernah dibuka tetap bisa dipakai tanpa internet. Perubahan disinkronkan saat kembali online.
 
 PENINGKATAN
-- Masuk dengan Google lebih cepat, tautan yang terbuka di aplikasi, dan perbaikan bug.
+- Masuk lebih cepat, tautan yang terbuka di aplikasi, dan perbaikan bug.
 ```
 
 **Promotional Text** (141/170)
@@ -275,7 +275,7 @@ MyAnimeDex 1.0.17 में नया
 - आपकी लिस्ट और खोले गए एनीमे बिना इंटरनेट के भी चलते हैं। ऑनलाइन होते ही बदलाव सिंक हो जाते हैं।
 
 सुधार
-- तेज़ Google साइन-इन, ऐप में खुलने वाले शेयर लिंक और बग फ़िक्स।
+- तेज़ साइन-इन, ऐप में खुलने वाले शेयर लिंक और बग फ़िक्स।
 ```
 
 **Promotional Text** (117/170)
@@ -303,7 +303,7 @@ MODE HORS LIGNE
 - Ta liste et les anime ouverts fonctionnent sans internet. Les changements se synchronisent au retour de la connexion.
 
 AMÉLIORATIONS
-- Connexion Google plus rapide, liens qui s'ouvrent dans l'app et corrections de bugs.
+- Connexion plus rapide, liens qui s'ouvrent dans l'app et corrections de bugs.
 ```
 
 **Promotional Text** (146/170)
@@ -331,7 +331,7 @@ MODALITÀ OFFLINE
 - La tua lista e gli anime aperti funzionano senza internet. Le modifiche si sincronizzano quando torni online.
 
 MIGLIORAMENTI
-- Accesso con Google più veloce, link che si aprono nell'app e correzioni di bug.
+- Accesso più veloce, link che si aprono nell'app e correzioni di bug.
 ```
 
 **Promotional Text** (136/170)
@@ -359,7 +359,7 @@ TRYB OFFLINE
 - Twoja lista i otwarte anime działają bez internetu. Zmiany zsynchronizują się po powrocie do sieci.
 
 ULEPSZENIA
-- Szybsze logowanie przez Google, linki otwierane w aplikacji i poprawki błędów.
+- Szybsze logowanie, linki otwierane w aplikacji i poprawki błędów.
 ```
 
 **Promotional Text** (129/170)
@@ -387,7 +387,7 @@ CHẾ ĐỘ NGOẠI TUYẾN
 - Danh sách và các anime bạn đã mở vẫn dùng được khi không có mạng. Thay đổi sẽ đồng bộ khi có mạng trở lại.
 
 CẢI THIỆN
-- Đăng nhập Google nhanh hơn, liên kết mở thẳng trong ứng dụng và sửa lỗi.
+- Đăng nhập nhanh hơn, liên kết mở thẳng trong ứng dụng và sửa lỗi.
 ```
 
 **Promotional Text** (135/170)
@@ -415,13 +415,27 @@ Tổng kết năm 2026 với anime đã có: xem lại mọi thứ bạn đã xe
 - ลิสต์และอนิเมะที่เคยเปิดใช้งานได้แม้ไม่มีอินเทอร์เน็ต การเปลี่ยนแปลงจะซิงก์เมื่อกลับมาออนไลน์
 
 การปรับปรุง
-- เข้าสู่ระบบด้วย Google เร็วขึ้น ลิงก์ที่เปิดในแอป และแก้ไขข้อบกพร่อง
+- เข้าสู่ระบบเร็วขึ้น ลิงก์ที่เปิดในแอป และแก้ไขข้อบกพร่อง
 ```
 
 **Promotional Text** (117/170)
 
 ```text
 ปี 2026 ของคุณกับอนิเมะมาแล้ว: ดูทุกเรื่องที่ดูทั้งปีและแชร์ได้ บันทึกอนิเมะได้โดยไม่ต้องมีบัญชี และดูลิสต์แบบออฟไลน์
+```
+
+---
+
+## App Review notes (App Store Connect > App Review Information > Notes)
+
+```text
+How to see what's new in 1.0.17:
+
+1. Save without an account: open the app without signing in, open any anime and tap Add to List. The list is kept on the device; after signing in it moves to the account.
+
+2. Year recap (shown in December and January): add at least 3 anime to your list, signed in or not, then tap the "Your 2026 in Anime" banner on the Home tab.
+
+3. Offline mode: open your list and a few anime, then turn on Airplane Mode. The list and the opened anime pages still load; changes made offline sync when the connection returns.
 ```
 
 ---
